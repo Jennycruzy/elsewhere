@@ -191,6 +191,30 @@ contract WatcherBehaviourTest is Test {
         assertEq(watcher.confirmations(1), 1);
     }
 
+    /// @notice One vault can serve several families: it is subscribed once, and its confirmations count only for
+    /// the incident's own family.
+    function test_oneVault_inTwoFamilies() public {
+        uint256 t = watcher.addTripwireFamily(uint256(keccak256("Tripped()")), 1, 60, 2_000_000);
+        uint256 subs = sys.subCount();
+        watcher.addVault(t, B, VAULT_B);
+        assertEq(sys.subCount(), subs, "Exited already subscribed for this vault");
+        assertTrue(watcher.isVault(t, B, VAULT_B));
+        assertTrue(watcher.isVault(fam, B, VAULT_B));
+        assertFalse(watcher.isVault(t, A, VAULT_A));
+        vm.expectRevert(ElsewhereWatcher.AlreadyWatched.selector);
+        watcher.addVault(t, B, VAULT_B);
+
+        watcher.watch(t, A, address(0x7E1));
+        _send(A, address(0x7E1), uint256(keccak256("Tripped()")), 0, uint256(keccak256("trip")));
+        assertEq(watcher.familyOfIncident(1), t);
+        assertEq(sys.callbackCount(), 1, "only the tripwire family's vault");
+        assertEq(sys.callback(0).recipient, VAULT_B);
+        _exited(A, VAULT_A, 1); // vault A is not in the tripwire family
+        assertEq(watcher.confirmations(1), 0);
+        _exited(B, VAULT_B, 1);
+        assertEq(watcher.confirmations(1), 1);
+    }
+
     function test_paused_alarmsButSendsNothing() public {
         watcher.setPaused(true);
         _attack(A, 3);

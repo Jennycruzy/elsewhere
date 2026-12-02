@@ -69,6 +69,7 @@ contract WatcherGasRealSystemTest is ReactiveTest {
         emit log_named_uint("worst react() gas, max vaults", g);
         assertLt(g, 900_000);
     }
+
     function _one(address emitter, uint256 topic0, uint256 topic1) internal returns (uint256 g) {
         IReactive.LogRecord memory r;
         r.chainId = A;

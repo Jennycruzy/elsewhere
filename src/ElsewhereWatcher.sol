@@ -72,8 +72,10 @@ contract ElsewhereWatcher is AbstractReactive {
 
     /// @dev keccak(chainId, emitter) => familyId. Emitter is a pool (CL) or a Balancer Vault.
     mapping(bytes32 => uint256) public familyOfEmitter;
-    /// @dev keccak(chainId, vault) => familyId, for confirmations.
-    mapping(bytes32 => uint256) public familyOfVault;
+    /// @dev keccak(familyId, chainId, vault) => registered. One vault can hold pools of several families.
+    mapping(bytes32 => bool) internal _inFamily;
+    /// @dev keccak(chainId, vault) => already subscribed to its Exited events.
+    mapping(bytes32 => bool) internal _vaultSubscribed;
 
     /// @dev Duplicate guard: keccak(chainId, txHash, logIndex).
     mapping(bytes32 => bool) internal _seen;
@@ -206,11 +208,15 @@ contract ElsewhereWatcher is AbstractReactive {
         _family(familyId);
         VaultRef[] storage list = _vaults[familyId];
         if (list.length >= MAX_VAULTS_PER_FAMILY) revert TooManyVaults();
-        bytes32 k = _key(chainId, vault);
-        if (familyOfVault[k] != 0) revert AlreadyWatched();
-        familyOfVault[k] = familyId;
+        bytes32 m = keccak256(abi.encode(familyId, chainId, vault));
+        if (_inFamily[m]) revert AlreadyWatched();
+        _inFamily[m] = true;
         list.push(VaultRef(chainId, vault));
-        SYSTEM.subscribe(chainId, vault, VAULT_EXITED, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        bytes32 k = _key(chainId, vault);
+        if (!_vaultSubscribed[k]) {
+            _vaultSubscribed[k] = true;
+            SYSTEM.subscribe(chainId, vault, VAULT_EXITED, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        }
         emit VaultAdded(familyId, chainId, vault);
     }
 
@@ -237,6 +243,10 @@ contract ElsewhereWatcher is AbstractReactive {
 
     function vaults(uint256 familyId) external view returns (VaultRef[] memory) {
         return _vaults[familyId];
+    }
+
+    function isVault(uint256 familyId, uint256 chainId, address vault) external view returns (bool) {
+        return _inFamily[keccak256(abi.encode(familyId, chainId, vault))];
     }
 
     function poolTxCounts(uint256 chainId, uint256 txHash, address pool)
@@ -342,10 +352,9 @@ contract ElsewhereWatcher is AbstractReactive {
     }
 
     function _onExited(LogRecord calldata log) internal {
-        uint256 familyId = familyOfVault[_key(log.chainId, log.contractAddress)];
-        if (familyId == 0) return;
         uint256 incident = log.topic1;
-        if (familyOfIncident[incident] != familyId) return;
+        uint256 familyId = familyOfIncident[incident];
+        if (familyId == 0 || !_inFamily[keccak256(abi.encode(familyId, log.chainId, log.contractAddress))]) return;
         bytes32 ck = keccak256(abi.encode(incident, log.chainId, log.contractAddress));
         if (confirmed[ck]) return;
         confirmed[ck] = true;
