@@ -1,0 +1,41 @@
+{
+ "incident": "kyber-2023-11-22",
+ "protocol": "KyberSwap Elastic",
+ "attacker": "0x50275e0b7261559ce1644014d4b78d4aa63be836",
+ "rule": "cl",
+ "alarm": {
+  "chain": "Base",
+  "chainId": 8453,
+  "tx": "0x0a2957e7a2b45db525143d419137de854a741e7d2f61468b1dc3f83c9c27f9f7",
+  "block": 6952151,
+  "timestamp": 1700693649,
+  "utc": "2023-11-22 22:54:09",
+  "logs": 342,
+  "poolsMatchingPattern": 3,
+  "secondsAfterAlarm": 0
+ },
+ "arrivals": [
+  {
+   "chain": "Ethereum",
+   "chainId": 1,
+   "tx": "0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3",
+   "block": 18630392,
+   "timestamp": 1700693711,
+   "utc": "2023-11-22 22:55:11",
+   "logs": 581,
+   "poolsMatchingPattern": 5,
+   "secondsAfterAlarm": 62
+  },
+  {
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "tx": "0xcea8599b8b82d5c17739fda9fe69a3e19a1613405929b3e191118681b702fc6a",
+   "block": 153081978,
+   "timestamp": 1700693794,
+   "utc": "2023-11-22 22:56:34",
+   "logs": 404,
+   "poolsMatchingPattern": 6,
+   "secondsAfterAlarm": 145
+  }
+ ]
+}

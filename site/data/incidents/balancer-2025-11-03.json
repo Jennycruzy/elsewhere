@@ -1,0 +1,44 @@
+{
+ "incident": "balancer-2025-11-03",
+ "protocol": "Balancer V2",
+ "attacker": "0x506d1f9efe24f0d47853adca907eb8d89ae03207",
+ "rule": "vault",
+ "alarm": {
+  "chain": "Ethereum",
+  "chainId": 1,
+  "tx": "0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742",
+  "block": 23717397,
+  "timestamp": 1762156007,
+  "utc": "2025-11-03 07:46:47",
+  "logs": 361,
+  "maxSwapsOnOnePool": 121,
+  "poolsSwapped": 2,
+  "secondsAfterAlarm": 0
+ },
+ "arrivals": [
+  {
+   "chain": "Base",
+   "chainId": 8453,
+   "tx": "0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5",
+   "block": 37683374,
+   "timestamp": 1762156095,
+   "utc": "2025-11-03 07:48:15",
+   "logs": 188,
+   "maxSwapsOnOnePool": 120,
+   "poolsSwapped": 1,
+   "secondsAfterAlarm": 88
+  },
+  {
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "tx": "0xe4dfc8b8b54eb7e101d59cd9f87f389186b2e8f6e188557ae9dfdbea2b12e703",
+   "block": 396293430,
+   "timestamp": 1762156215,
+   "utc": "2025-11-03 07:50:15",
+   "logs": 372,
+   "maxSwapsOnOnePool": 120,
+   "poolsSwapped": 2,
+   "secondsAfterAlarm": 208
+  }
+ ]
+}
