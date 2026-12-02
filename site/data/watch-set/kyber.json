@@ -1,0 +1,91 @@
+{
+ "base": {
+  "attackTx": "0x0a2957e7a2b45db525143d419137de854a741e7d2f61468b1dc3f83c9c27f9f7",
+  "block": 6952151,
+  "factoryPools": 37,
+  "subscriptions": 111,
+  "attackPoolsMatchingPattern": 3,
+  "allOnFactoryList": true,
+  "missing": [],
+  "attackPools": [
+   {
+    "pool": "0x54dac0ed5ace4da714826f1f8d8371df9a3898ab",
+    "swapsIn24hBefore": 304
+   },
+   {
+    "pool": "0x5f0aef0ed84c31f6dc8d234f73c2ad71ee88ca83",
+    "swapsIn24hBefore": 257
+   },
+   {
+    "pool": "0x645f3db18b9eae19018cde0dd329a2a6785eb26a",
+    "swapsIn24hBefore": 23
+   }
+  ]
+ },
+ "eth": {
+  "attackTx": "0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3",
+  "block": 18630392,
+  "factoryPools": 48,
+  "subscriptions": 144,
+  "attackPoolsMatchingPattern": 5,
+  "allOnFactoryList": true,
+  "missing": [],
+  "attackPools": [
+   {
+    "pool": "0x35e6f409565a98500001783ea090e6f669744c83",
+    "swapsIn24hBefore": 1
+   },
+   {
+    "pool": "0x36240069ff26cecbde04d9e49a2af8d39146263e",
+    "swapsIn24hBefore": 0
+   },
+   {
+    "pool": "0x93fc0acf77edd68e611f8a776c9995f350f84274",
+    "swapsIn24hBefore": 0
+   },
+   {
+    "pool": "0xfbc887823dd414edf76c5da88ffcd9eef2ba87cc",
+    "swapsIn24hBefore": 0
+   },
+   {
+    "pool": "0xfd7b111aa83b9b6f547e617c7601efd997f64703",
+    "swapsIn24hBefore": 0
+   }
+  ]
+ },
+ "arb": {
+  "attackTx": "0xcea8599b8b82d5c17739fda9fe69a3e19a1613405929b3e191118681b702fc6a",
+  "block": 153081978,
+  "factoryPools": 189,
+  "subscriptions": 567,
+  "attackPoolsMatchingPattern": 6,
+  "allOnFactoryList": true,
+  "missing": [],
+  "attackPools": [
+   {
+    "pool": "0x70f71a61cfecc80a7a2ebcb9c9acc6a243ef5dbb",
+    "swapsIn24hBefore": 23
+   },
+   {
+    "pool": "0x836edfa0630096f5c387546b00c42ab9e1099812",
+    "swapsIn24hBefore": 18
+   },
+   {
+    "pool": "0x83fe9065ed68506a0d2ece59cd71c43bbff6e450",
+    "swapsIn24hBefore": 8
+   },
+   {
+    "pool": "0xdf03ca6c633f784ac5e062dd708b15728b488621",
+    "swapsIn24hBefore": 294
+   },
+   {
+    "pool": "0xf084c741c580ad16f82d5bc56c40db296ffc5773",
+    "swapsIn24hBefore": 14
+   },
+   {
+    "pool": "0xff128f2308793883acadd5d207ee921b7eedce0e",
+    "swapsIn24hBefore": 418
+   }
+  ]
+ }
+}

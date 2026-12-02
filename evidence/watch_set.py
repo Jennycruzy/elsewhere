@@ -8,13 +8,15 @@ tx is on that list, and reports the swaps each attack pool saw in the 24 h befor
 Output: site/data/watch-set/kyber.json.
 
 Usage: python3 evidence/watch_set.py
-  Ethereum and Base factory logs come from Blockscout's free API, Arbitrum's from arb1.arbitrum.io; receipts and
-  recent swaps from the endpoints in build_fixtures.py (set ALCHEMY_API_KEY or RPC_<CHAIN> for speed).
+  Historical logs come from free endpoints that serve them (Blockscout for Ethereum, Tenderly's public gateway for
+  Base, arb1.arbitrum.io for Arbitrum); receipts and code lookups from the endpoints in build_fixtures.py, which
+  need archive access for eth_getCode at old blocks (set ALCHEMY_API_KEY or RPC_<CHAIN>). Base takes ~4,000 calls.
 """
 import collections
 import json
 import pathlib
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -23,56 +25,69 @@ from incidents import BURN, INCIDENTS, MINT, SWAP  # noqa: E402
 
 FACTORY = "0xc7a590291e07b9fe9e64b86c58fd8fc764308c4a"  # KyberSwap Elastic factory, same address on every chain
 POOL_CREATED = "0x783cca1c0412dd0d695e784568c96da2e9c22ff989357a2e8b1d9b2b4e6b7118"
-BLOCKSCOUT = {"eth": "eth.blockscout.com", "base": "base.blockscout.com"}
+
+# Free endpoints that serve historical logs, and the widest range each accepts.
+LOGS = {
+    "eth": ("blockscout", "https://eth.blockscout.com/api"),
+    "base": ("rpc", "https://base.gateway.tenderly.co", 1000),
+    "arb": ("rpc", "https://arb1.arbitrum.io/rpc", 10_000_000),
+}
 
 
-def created_blockscout(chain, to_block):
-    url = (
-        f"https://{BLOCKSCOUT[chain]}/api?module=logs&action=getLogs&address={FACTORY}"
-        f"&topic0={POOL_CREATED}&fromBlock=0&toBlock={to_block}"
+def _get(url, body=None):
+    req = urllib.request.Request(
+        url, data=body, headers={"User-Agent": "curl/8", "Content-Type": "application/json"}
     )
-    out = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "curl/8"}), timeout=120))
-    if out.get("status") != "1":
-        raise RuntimeError(out)
-    if len(out["result"]) >= 1000:
-        raise RuntimeError("Blockscout page full; paginate")
-    return out["result"]
+    for attempt in range(5):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=120))
+        except Exception:  # noqa: BLE001
+            if attempt == 4:
+                raise
+            time.sleep(2 + 3 * attempt)
 
 
-def created_rpc(chain, to_block, step=10_000_000):
-    logs, b = [], 0
-    while b <= to_block:
-        e = min(b + step - 1, to_block)
-        logs += rpc(chain, "eth_getLogs", [{"fromBlock": hex(b), "toBlock": hex(e), "address": FACTORY, "topics": [POOL_CREATED]}])
+def get_logs(chain, address, topic0, lo, hi):
+    """Every log of `address` with `topic0` in blocks lo..hi, from the chain's log endpoint."""
+    kind, url, *rest = LOGS[chain]
+    if kind == "blockscout":
+        out = _get(f"{url}?module=logs&action=getLogs&address={address}&topic0={topic0}&fromBlock={lo}&toBlock={hi}")
+        if out.get("status") != "1" and out.get("message") != "No logs found":
+            raise RuntimeError(out)
+        if len(out.get("result") or []) >= 1000:
+            raise RuntimeError("Blockscout page full; narrow the range")
+        return out.get("result") or []
+    step, logs, b = rest[0], [], lo
+    while b <= hi:
+        e = min(b + step - 1, hi)
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs",
+                           "params": [{"fromBlock": hex(b), "toBlock": hex(e), "address": address, "topics": [topic0]}]})
+        out = _get(url, body.encode())
+        if "error" in out:
+            raise RuntimeError(out["error"])
+        logs += out["result"]
         b = e + 1
     return logs
 
 
-def pools_created(chain, to_block):
-    try:
-        logs = created_blockscout(chain, to_block) if chain in BLOCKSCOUT else created_rpc(chain, to_block)
-    except Exception:  # noqa: BLE001  Blockscout may refuse automated clients; fall back to RPC in small steps
-        logs = created_rpc(chain, to_block, step=10)
-    return {("0x" + l["data"][-40:]).lower() for l in logs}
+def deployed_at(chain, address, before):
+    lo, hi = 0, before
+    while lo < hi:
+        m = (lo + hi) // 2
+        if len(rpc(chain, "eth_getCode", [address, hex(m)])) > 2:
+            hi = m
+        else:
+            lo = m + 1
+    return lo
+
+
+def pools_created(chain, block):
+    start = deployed_at(chain, FACTORY, block)
+    return {("0x" + l["data"][-40:]).lower() for l in get_logs(chain, FACTORY, POOL_CREATED, start, block - 1)}
 
 
 def swaps_before(chain, pools, block, blocks):
-    """Swap events on each of `pools` in the `blocks` blocks before `block` (one address-list query per range)."""
-    n = collections.Counter()
-    b, step = block - blocks, 1_000_000
-    while b < block:
-        e = min(b + step - 1, block - 1)
-        try:
-            logs = rpc(chain, "eth_getLogs", [{"fromBlock": hex(b), "toBlock": hex(e), "address": pools, "topics": [SWAP]}])
-        except RuntimeError:
-            if step <= 10:
-                raise
-            step = max(10, step // 10)
-            continue
-        for l in logs:
-            n[l["address"].lower()] += 1
-        b = e + 1
-    return n
+    return {p: len(get_logs(chain, p, SWAP, block - blocks, block - 1)) for p in pools}
 
 
 BLOCKS_PER_DAY = {"eth": 7200, "base": 43200, "arb": 345600}
@@ -88,7 +103,7 @@ def main():
             if l["topics"] and l["topics"][0] in (SWAP, MINT, BURN):
                 per[l["address"].lower()][l["topics"][0]] += 1
         hit = sorted(a for a, c in per.items() if c[MINT] >= 1 and c[BURN] >= 1 and c[SWAP] >= 2)
-        created = pools_created(chain, block - 1)
+        created = pools_created(chain, block)
         missing = [a for a in hit if a not in created]
         swaps = swaps_before(chain, hit, block, BLOCKS_PER_DAY[chain])
         out[chain] = {
