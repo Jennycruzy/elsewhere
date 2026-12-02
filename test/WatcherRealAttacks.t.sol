@@ -6,7 +6,7 @@ import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
 import { ElsewhereWatcher } from "../src/ElsewhereWatcher.sol";
 import { MockSystem } from "./helpers/MockSystem.sol";
 
-/// @notice Feeds the watcher the real mainnet logs of the KyberSwap Elastic and Balancer V2 attacks, and the closest
+/// @notice Feeds the watcher the real mainnet logs of the KyberSwap Elastic, Balancer V2 and CrossCurve attacks, and the closest
 /// normal traffic found on ordinary days, exactly as Reactive delivers them: one log per `react()` call.
 /// Fixtures come from evidence/build_fixtures.py.
 contract WatcherRealAttacksTest is Test {
@@ -184,6 +184,71 @@ contract WatcherRealAttacksTest is Test {
         (, uint256 alarms) = _deliver(f);
         assertGt(alarms, 0);
         assertLe(alarms, f.txCount);
+    }
+
+    // ------------------------------------------------------------------ CrossCurve, 1 Feb 2026 (tripwire)
+
+    bytes32 constant EXPRESS_EXECUTED = 0x6e18757e81c44a367109cbaa499add16f2ae7168aab9715c3cdc36b0f7ccce92;
+
+    function _tripFamily() internal returns (uint256 fam) {
+        fam = watcher.addTripwireFamily(uint256(EXPRESS_EXECUTED), 1, 3600, 4_000_000);
+    }
+
+    /// @notice The receiver's unauthenticated express entry point fired on Ethereum, then on Arbitrum 32 min later.
+    function test_crosscurve_firesOnTheFirstExpressCallOfEveryChain() public {
+        Fixture memory f = _load("crosscurve_attack");
+        uint256 fam = _tripFamily();
+        _watchAll(fam, f);
+        _addVaults(fam);
+        (uint256[] memory at, uint256 alarms) = _deliver(f);
+        assertEq(alarms, 2, "one alarm per chain");
+        assertEq(f.chainId[at[0]], ETH);
+        assertEq(f.chainId[at[1]], ARB);
+        assertEq(watcher.incidentCount(), 1, "both chains join one incident");
+    }
+
+    /// @notice Every log the receiver wrote on Ethereum before the attack: none is an express call.
+    function test_crosscurve_normalTraffic_neverFires() public {
+        Fixture memory f = _load("crosscurve_normal");
+        uint256 fam = _tripFamily();
+        _watchAll(fam, f);
+        _addVaults(fam);
+        (, uint256 alarms) = _deliver(f);
+        assertEq(alarms, 0);
+        assertEq(sys.callbackCount(), 0);
+    }
+
+    /// @notice Control: the same normal traffic does fire a tripwire set on the receiver's ordinary event.
+    function test_control_crosscurveNormalTraffic_firesOnItsOrdinaryEvent() public {
+        Fixture memory f = _load("crosscurve_normal");
+        uint256 fam = watcher.addTripwireFamily(uint256(f.topic0[0]), 1, 3600, 4_000_000);
+        _watchAll(fam, f);
+        (, uint256 alarms) = _deliver(f);
+        assertGt(alarms, 0);
+    }
+
+    function test_tripwire_rejectsBadParams() public {
+        uint256 exited = watcher.VAULT_EXITED();
+        vm.expectRevert(ElsewhereWatcher.InvalidParams.selector);
+        watcher.addTripwireFamily(0, 1, 60, 4_000_000);
+        vm.expectRevert(ElsewhereWatcher.InvalidParams.selector);
+        watcher.addTripwireFamily(exited, 1, 60, 4_000_000);
+        vm.expectRevert(ElsewhereWatcher.InvalidParams.selector);
+        watcher.addTripwireFamily(uint256(EXPRESS_EXECUTED), 0, 60, 4_000_000);
+        vm.prank(address(0xBAD));
+        vm.expectRevert(ElsewhereWatcher.Unauthorized.selector);
+        watcher.addTripwireFamily(uint256(EXPRESS_EXECUTED), 1, 60, 4_000_000);
+    }
+
+    function test_tripwire_subscribesToItsTopicOnly() public {
+        uint256 fam = _tripFamily();
+        uint256 before = sys.subCount();
+        watcher.watch(fam, ETH, address(0xC0));
+        assertEq(sys.subCount(), before + 1);
+        (uint256 chainId, address emitter, uint256 topic0) = sys.subs(before);
+        assertEq(chainId, ETH);
+        assertEq(emitter, address(0xC0));
+        assertEq(topic0, uint256(EXPRESS_EXECUTED));
     }
 
     // ------------------------------------------------------------------ delivery quirks

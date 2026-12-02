@@ -59,7 +59,9 @@ contract ElsewhereVault is AbstractCallback, ReentrancyGuard {
     uint256 public constant MAX_POOLS_PER_FAMILY = 16;
 
     event PoolListed(address indexed pool, uint256 indexed familyId, int24 tickLower, int24 tickUpper);
-    event Deposited(address indexed pool, address indexed holder, uint256 shares, uint128 liquidity, uint256 a0, uint256 a1);
+    event Deposited(
+        address indexed pool, address indexed holder, uint256 shares, uint128 liquidity, uint256 a0, uint256 a1
+    );
     event Withdrawn(address indexed pool, address indexed holder, uint256 shares, uint256 a0, uint256 a1);
     /// @dev Signature must match ElsewhereWatcher.VAULT_EXITED: Exited(uint256,uint256,uint256,uint256,uint256).
     event Exited(
@@ -158,11 +160,13 @@ contract ElsewhereVault is AbstractCallback, ReentrancyGuard {
     // ------------------------------------------------------------------ depositors
 
     /// @notice Add liquidity to the vault's position in `pool` and receive shares. Unused tokens are returned.
-    function deposit(address pool, uint256 amount0Desired, uint256 amount1Desired, uint256 amount0Min, uint256 amount1Min)
-        external
-        nonReentrant
-        returns (uint256 minted)
-    {
+    function deposit(
+        address pool,
+        uint256 amount0Desired,
+        uint256 amount1Desired,
+        uint256 amount0Min,
+        uint256 amount1Min
+    ) external nonReentrant returns (uint256 minted) {
         Pool storage p = _listed(pool);
         if (p.out) revert PoolIsOut();
         IERC20(p.token0).safeTransferFrom(msg.sender, address(this), amount0Desired);
@@ -228,19 +232,12 @@ contract ElsewhereVault is AbstractCallback, ReentrancyGuard {
             if (part > 0) {
                 (uint256 d0, uint256 d1) = npm.decreaseLiquidity(
                     INonfungiblePositionManager.DecreaseLiquidityParams({
-                        tokenId: p.tokenId,
-                        liquidity: part,
-                        amount0Min: 0,
-                        amount1Min: 0,
-                        deadline: block.timestamp
+                        tokenId: p.tokenId, liquidity: part, amount0Min: 0, amount1Min: 0, deadline: block.timestamp
                     })
                 );
                 (a0, a1) = npm.collect(
                     INonfungiblePositionManager.CollectParams({
-                        tokenId: p.tokenId,
-                        recipient: address(this),
-                        amount0Max: uint128(d0),
-                        amount1Max: uint128(d1)
+                        tokenId: p.tokenId, recipient: address(this), amount0Max: uint128(d0), amount1Max: uint128(d1)
                     })
                 );
             }
@@ -324,11 +321,7 @@ contract ElsewhereVault is AbstractCallback, ReentrancyGuard {
         if (liq > 0) {
             npm.decreaseLiquidity(
                 INonfungiblePositionManager.DecreaseLiquidityParams({
-                    tokenId: p.tokenId,
-                    liquidity: liq,
-                    amount0Min: 0,
-                    amount1Min: 0,
-                    deadline: block.timestamp
+                    tokenId: p.tokenId, liquidity: liq, amount0Min: 0, amount1Min: 0, deadline: block.timestamp
                 })
             );
         }

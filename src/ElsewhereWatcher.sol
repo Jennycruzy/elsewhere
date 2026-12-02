@@ -33,6 +33,9 @@ contract ElsewhereWatcher is AbstractReactive {
 
     uint8 public constant KIND_CL = 1;
     uint8 public constant KIND_VAULT = 2;
+    /// @dev Tripwire: one event signature that a healthy protocol never (or almost never) emits, e.g. an
+    /// unauthenticated bridge entry point; fires at `minVaultSwaps` such events from one emitter in one tx.
+    uint8 public constant KIND_TRIPWIRE = 3;
 
     uint256 public constant MAX_VAULTS_PER_FAMILY = 16;
     uint64 public constant MIN_CALLBACK_GAS = 100_000;
@@ -45,7 +48,7 @@ contract ElsewhereWatcher is AbstractReactive {
         uint8 kind;
         uint16 minPools; // CL: pools in one tx that must each show the drain pattern
         uint16 minSwaps; // CL: swaps per pool in that tx
-        uint16 minVaultSwaps; // Vault: swaps on one poolId in one tx
+        uint16 minVaultSwaps; // Vault: swaps on one poolId in one tx; Tripwire: events from one emitter in one tx
         uint32 cooldown; // seconds; alarms inside it join the open incident
         uint64 callbackGas;
         uint64 openedAt; // timestamp the open incident started
@@ -80,6 +83,10 @@ contract ElsewhereWatcher is AbstractReactive {
     mapping(bytes32 => uint256) internal _poolsHit;
     /// @dev Vault swaps per keccak(chainId, txHash, poolId).
     mapping(bytes32 => uint256) internal _vaultSwaps;
+    /// @dev Tripwire family -> the event signature it watches.
+    mapping(uint256 familyId => uint256) public tripTopic;
+    /// @dev (chainId, txHash, emitter) -> tripwire events seen.
+    mapping(bytes32 => uint256) internal _tripEvents;
     /// @dev One alarm per keccak(chainId, txHash, familyId).
     mapping(bytes32 => bool) internal _alarmed;
     /// @dev Exit confirmations per keccak(incident, chainId, vault).
@@ -134,6 +141,28 @@ contract ElsewhereWatcher is AbstractReactive {
         uint64 callbackGas
     ) external onlyOwner returns (uint256 familyId) {
         if (kind != KIND_CL && kind != KIND_VAULT) revert InvalidParams();
+        familyId = _newFamily(kind, minPools, minSwaps, minVaultSwaps, cooldown, callbackGas);
+    }
+
+    /// @notice A tripwire family: alarms when `topic0` is emitted `minEvents` times by one watched emitter in one tx.
+    function addTripwireFamily(uint256 topic0, uint16 minEvents, uint32 cooldown, uint64 callbackGas)
+        external
+        onlyOwner
+        returns (uint256 familyId)
+    {
+        if (topic0 == 0 || topic0 == VAULT_EXITED) revert InvalidParams();
+        familyId = _newFamily(KIND_TRIPWIRE, 0, 0, minEvents, cooldown, callbackGas);
+        tripTopic[familyId] = topic0;
+    }
+
+    function _newFamily(
+        uint8 kind,
+        uint16 minPools,
+        uint16 minSwaps,
+        uint16 minVaultSwaps,
+        uint32 cooldown,
+        uint64 callbackGas
+    ) internal returns (uint256 familyId) {
         familyId = ++familyCount;
         Family storage f = _families[familyId];
         f.active = true;
@@ -164,8 +193,10 @@ contract ElsewhereWatcher is AbstractReactive {
             SYSTEM.subscribe(chainId, emitter, CL_SWAP, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
             SYSTEM.subscribe(chainId, emitter, CL_MINT, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
             SYSTEM.subscribe(chainId, emitter, CL_BURN, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
-        } else {
+        } else if (f.kind == KIND_VAULT) {
             SYSTEM.subscribe(chainId, emitter, VAULT_SWAP, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        } else {
+            SYSTEM.subscribe(chainId, emitter, tripTopic[familyId], REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
         }
         emit EmitterWatched(familyId, chainId, emitter);
     }
@@ -244,8 +275,10 @@ contract ElsewhereWatcher is AbstractReactive {
 
         if (f.kind == KIND_CL) {
             if (t0 == CL_MINT || t0 == CL_BURN || t0 == CL_SWAP) _onPoolLog(f, familyId, log);
-        } else if (t0 == VAULT_SWAP) {
-            _onVaultSwap(f, familyId, log);
+        } else if (f.kind == KIND_VAULT) {
+            if (t0 == VAULT_SWAP) _onVaultSwap(f, familyId, log);
+        } else if (t0 == tripTopic[familyId]) {
+            _onTripwire(f, familyId, log);
         }
     }
 
@@ -270,6 +303,11 @@ contract ElsewhereWatcher is AbstractReactive {
     function _onVaultSwap(Family storage f, uint256 familyId, LogRecord calldata log) internal {
         bytes32 k = keccak256(abi.encode(log.chainId, log.txHash, log.contractAddress, log.topic1));
         uint256 n = ++_vaultSwaps[k];
+        if (n >= f.minVaultSwaps) _alarm(f, familyId, log, n);
+    }
+
+    function _onTripwire(Family storage f, uint256 familyId, LogRecord calldata log) internal {
+        uint256 n = ++_tripEvents[keccak256(abi.encode(log.chainId, log.txHash, log.contractAddress))];
         if (n >= f.minVaultSwaps) _alarm(f, familyId, log, n);
     }
 
@@ -326,9 +364,11 @@ contract ElsewhereWatcher is AbstractReactive {
         uint32 cooldown,
         uint64 callbackGas
     ) internal {
-        if (callbackGas < MIN_CALLBACK_GAS || callbackGas > MAX_CALLBACK_GAS) revert InvalidParams();
+        if (callbackGas < MIN_CALLBACK_GAS || callbackGas > MAX_CALLBACK_GAS) {
+            revert InvalidParams();
+        }
         if (f.kind == KIND_CL && (minPools == 0 || minSwaps == 0)) revert InvalidParams();
-        if (f.kind == KIND_VAULT && minVaultSwaps == 0) revert InvalidParams();
+        if (f.kind != KIND_CL && minVaultSwaps == 0) revert InvalidParams();
         f.minPools = minPools;
         f.minSwaps = minSwaps;
         f.minVaultSwaps = minVaultSwaps;

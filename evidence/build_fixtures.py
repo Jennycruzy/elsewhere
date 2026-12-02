@@ -8,6 +8,8 @@ Sets:
   cl_normal        every normal-day tx in which one pool showed mint + burn + 2 swaps (the closest normal
                    traffic gets to the drain shape), 20 Nov 2023
   balancer_normal  the normal-day txs with the most Vault swaps on one pool, 27-29 Oct 2025
+  crosscurve_attack  the first ExpressExecuted tx on Ethereum and on Arbitrum, 1 Feb 2026 (all receiver logs)
+  crosscurve_normal  every other tx the CrossCurve receiver logged on Ethereum before the attack
   replay_*         every watched log of each attack tx with all topics and data, for the on-chain Replayer
 
 Usage: python3 evidence/build_fixtures.py\n  Public RPCs by default; set ALCHEMY_API_KEY, or RPC_ETH / RPC_BASE / RPC_ARB / RPC_OP, for faster archive reads.
@@ -42,6 +44,8 @@ CL = {
 }
 VAULT_SWAP = "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b"
 BALANCER_VAULT = "0xba12222222228d8ba445958a75a0704d566bf2c8"
+CROSSCURVE_RECEIVER = "0xb2185950f5a0a46687ac331916508aada202e063"  # same address on Ethereum and Arbitrum
+EXPRESS_EXECUTED = "0x6e18757e81c44a367109cbaa499add16f2ae7168aab9715c3cdc36b0f7ccce92"
 
 
 def rpc(chain, method, params):
@@ -68,6 +72,8 @@ def keep(set_name, log):
     t0 = log["topics"][0] if log["topics"] else ""
     if set_name.startswith("balancer"):
         return t0 == VAULT_SWAP and log["address"].lower() == BALANCER_VAULT
+    if set_name.startswith("crosscurve"):
+        return log["address"].lower() == CROSSCURVE_RECEIVER
     return t0 in CL
 
 

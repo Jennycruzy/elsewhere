@@ -69,7 +69,9 @@ contract Replayer {
     address[] public emitters;
 
     event EmitterDeployed(uint256 indexed originChainId, address indexed origin, address emitter);
-    event ReplaySource(uint256 indexed originChainId, bytes32 indexed originTxHash, uint256 originTimestamp, uint256 logs);
+    event ReplaySource(
+        uint256 indexed originChainId, bytes32 indexed originTxHash, uint256 originTimestamp, uint256 logs
+    );
 
     error Unauthorized();
     error UnknownOrigin(address origin);

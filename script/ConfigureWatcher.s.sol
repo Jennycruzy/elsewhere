@@ -10,16 +10,16 @@ import { ElsewhereWatcher } from "../src/ElsewhereWatcher.sol";
 contract ConfigureWatcher is Script {
     function run() external {
         uint256 pk = vm.envUint("PRIVATE_KEY");
-        string memory lasna = vm.readFile(string.concat(vm.projectRoot(), "/deployments/", vm.toString(block.chainid), ".json"));
+        string memory lasna =
+            vm.readFile(string.concat(vm.projectRoot(), "/deployments/", vm.toString(block.chainid), ".json"));
         ElsewhereWatcher watcher = ElsewhereWatcher(payable(vm.parseJsonAddress(lasna, ".watcher")));
         uint256[2] memory chains = [uint256(84532), 1301];
 
         vm.startBroadcast(pk);
-        uint256 fam = watcher.familyCount() == 0
-            ? watcher.addFamily(watcher.KIND_CL(), 3, 2, 0, 20, 4_000_000)
-            : 1;
+        uint256 fam = watcher.familyCount() == 0 ? watcher.addFamily(watcher.KIND_CL(), 3, 2, 0, 20, 4_000_000) : 1;
         for (uint256 c; c < 2; ++c) {
-            string memory j = vm.readFile(string.concat(vm.projectRoot(), "/deployments/", vm.toString(chains[c]), ".json"));
+            string memory j =
+                vm.readFile(string.concat(vm.projectRoot(), "/deployments/", vm.toString(chains[c]), ".json"));
             require(vm.parseJsonUint(j, ".familyId") == fam, "family mismatch");
             address[] memory pools = vm.parseJsonAddressArray(j, ".pools");
             for (uint256 i; i < pools.length; ++i) {
