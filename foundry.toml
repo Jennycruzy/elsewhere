@@ -1,0 +1,27 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.29"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+ignored_warnings_from = ["lib"]
+ignored_error_codes = ["transient-storage"]
+fs_permissions = [{ access = "read", path = "./test/fixtures" }, { access = "read-write", path = "./deployments" }]
+
+[profile.default.fuzz]
+runs = 256
+
+[rpc_endpoints]
+base_sepolia = "https://sepolia.base.org"
+unichain_sepolia = "https://sepolia.unichain.org"
+lasna = "https://lasna-rpc.rnk.dev/"
+
+[fmt]
+bracket_spacing = true
+line_length = 120
