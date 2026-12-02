@@ -8,6 +8,7 @@ Sets:
   cl_normal        every normal-day tx in which one pool showed mint + burn + 2 swaps (the closest normal
                    traffic gets to the drain shape), 20 Nov 2023
   balancer_normal  the normal-day txs with the most Vault swaps on one pool, 27-29 Oct 2025
+  replay_*         every watched log of each attack tx with all topics and data, for the on-chain Replayer
 
 Usage: python3 evidence/build_fixtures.py\n  Public RPCs by default; set ALCHEMY_API_KEY, or RPC_ETH / RPC_BASE / RPC_ARB / RPC_OP, for faster archive reads.
 """
@@ -92,6 +93,31 @@ def main():
         path = ROOT / "test" / "fixtures" / f"{set_name}.json"
         path.write_text(json.dumps(rows, indent=0))
         print(f"{set_name}: {len(items)} txs, {len(rows['topic0'])} logs -> {path.relative_to(ROOT)}")
+        if set_name.endswith("_attack"):
+            write_replay(set_name, items)
+
+
+def write_replay(set_name, items):
+    """Full logs (every topic and the data) of each attack tx, in order, for the on-chain Replayer."""
+    for chain, tx in items:
+        receipt = rpc(chain, "eth_getTransactionReceipt", [tx])
+        block = rpc(chain, "eth_getBlockByNumber", [receipt["blockNumber"], False])
+        logs = [log for log in receipt["logs"] if keep(set_name, log)]
+        rows = {
+            "originChainId": CHAIN_ID[chain],
+            "originTxHash": tx,
+            "originTimestamp": int(block["timestamp"], 16),
+            "origin": [log["address"] for log in logs],
+            "topicCount": [len(log["topics"]) for log in logs],
+            "topic0": [(log["topics"] + ["0x" + "0" * 64] * 4)[0] for log in logs],
+            "topic1": [(log["topics"] + ["0x" + "0" * 64] * 4)[1] for log in logs],
+            "topic2": [(log["topics"] + ["0x" + "0" * 64] * 4)[2] for log in logs],
+            "topic3": [(log["topics"] + ["0x" + "0" * 64] * 4)[3] for log in logs],
+            "data": [log["data"] for log in logs],
+        }
+        name = f"replay_{set_name.split('_')[0]}_{chain}.json"
+        (ROOT / "test" / "fixtures" / name).write_text(json.dumps(rows, indent=0))
+        print(f"  {name}: {len(logs)} logs")
 
 
 if __name__ == "__main__":
