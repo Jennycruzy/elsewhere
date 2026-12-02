@@ -7,6 +7,9 @@ other chain's time is when the attacker arrived there. Output: site/data/inciden
 
   balancer-2025-11-03  Balancer V2, attacker 0x506d1f9e..., rule: >= 20 Vault Swap events on one poolId in one tx
   kyber-2023-11-22     KyberSwap Elastic, attacker 0x50275e0b..., rule: >= 3 pools each with Mint, Burn, >= 2 Swaps
+  crosscurve-2026-02-01 CrossCurve, receiver 0xb2185950... (same address on both chains), rule (tripwire): any
+                       ExpressExecuted on the receiver. The first one on each chain is the alarm / arrival; it
+                       never fired on either chain in the 30 days before (Ethereum: never in the receiver's life).
 
 Usage: python3 evidence/incidents.py
   Public RPCs by default; set ALCHEMY_API_KEY or RPC_ETH / RPC_BASE / RPC_ARB / RPC_OP to use your own.
@@ -18,7 +21,9 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_fixtures import CL, VAULT_SWAP, BALANCER_VAULT, CHAIN_ID, ROOT, rpc  # noqa: E402
+from build_fixtures import (  # noqa: E402
+    BALANCER_VAULT, CHAIN_ID, CL, CROSSCURVE_RECEIVER, EXPRESS_EXECUTED, ROOT, VAULT_SWAP, rpc,
+)
 
 SWAP, MINT, BURN = (
     "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
@@ -48,6 +53,15 @@ INCIDENTS = {
             "arb": "0xcea8599b8b82d5c17739fda9fe69a3e19a1613405929b3e191118681b702fc6a",
         },
     },
+    "crosscurve-2026-02-01": {
+        "protocol": "CrossCurve",
+        "attacker": None,  # the first express call on Ethereum came from a different sender than the later ones
+        "rule": "tripwire",
+        "firstAttackTx": {
+            "eth": "0x456709264a4ef8e254b30681767b90be8e5e1af8d61a1790bc62165499b201cd",
+            "arb": "0x6b8a31171c081e079f24b1c72f97df3278c51fa05b8a390e26ba1da618b109a1",
+        },
+    },
 }
 NAMES = {"eth": "Ethereum", "base": "Base", "arb": "Arbitrum", "op": "Optimism"}
 
@@ -69,6 +83,14 @@ def rule_cl(logs):
     return len(hit) >= 3, {"poolsMatchingPattern": len(hit)}
 
 
+def rule_tripwire(logs):
+    n = sum(1 for l in logs if l["topics"] and l["topics"][0] == EXPRESS_EXECUTED and l["address"].lower() == CROSSCURVE_RECEIVER)
+    return n >= 1, {"expressCalls": n}
+
+
+RULES = {"vault": rule_vault, "cl": rule_cl, "tripwire": rule_tripwire}
+
+
 def main():
     out_dir = ROOT / "site" / "data" / "incidents"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -78,8 +100,8 @@ def main():
             r = rpc(chain, "eth_getTransactionReceipt", [tx])
             t = rpc(chain, "eth_getTransactionByHash", [tx])
             b = rpc(chain, "eth_getBlockByNumber", [r["blockNumber"], False])
-            fires, detail = (rule_vault if inc["rule"] == "vault" else rule_cl)(r["logs"])
-            if t["from"].lower() != inc["attacker"]:
+            fires, detail = RULES[inc["rule"]](r["logs"])
+            if inc["attacker"] and t["from"].lower() != inc["attacker"]:
                 raise SystemExit(f"{name} {chain}: sender {t['from']} is not the attacker")
             if not fires:
                 raise SystemExit(f"{name} {chain}: rule does not fire on {tx}")
@@ -91,6 +113,7 @@ def main():
                 "block": int(r["blockNumber"], 16),
                 "timestamp": ts,
                 "utc": datetime.datetime.fromtimestamp(ts, datetime.UTC).strftime("%Y-%m-%d %H:%M:%S"),
+                "from": t["from"].lower(),
                 "logs": len(r["logs"]),
                 **detail,
             })

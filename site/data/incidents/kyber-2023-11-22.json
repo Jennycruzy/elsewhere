@@ -10,6 +10,7 @@
   "block": 6952151,
   "timestamp": 1700693649,
   "utc": "2023-11-22 22:54:09",
+  "from": "0x50275e0b7261559ce1644014d4b78d4aa63be836",
   "logs": 342,
   "poolsMatchingPattern": 3,
   "secondsAfterAlarm": 0
@@ -22,6 +23,7 @@
    "block": 18630392,
    "timestamp": 1700693711,
    "utc": "2023-11-22 22:55:11",
+   "from": "0x50275e0b7261559ce1644014d4b78d4aa63be836",
    "logs": 581,
    "poolsMatchingPattern": 5,
    "secondsAfterAlarm": 62
@@ -33,6 +35,7 @@
    "block": 153081978,
    "timestamp": 1700693794,
    "utc": "2023-11-22 22:56:34",
+   "from": "0x50275e0b7261559ce1644014d4b78d4aa63be836",
    "logs": 404,
    "poolsMatchingPattern": 6,
    "secondsAfterAlarm": 145

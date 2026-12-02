@@ -27,7 +27,7 @@ _ALCHEMY_NET = {"eth": "eth-mainnet", "base": "base-mainnet", "arb": "arb-mainne
 _PUBLIC = {
     "eth": ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"],
     "base": ["https://base.drpc.org", "https://mainnet.base.org"],
-    "arb": ["https://arbitrum.drpc.org", "https://arb1.arbitrum.io/rpc"],
+    "arb": ["https://arb1.arbitrum.io/rpc", "https://arbitrum.drpc.org"],
     "op": ["https://optimism.drpc.org", "https://mainnet.optimism.io"],
 }
 # Order: explicit RPC_<CHAIN> override, then Alchemy if a key is set, then public endpoints.
