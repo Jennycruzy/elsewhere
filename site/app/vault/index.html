@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ELSEWHERE · try it with your own wallet</title>
+    <meta name="description" content="Deposit test tokens into an ELSEWHERE vault from your own wallet, watch it get pulled out by the next drain, and withdraw." />
+    <link rel="icon" href="../../img/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/site.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/vault.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="wordmark" href="../../" aria-label="ELSEWHERE home">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="3" width="11" height="3" fill="currentColor" /><rect x="0" y="12" width="6" height="3" fill="#e0321c" /><rect x="13" y="3" width="5" height="3" fill="currentColor" opacity=".25" /></svg>
+          ELSEWHERE
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="../../#attacks">Real attacks</a>
+          <a href="../../#how">How it works</a>
+          <a href="./" aria-current="page">Try it</a>
+          <a class="status-link" href="../"><span class="lamp" data-armed-lamp></span><span>Status</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="state">
+        <div class="wrap grid">
+          <p class="label label-col">Try it</p>
+          <div class="body-col">
+            <h1 class="display h1">Put your own money in. Watch it leave.</h1>
+            <p class="lede">
+              Take free test tokens, deposit them into the vault's pool from your own wallet, and the next drain on
+              either network pulls your share out with everyone else's. Withdraw whenever you like, in or out.
+            </p>
+            <div class="nets" role="tablist" aria-label="Network">
+              <button class="net on" role="tab" data-net="base" aria-selected="true">Base Sepolia</button>
+              <button class="net" role="tab" data-net="unichain" aria-selected="false">Unichain Sepolia</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-rule steps-section">
+        <div class="wrap">
+          <ol class="steps">
+            <li class="step" id="s-connect">
+              <p class="label">01</p>
+              <div>
+                <h2 class="h3">Connect a wallet</h2>
+                <p class="prose">Any browser wallet. You need a little test ETH on the network for gas; the tokens are free.</p>
+                <div class="row"><button class="btn" id="connect">Connect wallet</button><span class="mono note" id="who"></span></div>
+              </div>
+            </li>
+            <li class="step" id="s-tokens">
+              <p class="label">02</p>
+              <div>
+                <h2 class="h3">Take test tokens</h2>
+                <p class="prose">Each token gives 1,000 to any address once an hour. They have no value.</p>
+                <dl class="kv small" id="balances"></dl>
+                <div class="row"><button class="btn ghost" id="faucet" disabled>Get 1,000 of each</button><span class="mono note" id="faucet-note"></span></div>
+              </div>
+            </li>
+            <li class="step" id="s-deposit">
+              <p class="label">03</p>
+              <div>
+                <h2 class="h3">Deposit into the watched pool</h2>
+                <p class="prose" id="pool-line">The vault adds your tokens to its Uniswap v3 position and gives you shares.</p>
+                <div class="row">
+                  <label class="amount"><span class="mono">Amount of each</span><input id="amount" type="number" min="1" step="1" value="100" /></label>
+                  <button class="btn" id="deposit" disabled>Approve and deposit</button>
+                </div>
+                <p class="mono note" id="deposit-note"></p>
+              </div>
+            </li>
+            <li class="step" id="s-position">
+              <p class="label">04</p>
+              <div>
+                <h2 class="h3">Your position</h2>
+                <dl class="kv small" id="position"></dl>
+                <div class="row"><button class="btn ghost" id="withdraw" disabled>Withdraw all</button><span class="mono note" id="withdraw-note"></span></div>
+                <p class="prose after">
+                  When a drain lands on either network, the watcher on Reactive Lasna sends the exit to this vault and
+                  "Pool" above turns to <strong>out, held</strong>. Your share is then the tokens the exit collected, and
+                  you can still withdraw it. The <a href="../">status page</a> lists every incident.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="log mono" id="log" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap grid">
+        <p class="label-col mono">ELSEWHERE</p>
+        <p class="body-col mono">Test networks only. Nothing here asks for a signature except the transactions you click, and each one is shown in your wallet first.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/vault.js"></script>
+  </body>
+</html>
