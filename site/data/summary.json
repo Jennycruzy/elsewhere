@@ -1,0 +1,293 @@
+{
+ "runs": 70,
+ "complete": 70,
+ "fullLoop": {
+  "n": 70,
+  "min": 2,
+  "median": 2.0,
+  "p90": 3,
+  "max": 3
+ },
+ "groups": [
+  {
+   "race": "balancer_eth",
+   "name": "Balancer V2 replay",
+   "on": "base",
+   "runs": 5,
+   "complete": 5,
+   "fullLoop": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 5,
+    "min": -1,
+    "median": -1,
+    "p90": -1,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 5,
+    "min": 1,
+    "median": 1,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   }
+  },
+  {
+   "race": "balancer_eth",
+   "name": "Balancer V2 replay",
+   "on": "unichain",
+   "runs": 5,
+   "complete": 5,
+   "fullLoop": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 2,
+    "max": 3
+   },
+   "alarm": {
+    "n": 5,
+    "min": -1,
+    "median": -1,
+    "p90": -1,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 2,
+    "max": 3
+   },
+   "exitOtherChain": {
+    "n": 5,
+    "min": 1,
+    "median": 1,
+    "p90": 1,
+    "max": 2
+   }
+  },
+  {
+   "race": "crosscurve_eth",
+   "name": "CrossCurve replay",
+   "on": "base",
+   "runs": 6,
+   "complete": 6,
+   "fullLoop": {
+    "n": 6,
+    "min": 2,
+    "median": 2.5,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 6,
+    "min": -1,
+    "median": 0.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 6,
+    "min": 1,
+    "median": 1.0,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 6,
+    "min": 2,
+    "median": 2.5,
+    "p90": 3,
+    "max": 3
+   }
+  },
+  {
+   "race": "crosscurve_eth",
+   "name": "CrossCurve replay",
+   "on": "unichain",
+   "runs": 4,
+   "complete": 4,
+   "fullLoop": {
+    "n": 4,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 2
+   },
+   "alarm": {
+    "n": 4,
+    "min": -1,
+    "median": -1.0,
+    "p90": -1,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 4,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 4,
+    "min": 1,
+    "median": 1.0,
+    "p90": 1,
+    "max": 1
+   }
+  },
+  {
+   "race": "kyber_base",
+   "name": "KyberSwap Elastic replay",
+   "on": "base",
+   "runs": 5,
+   "complete": 5,
+   "fullLoop": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 5,
+    "min": -1,
+    "median": -1,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 5,
+    "min": 1,
+    "median": 1,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 5,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   }
+  },
+  {
+   "race": "kyber_base",
+   "name": "KyberSwap Elastic replay",
+   "on": "unichain",
+   "runs": 4,
+   "complete": 4,
+   "fullLoop": {
+    "n": 4,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 2
+   },
+   "alarm": {
+    "n": 4,
+    "min": -1,
+    "median": -1.0,
+    "p90": -1,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 4,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 4,
+    "min": 1,
+    "median": 1.0,
+    "p90": 1,
+    "max": 1
+   }
+  },
+  {
+   "race": "pattern",
+   "name": "Drain pattern (KyberSwap shape)",
+   "on": "base",
+   "runs": 26,
+   "complete": 26,
+   "fullLoop": {
+    "n": 26,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 26,
+    "min": -1,
+    "median": -1.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 26,
+    "min": 1,
+    "median": 1.0,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 26,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   }
+  },
+  {
+   "race": "pattern",
+   "name": "Drain pattern (KyberSwap shape)",
+   "on": "unichain",
+   "runs": 15,
+   "complete": 15,
+   "fullLoop": {
+    "n": 15,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 15,
+    "min": -1,
+    "median": -1,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 15,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "exitOtherChain": {
+    "n": 15,
+    "min": 1,
+    "median": 1,
+    "p90": 2,
+    "max": 2
+   }
+  }
+ ]
+}

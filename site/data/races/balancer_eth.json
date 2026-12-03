@@ -1,0 +1,352 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "base",
+  "originTx": "0xe791244e81cd40eaca44035f2526c44593f47c1955cd795a33dda6756815bb55",
+  "originBlock": 67001473,
+  "originTime": 1796322163,
+  "alarm": {
+   "tx": "0xcb2fcff4e333d5d5a4ebc02d2897fac7faca6150922ea686cfe78b4711665071",
+   "block": 9873536,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xfa7e8f811514899358beaf4101f37964906c6ad4d2e7d744d415f89bc3d518b9",
+    "block": 67001479,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x53e335a59b6dcff55aac248dc673b80448b949c7271c0ae9c24b5ebea7faaf18",
+    "block": 69469737,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 1,
+  "at": "2026-12-03T18:22:50Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "base",
+  "originTx": "0x7fd394feacbb8ec573a57ccb3b80ae3c26d720e18fbcde7a1bd5d46f9213cf60",
+  "originBlock": 67002050,
+  "originTime": 1796322278,
+  "alarm": {
+   "tx": "0x5df1656ff7591e515ff561239d72787ddca6520da5ef74e2eb0ebc6cdc870378",
+   "block": 9873641,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xcbc3b8bb1273c00db3204b012815cc760f1b086c46b37e7faa53b86b7afaae7e",
+    "block": 67002054,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x85308134ff8527b8aef3b641356fb0254fc303ef9dce9cf78afabd579507df4f",
+    "block": 69469852,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 2,
+  "at": "2026-12-03T18:24:43Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "base",
+  "originTx": "0xcfc5f21069ee97b8fd8d02e42b6c271991bdbd27fd3e3db459fcf02f97aff7bc",
+  "originBlock": 67002388,
+  "originTime": 1796322346,
+  "alarm": {
+   "tx": "0xa794aef7f2bc4a801ffb3b1fdc484dc766441f511e3e47762dd53d74342b6d6f",
+   "block": 9873705,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x6faf97f93c96748191e908c5e9e673c64ee0dfd7e20adc460c6ee80ffdc4169b",
+    "block": 67002396,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0x07dcf355ec0d9fc3d7f53b8e18d4581d9b886b57eae2d5d65a033b2cffd85123",
+    "block": 69469921,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 3,
+  "at": "2026-12-03T18:25:53Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "base",
+  "originTx": "0x1c438e968c043f2130617aad21d7f1174b75fa84a181b874d246b22510e991aa",
+  "originBlock": 67002786,
+  "originTime": 1796322426,
+  "alarm": {
+   "tx": "0x23276d1e87fa0e239d5a33aa80e160b490d647f7c314f90d8494f9762b9eef26",
+   "block": 9873777,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xa66a392dcca1339ad13895f62aa77c33e5f1451c07c86504e2904ab5c0a6effc",
+    "block": 67002796,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0x65c2a44df7494cf1b90b54753d25434858581505d865ae1f78150cebe65af9d9",
+    "block": 69470001,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 4,
+  "at": "2026-12-03T18:27:13Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "base",
+  "originTx": "0x9be02fcd919ec1759dc66a911ae4eb15256226cf75c375077b4ba1fae07acd3a",
+  "originBlock": 67003082,
+  "originTime": 1796322485,
+  "alarm": {
+   "tx": "0x70a61730af42f958e336cd3b3fd9050da81cac3bc078302e0126f95fddfc4e99",
+   "block": 9873830,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x3e4ab6de9a2081ad07561d552059f456775c561b2d641ed898cccb05704e8f2e",
+    "block": 67003090,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x7e1a45585c1a5ee310704e0e3741aa5b411af5a60db4ddcf0b63092397fb9d1c",
+    "block": 69470059,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 5,
+  "at": "2026-12-03T18:28:10Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "unichain",
+  "originTx": "0x50cb2f8e2acda4d9f27acad4d97c81999b3e902a13970b822874c31e6347da5f",
+  "originBlock": 69470131,
+  "originTime": 1796322559,
+  "alarm": {
+   "tx": "0x0bf99d18dcf1c943c1b45ba1a782634d923e77d2a142e9e19eac70c55582a996",
+   "block": 9873897,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x5c8d662716d1e9b65a96a0b0906d8ef9a03fde0a9d8ea87ba107e25e54009615",
+    "block": 67003459,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x1dd24ad9c5dd35a65d3fdff8379c533c75235ca08bfea3bb92c83206982b3c03",
+    "block": 69470133,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 6,
+  "at": "2026-12-03T18:29:24Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "unichain",
+  "originTx": "0x08a4edb5e1697c68bb3805457eddbf81326924be7561250e9b8b71daa01eabad",
+  "originBlock": 69470204,
+  "originTime": 1796322632,
+  "alarm": {
+   "tx": "0x776c7625f844b9d63b1448622037806e327a207fae535f877e901a183e55a3ea",
+   "block": 9873966,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xc6a93fe0a4c4f4fcd224dd7b9aab220ec685c147f27eb772c0ef85e8177f365f",
+    "block": 67003827,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0xd5f7df15e109d3c3d247f36a9aad2f63702c52ca6d30f60141cc337e2590e721",
+    "block": 69470207,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 7,
+  "at": "2026-12-03T18:30:38Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "unichain",
+  "originTx": "0xaca7c7ee38975455d927222553ccc1e9830e2b7908465adca02c8652eebb36fc",
+  "originBlock": 69472690,
+  "originTime": 1796325118,
+  "alarm": {
+   "tx": "0x824a0e26238ea05c3f34e7d76b2372ae71e946defd2fc2629d90dd61297ff71b",
+   "block": 9876241,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x236f696e02ff039bfd8216ab164767e26959ba77a8d23aca973450dc69801881",
+    "block": 67016254,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x111bba2602902f58ffe2e66b91c1b0549754dd018533b2eacd249b319dd4b8d4",
+    "block": 69472692,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 8,
+  "at": "2026-12-03T19:12:03Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "unichain",
+  "originTx": "0xdd78a56e40587eb95e737ff5ab2b3a592f816014a712d4fbd6eabeee311256f1",
+  "originBlock": 69472773,
+  "originTime": 1796325201,
+  "alarm": {
+   "tx": "0xcc4552a868a2d429937aa3fbddbbcac854a4dbe31bac812dd3134991fcd4e4c0",
+   "block": 9876318,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xb005ee6c133110e60775298c95ef56f571ce4d974300b39b9b5ecbade3dc07e8",
+    "block": 67016670,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x7c220266c4d9b80d48f924cb54a90ba448140b6e04f01ac1652076f14381841a",
+    "block": 69472775,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 9,
+  "at": "2026-12-03T19:13:33Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_balancer_eth",
+  "family": 3,
+  "on": "unichain",
+  "originTx": "0x041e23ac78bbd6ed276f0abd438917ed50a002d679ffcacd9ef8aab944c34bf2",
+  "originBlock": 69473391,
+  "originTime": 1796325819,
+  "alarm": {
+   "tx": "0x5d8d51dfacc757451ef5a1a0e248b425a06d107bef32e3db1ca725faefab4bc9",
+   "block": 9876890,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x8448f64f01f32500f4e1c5b958dcbec3360a60aacbcd863c1ff927d61419b7b8",
+    "block": 67019759,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x677c5656766429523c7bbd7b7d13f15c3e4a72539923cee48fe28abcd1ba7322",
+    "block": 69473393,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Base",
+   "seconds": 88
+  },
+  "run": 10,
+  "at": "2026-12-03T19:24:23Z"
+ }
+]
