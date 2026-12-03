@@ -1,0 +1,48 @@
+{
+  "balancer": {
+    "rule": "most swaps on one pool inside one transaction",
+    "threshold": 20,
+    "normal": {
+      "txs": 30,
+      "max": 5,
+      "days": "27-29 Oct 2025",
+      "chains": "Ethereum, Base, Optimism",
+      "note": "the busiest ordinary transactions of those days"
+    },
+    "attack": {
+      "txs": 3,
+      "min": 120,
+      "max": 121
+    }
+  },
+  "kyber": {
+    "rule": "pools in one transaction that each show mint + burn + 2 swaps",
+    "threshold": 3,
+    "normal": {
+      "txs": 28,
+      "max": 1,
+      "days": "20 Nov 2023",
+      "chains": "Ethereum, Base, Optimism, Arbitrum",
+      "note": "every ordinary transaction that showed the pattern on even one pool"
+    },
+    "attack": {
+      "txs": 3,
+      "min": 3,
+      "max": 6
+    }
+  },
+  "crosscurve": {
+    "rule": "ExpressExecuted from the receiver",
+    "threshold": 1,
+    "normal": {
+      "max": 0,
+      "days": "the 30 days before the attack",
+      "chains": "Ethereum",
+      "fromBlock": 24148792
+    },
+    "attack": {
+      "min": 1,
+      "max": 1
+    }
+  }
+}
