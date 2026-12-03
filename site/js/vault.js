@@ -1,14 +1,10 @@
 // Try it: a judge deposits test tokens from their own wallet into the watched pool, and can withdraw any time.
 // Reads go to public endpoints; writes go through the visitor's wallet (window.ethereum), one click per transaction.
 import { NETWORKS, SEL, call, word, big, bool, short, deployments } from "./chain.js";
+import { connect, ensureChain as switchTo, send as sendTx } from "./wallet.js";
 
 const $ = (s) => document.querySelector(s);
 const deps = await deployments("../../");
-const CHAIN_HEX = { base: "0x14a34", unichain: "0x515" };
-const ADD_CHAIN = {
-  base: { chainId: "0x14a34", chainName: "Base Sepolia", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://sepolia.base.org"], blockExplorerUrls: ["https://base-sepolia.blockscout.com"] },
-  unichain: { chainId: "0x515", chainName: "Unichain Sepolia", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://sepolia.unichain.org"], blockExplorerUrls: ["https://unichain-sepolia.blockscout.com"] },
-};
 const S = {
   faucet: "0xde5f72fd",
   approve: "0x095ea7b3",
@@ -37,7 +33,6 @@ function log(html, bad = false) {
 }
 
 const fmt = (wei) => (Number(wei / 10n ** 14n) / 1e4).toLocaleString("en-GB", { maximumFractionDigits: 2 });
-const txLink = (h) => `<a href="${NETWORKS[net].tx}${h}" target="_blank" rel="noopener">${short(h)}</a>`;
 
 function decodeString(hex) {
   const b = hex.slice(2);
@@ -89,39 +84,8 @@ async function refresh() {
 
 // ---------------------------------------------------------------- wallet
 
-const eth = () => window.ethereum;
-
-async function ensureChain() {
-  const want = CHAIN_HEX[net];
-  const have = await eth().request({ method: "eth_chainId" });
-  if (have.toLowerCase() === want) return;
-  try {
-    await eth().request({ method: "wallet_switchEthereumChain", params: [{ chainId: want }] });
-  } catch (e) {
-    if (e.code === 4902 || /Unrecognized|not added/i.test(e.message || "")) {
-      await eth().request({ method: "wallet_addEthereumChain", params: [ADD_CHAIN[net]] });
-    } else throw e;
-  }
-}
-
-async function send(to, data, label) {
-  await ensureChain();
-  const hash = await eth().request({ method: "eth_sendTransaction", params: [{ from: account, to, data }] });
-  const line = log(`${label}: waiting for ${txLink(hash)}`);
-  for (let i = 0; i < 90; i++) {
-    const r = await eth().request({ method: "eth_getTransactionReceipt", params: [hash] }).catch(() => null);
-    if (r) {
-      if (r.status !== "0x1") {
-        line.remove();
-        throw new Error(`${label} reverted (${short(hash)})`);
-      }
-      line.innerHTML = `${label}: confirmed ${txLink(hash)}`;
-      return hash;
-    }
-    await new Promise((res) => setTimeout(res, 1000));
-  }
-  throw new Error(`${label} not confirmed after 90 s`);
-}
+const ensureChain = () => switchTo(net);
+const send = (to, data, label) => sendTx(net, account, to, data, label, log).then((r) => r.hash);
 
 async function guard(btn, fn) {
   btn.disabled = true;
@@ -135,10 +99,8 @@ async function guard(btn, fn) {
 }
 
 $("#connect").addEventListener("click", async () => {
-  if (!eth()) return log("No browser wallet found. Install one (MetaMask, Rabby, Coinbase Wallet) and reload.", true);
   try {
-    [account] = await eth().request({ method: "eth_requestAccounts" });
-    await ensureChain();
+    account = await connect(net);
     $("#who").innerHTML = `Connected ${short(account)} on ${NETWORKS[net].name}`;
     $("#connect").textContent = "Connected";
     $("#s-connect").classList.add("done");
