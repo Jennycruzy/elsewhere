@@ -1,19 +1,65 @@
 # ELSEWHERE
 
+[![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
 [![Sourcify](https://img.shields.io/badge/Sourcify-15%2F15%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 [![tests](https://img.shields.io/badge/forge%20tests-60%20passing-1f7a4d)](#run-it-yourself)
+[![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
-When a DeFi protocol is drained on one chain, the attacker usually goes on to drain the same protocol on the other
-chains, one after another. ELSEWHERE watches every chain at once, and the moment the first drain lands it pulls your
-liquidity out of that protocol on all your other chains, before the attacker gets there.
+**When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
+chain in seconds, before the attacker gets there.**
 
-**Site: [elsewhere.38-49-216-59.sslip.io](https://elsewhere.38-49-216-59.sslip.io/)** · the three attacks replayed against
-their own clocks, every live run, a [live status page](https://elsewhere.38-49-216-59.sslip.io/app/) that reads the
-contracts from your browser, **[set off a drain yourself](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** from your own wallet and watch both
-networks get out, and **[try it with your own wallet](https://elsewhere.38-49-216-59.sslip.io/app/vault/)**: take free test tokens, deposit into a
-watched pool, and withdraw.
+The attacker of KyberSwap Elastic went from Base to Ethereum in 62 seconds. The attacker of Balancer V2 went from
+Ethereum to Base in 88. Nobody pulls their liquidity out by hand that fast. ELSEWHERE watches every chain at once, and
+the first drain is its signal to leave everywhere else.
+
+**[Site](https://elsewhere.38-49-216-59.sslip.io/)** · **[Set off a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** · [Live status](https://elsewhere.38-49-216-59.sslip.io/app/) ·
+[Try it with your wallet](https://elsewhere.38-49-216-59.sslip.io/app/vault/) · [Check every number](docs/verify.md)
+
+### What only ELSEWHERE does
+
+- **It protects you from other people's hacks.** The trigger is the attacker's own transaction inside a protocol you
+  don't control, not anything in your wallet.
+- **It pulls liquidity that is at work in pools, with no permission from the protocol.** No pause role, no
+  governance vote, no integration on the protocol's side.
+- **Its rules come from real exploits,** KyberSwap Elastic, Balancer V2 and CrossCurve, and each one is replayed live
+  from the attacker's own logs and timed against the attacker's real next move.
+- **Every number below is re-checked on chain** by one script, with no keys and nothing to install.
+
+### Measured
+
+<!-- proof:start (written by evidence/proof.py from site/data; do not edit by hand) -->
+| What | Measured |
+|---|---|
+| Live runs: a drain, the alarm on Lasna, both networks out | **70 of 70** complete; out on both networks in **2 s** at the median, **3 s** at the slowest |
+| Near misses: the drain's shape on too few pools | **50 of 50** quiet: no alarm, no exit |
+| Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
+| On-chain checks by `evidence/verify.py`, no keys needed | **1,061 passed, 0 failed** (2026-12-03) |
+| Contracts verified on Sourcify | **15 of 15** |
+| Foundry tests | **60 of 60** passing |
+<!-- proof:end -->
+
+### Check it yourself in 90 seconds
+
+1. Open **[Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** and press **Follow the most recent drain**: the drain, the watcher's
+   alarm on Reactive Lasna and the exit on both networks, each with its hash and its second. Or fire one from your
+   own wallet.
+2. Open any row of [Full loop, both directions](#full-loop-both-directions) in the explorers: three networks, one
+   drain.
+3. Run `python3 evidence/verify.py`: it re-reads every live run, near miss, deployed address and real attack
+   transaction from public RPCs and prints what passed.
+
+### For the judges
+
+| Judged on | Where to see it |
+|---|---|
+| **Execution:** reactive transactions and the callbacks they trigger | Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
+| **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
+| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [mainnet cost](#what-it-costs-to-run) 8 to 15 cents a day |
+| **Craft:** readable code, working demo, documentation | Tests and CI on every push, 15 contracts verified on Sourcify, [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
+| **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
+
+### How it runs
 
 Detection and the cross-chain exit both run on Reactive Network: a reactive contract on Reactive reads the drain
 on the origin chain and sends the exit callback to the vault on every other chain. Nobody has to be awake, and no bot
@@ -152,6 +198,7 @@ python3 evidence/health.py                      # is everything armed right now?
 python3 evidence/race.py pattern --on base      # fire a drain on Base Sepolia, time the full loop (needs PRIVATE_KEY)
 python3 evidence/near_miss.py --on base        # the drain's shape on too few pools: must stay quiet (needs PRIVATE_KEY)
 python3 evidence/summary.py                     # medians and slowest full loop over every live run
+python3 evidence/proof.py --tests              # the "Measured" table above, rebuilt from the data, Sourcify and forge
 python3 evidence/mainnet_cost.py                # a day of Balancer V2 swaps priced on Reactive mainnet
 python3 evidence/reactive_lag.py --network lasna  # how fast each origin chain reaches Reactive
 python3 evidence/cost.py                        # what the deployment has cost so far

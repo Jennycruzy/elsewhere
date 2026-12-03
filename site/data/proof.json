@@ -1,0 +1,53 @@
+{
+ "generatedAt": "2026-12-03T22:32:45Z",
+ "runs": {
+  "total": 70,
+  "complete": 70,
+  "medianSeconds": 2,
+  "maxSeconds": 3
+ },
+ "nearMiss": {
+  "runs": 50,
+  "quiet": 50,
+  "alarms": 0,
+  "exits": 0,
+  "unread": 0
+ },
+ "verify": {
+  "checkedAt": "2026-12-03T22:28:14Z",
+  "passed": 1061,
+  "failed": 0,
+  "parts": [
+   "deployments",
+   "races",
+   "controls",
+   "incidents"
+  ]
+ },
+ "sourcify": {
+  "verified": 15,
+  "total": 15
+ },
+ "tests": {
+  "total": 60,
+  "passing": 60,
+  "ranAt": "2026-12-03T22:32:45Z"
+ },
+ "attackerGaps": [
+  {
+   "incident": "balancer-2025-11-03",
+   "nextChain": "Base",
+   "seconds": 88
+  },
+  {
+   "incident": "crosscurve-2026-02-01",
+   "nextChain": "Arbitrum",
+   "seconds": 1960
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "nextChain": "Ethereum",
+   "seconds": 62
+  }
+ ]
+}

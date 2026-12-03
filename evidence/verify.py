@@ -252,6 +252,10 @@ def main():
         if a.only in (None, name):
             fn(t)
     print(f"\n{t.ok} checks passed, {len(t.failed)} failed")
+    if a.only is None:  # a full run is the one the site and README quote
+        out = {"checkedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "passed": t.ok,
+               "failed": len(t.failed), "parts": list(parts)}
+        (ROOT / "site" / "data" / "verify.json").write_text(json.dumps(out, indent=1) + "\n")
     raise SystemExit(1 if t.failed else 0)
 
 
