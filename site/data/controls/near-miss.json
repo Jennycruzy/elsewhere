@@ -1,0 +1,26 @@
+[
+ {
+  "on": "base",
+  "pools": 1,
+  "originTx": "0xdfddb2fee512b73865d54bc5b9abf1bd05f02a88ab6fc00d604a3f4d5948096c",
+  "originBlock": 67050096,
+  "originTime": 1796331888,
+  "waited": 60,
+  "alarm": false,
+  "exits": [],
+  "readFrom": {
+   "alarm": 9882488,
+   "base": 67050083,
+   "unichain": 69479456
+  },
+  "readTo": {
+   "alarm": 9882549,
+   "base": 67050418,
+   "unichain": 69479523
+  },
+  "readEnough": true,
+  "quiet": true,
+  "run": 1,
+  "at": "2026-12-03T21:05:53Z"
+ }
+]

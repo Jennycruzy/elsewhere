@@ -2,12 +2,14 @@
 """Check every number this repository shows against the chains themselves. Python 3 only, no keys, no installs.
 
   python3 evidence/verify.py              # everything
-  python3 evidence/verify.py --only races # one part: deployments, races or incidents
+  python3 evidence/verify.py --only races # one part: deployments, races, controls or incidents
 
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
              Alarm on Reactive Lasna names that origin tx, each vault's Exited names it too, and every "seconds"
              figure equals exit block time minus origin block time
+controls     every live near miss (the drain's shape on too few pools): the tx succeeded, and no Alarm on Lasna
+             and no Exited on either vault names it in the blocks the run read
 incidents    every real attack tx in site/data/incidents/*.json exists on mainnet, sent by the attacker, in the
              recorded block, at the recorded time, with the recorded number of logs
 
@@ -170,6 +172,54 @@ def verify_races(t):
         print(f"site/data/races/{path.name}: {len(rows)} runs, {len(t.failed) - before} failures")
 
 
+def logs_between(chain_id, address, topic0, frm, to, span):
+    out, b = [], frm
+    while b <= to:
+        e = min(b + span - 1, to)
+        got = rpc(chain_id, "eth_getLogs", [{"address": address, "topics": [topic0], "fromBlock": hex(b),
+                                              "toBlock": hex(e)}], want=False)
+        if got is None:  # every endpoint failed: never let an unread range pass as an empty one
+            raise RuntimeError(f"chain {chain_id}: could not read logs {b}-{e}")
+        out += got
+        b = e + 1
+    return out
+
+
+def verify_controls(t):
+    """Near misses: each tx succeeded, and no Alarm or Exited names it anywhere in the blocks the run read."""
+    path = ROOT / "site" / "data" / "controls" / "near-miss.json"
+    if not path.exists():
+        return
+    watcher = json.loads((ROOT / "deployments" / "5318007.json").read_text())["watcher"]
+    vaults = {n: json.loads((ROOT / "deployments" / f"{c}.json").read_text())["vault"] for n, c in NET_IDS.items()}
+    rows = json.loads(path.read_text())
+    before = len(t.failed)
+    for row in rows:
+        tag = f"near-miss.json run {row['run']}"
+        r = receipt(t, NET_IDS[row["on"]], row["originTx"], tag)
+        if r is None:
+            continue
+        t.check(r["status"] == "0x1", f"{tag}: tx did not succeed")
+        tx = int(row["originTx"], 16)
+        try:
+            check_near_miss(t, tag, row, tx, watcher, vaults)
+        except RuntimeError as e:
+            t.check(False, f"{tag}: {e}")
+    quiet = sum(r["quiet"] for r in rows)
+    print(f"site/data/controls/near-miss.json: {len(rows)} near misses ({quiet} quiet), {len(t.failed) - before} failures")
+
+
+def check_near_miss(t, tag, row, tx, watcher, vaults):
+    """The chain must agree with the file: an Alarm or Exited names the near miss only where the file says so."""
+    alarms = logs_between(5318007, watcher, ALARM, row["readFrom"]["alarm"], row["readTo"]["alarm"], 1000)
+    named = any(word(lg["data"], 0) == tx for lg in alarms)
+    t.check(named == row["alarm"], f"{tag}: file says alarm={row['alarm']}, chain says {named}")
+    for name, cid in NET_IDS.items():
+        exits = logs_between(cid, vaults[name], EXITED, row["readFrom"][name], row["readTo"][name], 100)
+        named = any(word(lg["data"], 1) == tx for lg in exits)
+        t.check(named == (name in row["exits"]), f"{tag}: {name} exit file/chain disagree")
+
+
 def verify_incidents(t):
     for path in sorted((ROOT / "site" / "data" / "incidents").glob("*.json")):
         inc = json.loads(path.read_text())
@@ -193,10 +243,11 @@ def verify_incidents(t):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", choices=["deployments", "races", "incidents"])
+    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents"])
     a = ap.parse_args()
     t = Tally()
-    parts = {"deployments": verify_deployments, "races": verify_races, "incidents": verify_incidents}
+    parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
+             "incidents": verify_incidents}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)
