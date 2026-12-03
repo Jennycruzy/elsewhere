@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ELSEWHERE · run a drain yourself</title>
+    <meta name="description" content="Fire the drain pattern from your own wallet and watch ELSEWHERE pull the vault out of the pools on both test networks, every step a transaction you can open." />
+    <link rel="icon" href="../../img/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../css/site.css" />
+    <link rel="stylesheet" href="../../css/app.css" />
+    <link rel="stylesheet" href="../../css/vault.css" />
+    <link rel="stylesheet" href="../../css/drain.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="wordmark" href="../../" aria-label="ELSEWHERE home">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="3" width="11" height="3" fill="currentColor" /><rect x="0" y="12" width="6" height="3" fill="#e0321c" /><rect x="13" y="3" width="5" height="3" fill="currentColor" opacity=".25" /></svg>
+          ELSEWHERE
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="../../#attacks">Real attacks</a>
+          <a href="../../#how">How it works</a>
+          <a href="../vault/">Try it</a>
+          <a href="./" aria-current="page">Run a drain</a>
+          <a class="status-link" href="../"><span class="lamp" data-armed-lamp></span><span>Status</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="state">
+        <div class="wrap grid">
+          <p class="label label-col">Run a drain</p>
+          <div class="body-col">
+            <h1 class="display h1">Set it off yourself. Time it to the second.</h1>
+            <p class="lede">
+              One click sends the drain shape of a real attack (add liquidity, swap twice, remove, on three watched
+              pools in one transaction) from your own wallet. Then this page reads the chains: the watcher's alarm on
+              Reactive Lasna, and the vault leaving the pools on both networks.
+            </p>
+            <div class="nets" role="tablist" aria-label="Network">
+              <button class="net on" role="tab" data-net="base" aria-selected="true">Base Sepolia</button>
+              <button class="net" role="tab" data-net="unichain" aria-selected="false">Unichain Sepolia</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-rule steps-section">
+        <div class="wrap">
+          <ol class="steps">
+            <li class="step">
+              <p class="label">01</p>
+              <div>
+                <h2 class="h3">Right now</h2>
+                <dl class="kv small" id="state"></dl>
+              </div>
+            </li>
+            <li class="step">
+              <p class="label">02</p>
+              <div>
+                <h2 class="h3">Fire it</h2>
+                <p class="prose">Any browser wallet with a little test ETH for gas. The drain contract brings its own test tokens, takes nothing from anyone, and lets one drain through every two minutes for everyone, because each one costs the watcher Reactive gas.</p>
+                <div class="row">
+                  <button class="btn ghost" id="connect">Connect wallet</button>
+                  <button class="btn" id="fire" disabled>Fire the drain on Base Sepolia</button>
+                </div>
+                <p class="mono note" id="who"></p>
+                <p class="mono note" id="fire-note"></p>
+                <p class="prose after">No wallet or no test ETH? <button class="linkish" id="watch-latest">Follow the most recent drain anyone fired</button>, read from the chains the same way.</p>
+              </div>
+            </li>
+            <li class="step">
+              <p class="label">03</p>
+              <div>
+                <h2 class="h3">What the chains say</h2>
+                <ol class="timeline" id="timeline" aria-live="polite"></ol>
+                <p class="verdict-line" id="verdict"></p>
+                <p class="prose after">Seconds are block time minus the drain's block time, so they are whole seconds and the networks' clocks can differ by one. The pools go back in 30 seconds after an exit, ready for the next drain.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="log mono" id="log" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap grid">
+        <p class="label-col mono">ELSEWHERE</p>
+        <p class="body-col mono">Test networks only. Nothing here asks for a signature except the transactions you click, and each one is shown in your wallet first.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../../js/drain.js"></script>
+  </body>
+</html>

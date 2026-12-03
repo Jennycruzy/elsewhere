@@ -1,0 +1,110 @@
+/* Run a drain: the live timeline of one drain, read from the chains. */
+
+.timeline {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.tl {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  gap: 4px var(--gutter);
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-faint);
+}
+
+.tl-t {
+  font: 600 clamp(20px, 2.2vw, 28px) / 1 var(--mono);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-what {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tl-what strong {
+  font: 600 16px / 1.25 var(--display);
+}
+
+.tl-what .dim,
+.tl-tx .dim {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.tl-tx {
+  font-size: 13px;
+  text-align: right;
+}
+
+.tl.hit {
+  color: var(--ink);
+  animation: tl-land 0.5s var(--ease-out);
+}
+
+.tl.hit .tl-t {
+  color: var(--signal);
+}
+
+#tl-drain.hit .tl-t {
+  color: var(--ink);
+}
+
+@keyframes tl-land {
+  from {
+    background: var(--signal-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.verdict-line {
+  margin: 18px 0 0;
+  font: 500 18px / 1.4 var(--display);
+  min-height: 1.4em;
+}
+
+.verdict-line strong {
+  color: var(--signal);
+}
+
+.linkish {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.linkish:disabled {
+  color: var(--ink-faint);
+  cursor: progress;
+}
+
+@media (max-width: 640px) {
+  .tl {
+    grid-template-columns: 5.5em minmax(0, 1fr);
+  }
+
+  .tl-tx {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl.hit {
+    animation: none;
+  }
+}
