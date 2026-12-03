@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build
+        run: forge build --sizes
+      - name: Test (unit, real-attack fixtures, Base Sepolia fork)
+        run: forge test -vv
+
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Site data is in step with the deployments
+        run: |
+          python3 evidence/sync_site.py
+          git diff --exit-code -- site/data/deployments site/data/races/index.json
+      - name: Every page and script the site loads exists
+        run: |
+          for f in $(grep -rhoE '(src|href)="[^"#:]+\.(js|css|svg)"' site --include=*.html | sed -E 's/.*="(.*)"/\1/' | sort -u); do
+            n=$(basename "$f"); find site -name "$n" | grep -q . || { echo "missing $f"; exit 1; }
+          done
+          echo ok
