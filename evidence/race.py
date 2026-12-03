@@ -87,17 +87,23 @@ def deployment(chain_id):
 def reenter_all(net, dep, family):
     """Put every pool of `family` back in, waiting out the re-entry delay if a recent exit is still inside it."""
     delay = int(cast("call", dep["vault"], "reentryDelay()(uint32)", "--rpc-url", net["rpc"]).split()[0])
-    for pool in dep[POOL_KEYS[family]]:
+
+    def state(pool):
         info = cast("call", dep["vault"], "pool(address)((bool,bool,uint256,address,address,uint24,int24,int24,"
                     "uint256,uint256,uint256,uint256,uint64,uint256))", pool, "--rpc-url", net["rpc"])
         fields = [f.strip() for f in info.strip("()").split(",")]
-        out, exited_at = fields[1] == "true", int(fields[12].split()[0])
+        return fields[1] == "true", int(fields[12].split()[0])
+
+    for pool in dep[POOL_KEYS[family]]:
+        out, exited_at = state(pool)
         if not out:
             continue
         wait = exited_at + delay - int(time.time()) + 3
         if wait > 0:
             time.sleep(wait)
         for attempt in range(10):  # the chain's clock can trail ours by a few seconds
+            if attempt and not state(pool)[0]:
+                break  # a shareholder (the keeper) put it back first
             try:
                 cast("send", dep["vault"], "reenter(address,uint256,uint256)", pool, "0", "0",
                      "--rpc-url", net["rpc"], "--private-key", os.environ["PRIVATE_KEY"])
