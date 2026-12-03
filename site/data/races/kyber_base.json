@@ -17,13 +17,15 @@
     "tx": "0x2f4e018dc7c2028062961e2182ea707af57890ca04e40e36b470518fa0e2bd96",
     "block": 66867079,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 1600
    },
    "unichain": {
     "tx": "0x68fbf5cbdb8e6974932221f143c0b70f0ace9109dfde1a79c2f60c79eaf3a0ff",
     "block": 69442857,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 2000
    }
   },
   "complete": true,
@@ -32,7 +34,8 @@
    "seconds": 62
   },
   "run": 1,
-  "at": "2026-12-03T10:54:47Z"
+  "at": "2026-12-03T10:54:47Z",
+  "fullLoopMs": 2000
  },
  {
   "kind": "replay",
@@ -52,13 +55,15 @@
     "tx": "0xd52fb066cfdfdb260ff4c896bbcb1d93382455cec1346078da2eee4417386584",
     "block": 67022352,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 800
    },
    "unichain": {
     "tx": "0xe0b08cdc9334f92cc5a795009579a93d613c370b9640a5f4352a2f82f7a6cec9",
     "block": 69473912,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 1600
    }
   },
   "complete": true,
@@ -67,7 +72,8 @@
    "seconds": 62
   },
   "run": 2,
-  "at": "2026-12-03T19:32:26Z"
+  "at": "2026-12-03T19:32:26Z",
+  "fullLoopMs": 1600
  },
  {
   "kind": "replay",
@@ -87,13 +93,15 @@
     "tx": "0x382e518b4bf853925e04f804fe47bd48cf4af6e311ff58c3b683b22adabcafec",
     "block": 67023392,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 1600
    },
    "unichain": {
     "tx": "0x69508fda22784088d086111942d9abe2166b319401fec6c02ed136b0d40a0ff6",
     "block": 69474120,
     "poolsPulled": 2,
-    "seconds": 3
+    "seconds": 3,
+    "ms": 2400
    }
   },
   "complete": true,
@@ -102,7 +110,8 @@
    "seconds": 62
   },
   "run": 3,
-  "at": "2026-12-03T19:35:56Z"
+  "at": "2026-12-03T19:35:56Z",
+  "fullLoopMs": 2400
  },
  {
   "kind": "replay",
@@ -122,13 +131,15 @@
     "tx": "0xb20fbc590824265885e7d8ff98790644299801a778cd9493d7e431160037ef09",
     "block": 67024497,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 1400
    },
    "unichain": {
     "tx": "0xa4e0d95f44dd308de4db77b77f49dbce70e1c1a00570ae12f1d87d5c2c0a01c2",
     "block": 69474341,
     "poolsPulled": 2,
-    "seconds": 3
+    "seconds": 3,
+    "ms": 2200
    }
   },
   "complete": true,
@@ -137,7 +148,8 @@
    "seconds": 62
   },
   "run": 4,
-  "at": "2026-12-03T19:39:33Z"
+  "at": "2026-12-03T19:39:33Z",
+  "fullLoopMs": 2200
  },
  {
   "kind": "replay",
@@ -157,13 +169,15 @@
     "tx": "0x79b6b23fd331f2b2296c39e588f126f1374ff70a94042da71f2761ccb59d0412",
     "block": 67025112,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 800
    },
    "unichain": {
     "tx": "0x1cf567a0261bc3e64860b3eaf2849e303bf5c885b011532ab63f153ba653df96",
     "block": 69474464,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 1600
    }
   },
   "complete": true,
@@ -172,7 +186,8 @@
    "seconds": 62
   },
   "run": 5,
-  "at": "2026-12-03T19:41:35Z"
+  "at": "2026-12-03T19:41:35Z",
+  "fullLoopMs": 1600
  },
  {
   "kind": "replay",
@@ -192,13 +207,15 @@
     "tx": "0x04ff678ae7ba0922be5e69a7dccc00ffbef33fc15ec985bec801ec7e89ffb127",
     "block": 67025391,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 800
    },
    "unichain": {
     "tx": "0x954014138d9af537f1beaba6b41e8198e5d1bab2bffb0796fa2d06fdeea86f17",
     "block": 69474520,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 1800
    }
   },
   "complete": true,
@@ -207,7 +224,8 @@
    "seconds": 62
   },
   "run": 6,
-  "at": "2026-12-03T19:42:31Z"
+  "at": "2026-12-03T19:42:31Z",
+  "fullLoopMs": 1800
  },
  {
   "kind": "replay",
@@ -227,13 +245,15 @@
     "tx": "0x6effc4cc5b852e1d4781c760f710e2e8e0451f52264ca8055bddccb8039b24a0",
     "block": 67025737,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 1200
    },
    "unichain": {
     "tx": "0x410f5352ee490a6a0d86a03588c8781b94cf3d9e1764952e33def0b6da51fab0",
     "block": 69474589,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 2000
    }
   },
   "complete": true,
@@ -242,7 +262,8 @@
    "seconds": 62
   },
   "run": 7,
-  "at": "2026-12-03T19:43:41Z"
+  "at": "2026-12-03T19:43:41Z",
+  "fullLoopMs": 2000
  },
  {
   "kind": "replay",
@@ -262,13 +283,15 @@
     "tx": "0x8ae17b3ea8782d6dcde32d527a1dcf68b16bf6a2d6bb1ee8118021ea85a84e00",
     "block": 67026014,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 1600
    },
    "unichain": {
     "tx": "0xf39edc593d5f2dfe0a022c92106899e816be1392fb5021ed88f53cdddc361a85",
     "block": 69474644,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 2000
    }
   },
   "complete": true,
@@ -277,7 +300,8 @@
    "seconds": 62
   },
   "run": 8,
-  "at": "2026-12-03T19:44:35Z"
+  "at": "2026-12-03T19:44:35Z",
+  "fullLoopMs": 2000
  },
  {
   "kind": "replay",
@@ -297,13 +321,15 @@
     "tx": "0xec554a5edf8f0671ec317f4832d96652a69a636a50fc5ff0b237dba25742b598",
     "block": 67026268,
     "poolsPulled": 2,
-    "seconds": 1
+    "seconds": 1,
+    "ms": 1400
    },
    "unichain": {
     "tx": "0xc8047fb6c76c42136e37e7a158a2e7ace0c543bc531d2d79050d2fe365bbdcbe",
     "block": 69474695,
     "poolsPulled": 2,
-    "seconds": 2
+    "seconds": 2,
+    "ms": 2000
    }
   },
   "complete": true,
@@ -312,6 +338,7 @@
    "seconds": 62
   },
   "run": 9,
-  "at": "2026-12-03T19:45:26Z"
+  "at": "2026-12-03T19:45:26Z",
+  "fullLoopMs": 2000
  }
 ]

@@ -94,7 +94,10 @@ def main():
     proof = {
         "generatedAt": now(),
         "runs": {"total": summary["runs"], "complete": summary["complete"],
-                 "medianSeconds": num(summary["fullLoop"]["median"]), "maxSeconds": summary["fullLoop"]["max"]},
+                 "medianSeconds": num(summary["fullLoop"]["median"]), "maxSeconds": summary["fullLoop"]["max"],
+                 "medianMs": num(summary["fullLoopMs"]["median"]) if summary.get("fullLoopMs") else None,
+                 "p90Ms": summary["fullLoopMs"]["p90"] if summary.get("fullLoopMs") else None,
+                 "maxMs": summary["fullLoopMs"]["max"] if summary.get("fullLoopMs") else None},
         "nearMiss": summary.get("nearMiss"),
         "verify": verify,
         "sourcify": {"verified": sum(m in ("match", "exact_match") for m in matches), "total": len(contracts)},
@@ -113,7 +116,9 @@ def write_readme(p):
     gaps = sorted(p["attackerGaps"], key=lambda g: g["seconds"])
     rows = [
         f"| Live runs: a drain, the alarm on Lasna, both networks out | **{r['complete']} of {r['total']}** complete; "
-        f"out on both networks in **{r['medianSeconds']} s** at the median, **{r['maxSeconds']} s** at the slowest |",
+        + (f"out on both networks in **{r['medianMs']:,} ms** at the median, {r['p90Ms']:,} ms at p90, "
+         f"**{r['maxMs']:,} ms** at the slowest |" if r.get("medianMs") else
+         f"out on both networks in **{r['medianSeconds']} s** at the median, **{r['maxSeconds']} s** at the slowest |"),
     ]
     if nm:
         rows.append(f"| Near misses: the drain's shape on too few pools | **{nm['quiet']} of {nm['runs']}** quiet: "
@@ -131,10 +136,43 @@ def write_readme(p):
     s, n = re.subn(r"<!-- proof:start.*?<!-- proof:end -->", block, s, flags=re.S)
     if n != 1:
         raise SystemExit("README.md has no proof block")
+    s = loops_block(s, load(DATA / "summary.json"))
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)
     path.write_text(s)
+
+
+NAMES = {"pattern": "Drain pattern (KyberSwap shape)", "kyber_base": "KyberSwap Elastic replay",
+         "balancer_eth": "Balancer V2 replay", "crosscurve_eth": "CrossCurve replay"}
+ORDER = ["pattern", "kyber_base", "balancer_eth", "crosscurve_eth"]
+
+
+def loops_block(s, summary):
+    """The per-attack full-loop table, from site/data/summary.json."""
+    net = {"base": "Base Sepolia", "unichain": "Unichain Sepolia"}
+    ms = lambda x: f"{num(x):,} ms"  # noqa: E731
+    rows = []
+    for g in sorted(summary["groups"], key=lambda g: (ORDER.index(g["race"]) if g["race"] in ORDER else 9, g["on"])):
+        fl, same, other = g["fullLoopMs"], g["exitSameChainMs"], g["exitOtherChainMs"]
+        rows.append(f"| {NAMES.get(g['race'], g['race'])} | {net[g['on']]} | {g['complete']} of {g['runs']} | "
+                    f"{ms(same['median'])} | {ms(other['median'])} | **{ms(fl['median'])}** | {ms(fl['p90'])} | "
+                    f"{ms(fl['max'])} |")
+    f = summary["fullLoopMs"]
+    block = ("<!-- loops:start (written by evidence/proof.py from site/data/summary.json; do not edit by hand) -->\n"
+             f"**{summary['runs']} live runs, {summary['complete']} complete: out on both networks in "
+             f"{ms(f['median'])} at the median, {ms(f['p90'])} at p90, {ms(f['max'])} at the slowest.**\n\n"
+             "| Drain | Fired on | Complete | Exit on the same network, median | Exit on the other network, median "
+             "| Full loop, median | p90 | Slowest |\n|---|---|---|---|---|---|---|---|\n" + "\n".join(rows) +
+             "\n\nTimes are block slot times: Base Sepolia makes exactly five blocks a second and Unichain Sepolia one, "
+             "so a block's time is its timestamp plus 200 ms for each earlier block in the same second "
+             "([`evidence/add_ms.py`](evidence/add_ms.py); `--grid` shows the grid holding). The full loop is the "
+             "later of the two exits, so it covers every leg: the drain, Reactive Lasna, the watcher's rule, both "
+             "callbacks and both vaults.\n<!-- loops:end -->")
+    s, n = re.subn(r"<!-- loops:start.*?<!-- loops:end -->", block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no loops block")
+    return s
 
 
 if __name__ == "__main__":

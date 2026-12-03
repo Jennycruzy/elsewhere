@@ -31,7 +31,7 @@ the first drain is its signal to leave everywhere else.
 <!-- proof:start (written by evidence/proof.py from site/data; do not edit by hand) -->
 | What | Measured |
 |---|---|
-| Live runs: a drain, the alarm on Lasna, both networks out | **70 of 70** complete; out on both networks in **2 s** at the median, **3 s** at the slowest |
+| Live runs: a drain, the alarm on Lasna, both networks out | **70 of 70** complete; out on both networks in **2,000 ms** at the median, 2,800 ms at p90, **3,000 ms** at the slowest |
 | Near misses: the drain's shape on too few pools | **50 of 50** quiet: no alarm, no exit |
 | Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
 | On-chain checks by `evidence/verify.py`, no keys needed | **1,061 passed, 0 failed** (2026-12-03) |
@@ -105,21 +105,22 @@ tokens, test attacker, replayer and public drain on both networks.
 ### Full loop, both directions
 
 Each run: a drain on one network → the watcher's alarm on Lasna → both vaults exit every pool of that protocol.
-Seconds are measured from the drain's block time to each exit's block time; "full loop" is the later of the two
-exits, so it covers every leg.
+<!-- loops:start (written by evidence/proof.py from site/data/summary.json; do not edit by hand) -->
+**70 live runs, 70 complete: out on both networks in 2,000 ms at the median, 2,800 ms at p90, 3,000 ms at the slowest.**
 
-**70 live runs, 70 complete: out on both networks in 2 s at the median, 3 s at the slowest.**
+| Drain | Fired on | Complete | Exit on the same network, median | Exit on the other network, median | Full loop, median | p90 | Slowest |
+|---|---|---|---|---|---|---|---|
+| Drain pattern (KyberSwap shape) | Base Sepolia | 26 of 26 | 1,400 ms | 1,900 ms | **1,900 ms** | 2,400 ms | 2,800 ms |
+| Drain pattern (KyberSwap shape) | Unichain Sepolia | 15 of 15 | 2,000 ms | 1,600 ms | **2,000 ms** | 3,000 ms | 3,000 ms |
+| KyberSwap Elastic replay | Base Sepolia | 5 of 5 | 800 ms | 1,800 ms | **1,800 ms** | 2,200 ms | 2,400 ms |
+| KyberSwap Elastic replay | Unichain Sepolia | 4 of 4 | 2,000 ms | 1,500 ms | **2,000 ms** | 2,000 ms | 2,000 ms |
+| Balancer V2 replay | Base Sepolia | 5 of 5 | 1,600 ms | 1,800 ms | **1,800 ms** | 2,600 ms | 3,000 ms |
+| Balancer V2 replay | Unichain Sepolia | 5 of 5 | 2,000 ms | 1,600 ms | **2,000 ms** | 2,000 ms | 3,000 ms |
+| CrossCurve replay | Base Sepolia | 6 of 6 | 1,400 ms | 2,100 ms | **2,100 ms** | 2,600 ms | 2,800 ms |
+| CrossCurve replay | Unichain Sepolia | 4 of 4 | 2,000 ms | 1,300 ms | **2,000 ms** | 2,000 ms | 2,000 ms |
 
-| Drain | Fired on | Complete | Full loop, median | Full loop, slowest |
-|---|---|---|---|---|
-| Drain pattern (KyberSwap shape) | Base Sepolia | 26 of 26 | 2 s | 3 s |
-| Drain pattern (KyberSwap shape) | Unichain Sepolia | 15 of 15 | 2 s | 3 s |
-| KyberSwap Elastic replay | Base Sepolia | 5 of 5 | 2 s | 3 s |
-| KyberSwap Elastic replay | Unichain Sepolia | 4 of 4 | 2 s | 2 s |
-| Balancer V2 replay | Base Sepolia | 5 of 5 | 2 s | 3 s |
-| Balancer V2 replay | Unichain Sepolia | 5 of 5 | 2 s | 3 s |
-| CrossCurve replay | Base Sepolia | 6 of 6 | 2.5 s | 3 s |
-| CrossCurve replay | Unichain Sepolia | 4 of 4 | 2 s | 2 s |
+Times are block slot times: Base Sepolia makes exactly five blocks a second and Unichain Sepolia one, so a block's time is its timestamp plus 200 ms for each earlier block in the same second ([`evidence/add_ms.py`](evidence/add_ms.py); `--grid` shows the grid holding). The full loop is the later of the two exits, so it covers every leg: the drain, Reactive Lasna, the watcher's rule, both callbacks and both vaults.
+<!-- loops:end -->
 
 From [`site/data/summary.json`](site/data/summary.json) (`evidence/summary.py`). Two of the runs:
 
@@ -146,8 +147,8 @@ network. The watcher sees the same events, in the same order, that it would have
 - **Origin block → Reactive.** Base Sepolia and Unichain Sepolia blocks reach Lasna within a second; on mainnet,
   Base and Arbitrum within 1 s and Ethereum within 6 s (600 Reactive blocks each,
   [`site/data/lag/`](site/data/lag), `evidence/reactive_lag.py`).
-- **Alarm → exit.** The callback lands on both destination networks 1 to 3 seconds after the drain block, in all
-  70 live runs.
+- **Drain → exit.** Every exit of every live run landed within 3,000 ms of the drain block, the fastest in 800 ms
+  ([full table](#full-loop-both-directions)).
 
 ### What it costs to run
 

@@ -7,7 +7,7 @@
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
              Alarm on Reactive Lasna names that origin tx, each vault's Exited names it too, and every "seconds"
-             figure equals exit block time minus origin block time
+             figure equals exit block time minus origin block time (every "ms" figure, the same on the block grid)
 controls     every live near miss (the drain's shape on too few pools): the tx succeeded, and no Alarm on Lasna
              and no Exited on either vault names it in the blocks the run read
 incidents    every real attack tx in site/data/incidents/*.json exists on mainnet, sent by the attacker, in the
@@ -76,6 +76,22 @@ def block_time(chain_id, number):
     if key not in _times:
         _times[key] = int(rpc(chain_id, "eth_getBlockByNumber", [hex(number), False])["timestamp"], 16)
     return _times[key]
+
+
+# Chains whose blocks sit on a fixed grid, in ms per block. Base Sepolia makes exactly five blocks a second under
+# whole-second timestamps, Unichain Sepolia exactly one (measured: evidence/add_ms.py --grid). Reactive Lasna's
+# spacing varies, so its times stay in whole seconds.
+GRID_MS = {84532: 200, 1301: 1000}
+
+
+def block_ms(chain_id, number):
+    """A block's slot time in ms: its timestamp plus one grid step for every earlier block with the same timestamp."""
+    step = GRID_MS[chain_id]
+    ts = block_time(chain_id, number)
+    k = 0
+    while k < 1000 // step - 1 and block_time(chain_id, number - k - 1) == ts:
+        k += 1
+    return ts * 1000 + k * step
 
 
 def receipt(t, chain_id, tx, tag):
@@ -169,6 +185,9 @@ def verify_races(t):
                     t.check(word(hit[0]["data"], 2) == ex["poolsPulled"], f"{tag}: {name} poolsPulled differs")
                 secs = block_time(cid, int(e["blockNumber"], 16)) - t0
                 t.check(secs == ex["seconds"], f"{tag}: {name} exit seconds {ex['seconds']} != {secs}")
+                if "ms" in ex:
+                    ms = block_ms(cid, int(e["blockNumber"], 16)) - block_ms(origin, row["originBlock"])
+                    t.check(ms == ex["ms"], f"{tag}: {name} exit ms {ex['ms']} != {ms}")
         print(f"site/data/races/{path.name}: {len(rows)} runs, {len(t.failed) - before} failures")
 
 

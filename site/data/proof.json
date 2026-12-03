@@ -1,10 +1,13 @@
 {
- "generatedAt": "2026-12-03T22:32:45Z",
+ "generatedAt": "2026-12-03T22:56:43Z",
  "runs": {
   "total": 70,
   "complete": 70,
   "medianSeconds": 2,
-  "maxSeconds": 3
+  "maxSeconds": 3,
+  "medianMs": 2000,
+  "p90Ms": 2800,
+  "maxMs": 3000
  },
  "nearMiss": {
   "runs": 50,
