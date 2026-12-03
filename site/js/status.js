@@ -138,13 +138,42 @@ async function vaultExits(net) {
     .map((l) => ({ incident: Number(BigInt(l.topics[1])), tx: l.transaction_hash, time: Date.parse(l.block_timestamp) / 1000 }));
 }
 
+// Drain times: every recorded run already carries its block time, so only drains fired by visitors are read from
+// the chain, a few at a time, because the public endpoints refuse a burst of requests (429).
+const SHOWN = 30;
 const originTime = {};
+const recordedExits = {}; // originTx -> { base: { tx, s }, unichain: { tx, s } }
+const recorded = (async () => {
+  const names = await loadJSON("../data/races/index.json").catch(() => []);
+  const files = await Promise.all(names.map((n) => loadJSON(`../data/races/${n}.json`).catch(() => [])));
+  for (const r of files.flat()) {
+    const key = r.originTx.toLowerCase();
+    originTime[key] = r.originTime;
+    recordedExits[key] = Object.fromEntries(Object.entries(r.exits).map(([n, e]) => [n, { tx: e.tx, s: e.seconds }]));
+  }
+})();
+let active = 0;
+const waiting = [];
+async function limited(fn) {
+  if (active >= 4) await new Promise((res) => waiting.push(res));
+  active++;
+  try {
+    return await fn();
+  } finally {
+    active--;
+    waiting.shift()?.();
+  }
+}
 async function timeOfTx(net, hash) {
-  if (originTime[hash]) return originTime[hash];
-  const tx = await rpc(net, "eth_getTransactionByHash", [hash]);
-  if (!tx?.blockNumber) return null;
-  const b = await rpc(net, "eth_getBlockByNumber", [tx.blockNumber, false]);
-  return (originTime[hash] = Number(big(b.timestamp)));
+  await recorded;
+  const key = hash.toLowerCase();
+  if (originTime[key]) return originTime[key];
+  return limited(async () => {
+    const tx = await rpc(net, "eth_getTransactionByHash", [hash]);
+    if (!tx?.blockNumber) return null;
+    const b = await rpc(net, "eth_getBlockByNumber", [tx.blockNumber, false]);
+    return (originTime[key] = Number(big(b.timestamp)));
+  });
 }
 
 async function incidents() {
@@ -155,8 +184,9 @@ async function incidents() {
     vaultExits("unichain").catch(() => []),
   ]);
   const exits = { base: exitsBase, unichain: exitsUni };
+  const latest = alarms.sort((x, y) => Number(big(y.topics[1]) - big(x.topics[1]))).slice(0, SHOWN);
   const rows = await Promise.all(
-    alarms.map(async (l) => {
+    latest.map(async (l) => {
       const incident = Number(big(l.topics[1]));
       const fam = Number(big(l.topics[2]));
       const chainId = Number(big(l.topics[3]));
@@ -165,17 +195,22 @@ async function incidents() {
       const t0 = net ? await timeOfTx(net, originTx).catch(() => null) : null;
       const conf = confirms.filter((c) => Number(big(c.topics[1])) === incident).length;
       const out = {};
+      const known = recordedExits[originTx.toLowerCase()] || {};
       for (const n of ["base", "unichain"]) {
         const e = exits[n].find((x) => x.incident === incident);
-        if (e) out[n] = { ...e, s: t0 ? e.time - t0 : null };
+        if (known[n]) out[n] = known[n];
+        else if (e) out[n] = { ...e, s: t0 ? e.time - t0 : null };
       }
       return { incident, fam, net, originTx, alarmTx: l.transactionHash, conf, out };
     }),
   );
   rows.sort((x, y) => y.incident - x.incident);
   const cell = (r, n) => (r.out[n] ? `${r.out[n].s != null ? `<span class="s">${r.out[n].s} s</span>` : ""}${a(n, r.out[n].tx)}` : `<span class="dim">older than the explorer's page</span>`);
+  const more = alarms.length > rows.length
+    ? `<p class="mono dim">${alarms.length} alarms in all; the latest ${rows.length} are shown. Every recorded run is in the repository's site/data/races.</p>`
+    : "";
   $("#incidents").innerHTML = rows.length
-    ? `<table><thead><tr><th>#</th><th>Family</th><th>Drain</th><th>Alarm · Lasna</th><th>Out · Base Sepolia</th><th>Out · Unichain Sepolia</th><th>Confirmed</th></tr></thead><tbody>${rows
+    ? more + `<table><thead><tr><th>#</th><th>Family</th><th>Drain</th><th>Alarm · Lasna</th><th>Out · Base Sepolia</th><th>Out · Unichain Sepolia</th><th>Confirmed</th></tr></thead><tbody>${rows
         .map(
           (r, i) => `<tr style="--i:${i}">
         <td class="n">${r.incident}</td>
