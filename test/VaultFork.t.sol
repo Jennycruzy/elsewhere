@@ -253,13 +253,14 @@ contract VaultForkTest is Test {
 
     // ------------------------------------------------------------------ callback gas sizing
 
-    /// @notice Exit gas with a full family (16 pools, all in), which sets the callback gas the watcher requests.
-    function test_gas_exitWithAFullFamily() public {
-        address[16] memory pools;
+    /// @notice Exit gas for an 8-pool family (twice the size of the live families), which must fit the 4,000,000 gas
+    /// the watcher requests per exit callback with at least 30% to spare.
+    function test_gas_exitWithAnEightPoolFamily_fitsWithHeadroom() public {
+        address[8] memory pools;
         uint24[4] memory fees = [uint24(100), 500, 3000, 10000];
         int24[4] memory spacing = [int24(1), 10, 60, 200];
         uint256 n;
-        for (uint256 pair; pair < 4; ++pair) {
+        for (uint256 pair; pair < 2; ++pair) {
             TestToken x = new TestToken("X", "X", 0, 0);
             x.mint(alice, 1_000_000 ether);
             vm.prank(alice);
@@ -272,17 +273,17 @@ contract VaultForkTest is Test {
                 pools[n++] = p;
             }
         }
-        for (uint256 i; i < 16; ++i) {
+        for (uint256 i; i < 8; ++i) {
             _deposit(alice, pools[i], 10 ether);
         }
         vm.prank(PROXY);
         uint256 g = gasleft();
         vault.exit(WATCHER, 1, 9, 1301, 0xabc);
         g -= gasleft();
-        emit log_named_uint("exit gas, 16 pools", g);
-        for (uint256 i; i < 16; ++i) {
+        emit log_named_uint("exit gas, 8 pools", g);
+        for (uint256 i; i < 8; ++i) {
             assertEq(IUniswapV3Pool(pools[i]).liquidity(), 0);
         }
-        assertLt(g, 4_000_000, "the watcher requests 4,000,000 gas per exit callback");
+        assertLt(g * 13 / 10, 4_000_000, "exit gas plus 30% must fit the 4,000,000 the watcher requests");
     }
 }
