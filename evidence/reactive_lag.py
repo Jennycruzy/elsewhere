@@ -33,7 +33,7 @@ NAMES = {
 def rpc(url, method, params):
     req = urllib.request.Request(url, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
                                                        "params": params}).encode(),
-                                 headers={"content-type": "application/json"})
+                                 headers={"content-type": "application/json", "user-agent": "elsewhere-evidence"})
     for attempt in range(4):
         try:
             return json.load(urllib.request.urlopen(req, timeout=30))["result"]
