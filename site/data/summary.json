@@ -289,5 +289,12 @@
     "max": 2
    }
   }
- ]
+ ],
+ "nearMiss": {
+  "runs": 50,
+  "quiet": 50,
+  "alarms": 0,
+  "exits": 0,
+  "unread": 0
+ }
 }
