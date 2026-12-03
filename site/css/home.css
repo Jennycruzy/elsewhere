@@ -301,7 +301,8 @@
   stroke: var(--ink);
 }
 
-.dots circle {
+.dots circle,
+.dots rect {
   fill: var(--ink);
 }
 
@@ -592,4 +593,19 @@
 
 #foot-addresses a {
   color: var(--ink-soft);
+}
+
+/* live runs: the latest ten, the rest behind one button */
+.runs-sum {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+#runs tr[hidden] {
+  display: none;
+}
+
+.runs-more {
+  margin-top: 20px;
 }

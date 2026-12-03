@@ -189,11 +189,17 @@ const what = (r) =>
     ? `Live drain<small>KyberSwap shape on real Uniswap v3 pools</small>`
     : `Replay · ${{ replay_kyber_base: "KyberSwap", replay_balancer_eth: "Balancer", replay_crosscurve_eth: "CrossCurve" }[r.fixture] || r.fixture}<small>the attacker's own logs, re-emitted</small>`;
 const exitCell = (r, net) => (r.exits[net] ? `<span class="s">${r.exits[net].seconds} s</span>${link(net, r.exits[net].tx)}` : "–");
-$("#runs").innerHTML = `<div class="runs-wrap"><table>
+// newest first; the latest few open, the rest one click away
+const FIRST = 10;
+const newest = allRuns.slice().reverse();
+const loops = allRuns.map((r) => Math.max(...Object.values(r.exits).map((e) => e.seconds))).sort((a, b) => a - b);
+const median = loops.length ? (loops.length % 2 ? loops[(loops.length - 1) / 2] : (loops[loops.length / 2 - 1] + loops[loops.length / 2]) / 2) : 0;
+$("#runs").innerHTML = `<p class="runs-sum mono">${allRuns.length} runs · out on both networks in ${median} s at the median, ${loops[loops.length - 1]} s at the slowest</p>
+  <div class="runs-wrap"><table>
   <thead><tr><th>Run</th><th>Drain</th><th>Alarm · Lasna</th><th>Out · Base Sepolia</th><th>Out · Unichain Sepolia</th></tr></thead>
-  <tbody>${allRuns
+  <tbody>${newest
     .map(
-      (r) => `<tr>
+      (r, i) => `<tr${i >= FIRST ? ' class="later" hidden' : ""}>
       <td class="what">${what(r)}</td>
       <td data-label="Drain">${netOf[r.on]}<br>${link(r.on, r.originTx)}</td>
       <td data-label="Alarm · Lasna">${link("lasna", r.alarm.tx)}</td>
@@ -201,7 +207,16 @@ $("#runs").innerHTML = `<div class="runs-wrap"><table>
       <td data-label="Out · Unichain Sepolia">${exitCell(r, "unichain")}</td>
     </tr>`,
     )
-    .join("")}</tbody></table></div>`;
+    .join("")}</tbody></table></div>${
+    newest.length > FIRST ? `<button class="btn ghost runs-more" id="runs-more">Show all ${newest.length} runs</button>` : ""
+  }`;
+$("#runs-more")?.addEventListener("click", (e) => {
+  const btn = e.currentTarget;
+  const open = btn.dataset.open !== "1";
+  document.querySelectorAll("#runs tr.later").forEach((tr) => (tr.hidden = !open));
+  btn.dataset.open = open ? "1" : "0";
+  btn.textContent = open ? `Show the latest ${FIRST}` : `Show all ${newest.length} runs`;
+});
 
 // dot strip: every exit so far, stacked by whole second
 (function dots() {
@@ -209,7 +224,9 @@ $("#runs").innerHTML = `<div class="runs-wrap"><table>
   const maxS = Math.max(5, liveMax + 1);
   const W = 260;
   const counts = exitSeconds.reduce((m, s) => ((m[s] = (m[s] || 0) + 1), m), {});
-  const H = 40 + Math.max(...Object.values(counts)) * 15;
+  const tallest = Math.max(...Object.values(counts));
+  const bars = tallest > 15; // past fifteen a stack of dots stops fitting: one bar per second, count on top
+  const H = bars ? 200 : 40 + tallest * 15;
   const pad = 18;
   const x = (s) => pad + (s / maxS) * (W - pad * 2);
   const stack = {};
@@ -217,18 +234,26 @@ $("#runs").innerHTML = `<div class="runs-wrap"><table>
   svg += `<line class="tick" x1="${pad}" x2="${W - pad}" y1="${H}" y2="${H}"/>`;
   for (let s = 0; s <= maxS; s++) svg += `<line class="tick" x1="${x(s)}" x2="${x(s)}" y1="${H}" y2="${H + 5}"/><text class="lbl" x="${x(s)}" y="${H + 20}" text-anchor="middle">${s}</text>`;
   svg += `<text class="lbl" x="${W - pad}" y="${H + 40}" text-anchor="end">seconds, drain to exit</text>`;
-  exitSeconds
-    .slice()
-    .sort((a, b) => a - b)
-    .forEach((s, i) => {
-      const k = (stack[s] = (stack[s] || 0) + 1);
-      svg += `<circle cx="${x(s)}" cy="${H - 9 - (k - 1) * 15}" r="5.5" style="opacity:0;transition:opacity .4s ${i * 80}ms"/>`;
+  if (bars) {
+    Object.entries(counts).forEach(([sec, n], i) => {
+      const h = ((H - 40) * n) / tallest;
+      svg += `<rect x="${x(+sec) - 7}" y="${H - h}" width="14" height="${h}" style="opacity:0;transition:opacity .4s ${i * 120}ms"/>`;
+      svg += `<text class="lbl" x="${x(+sec)}" y="${H - h - 7}" text-anchor="middle">${n}</text>`;
     });
+  } else {
+    exitSeconds
+      .slice()
+      .sort((a, b) => a - b)
+      .forEach((s, i) => {
+        const k = (stack[s] = (stack[s] || 0) + 1);
+        svg += `<circle cx="${x(s)}" cy="${H - 9 - (k - 1) * 15}" r="5.5" style="opacity:0;transition:opacity .4s ${i * 80}ms"/>`;
+      });
+  }
   svg += `<text class="note" x="${pad}" y="14">${exitSeconds.length} exits · ${liveMin}–${liveMax} s</text></svg>`;
   host.innerHTML = svg;
   const dio = new IntersectionObserver((es) => {
     if (!es[0].isIntersecting) return;
-    host.querySelectorAll("circle").forEach((c) => (c.style.opacity = 1));
+    host.querySelectorAll("circle, rect").forEach((c) => (c.style.opacity = 1));
     dio.disconnect();
   }, { threshold: 0.4 });
   dio.observe(host);
