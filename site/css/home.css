@@ -173,21 +173,6 @@
   color: var(--ink-soft);
 }
 
-.replay {
-  flex: none;
-  background: none;
-  border: 1px solid var(--ink);
-  font: 12.5px var(--mono);
-  color: var(--ink);
-  padding: 7px 12px;
-  cursor: pointer;
-}
-
-.replay:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 /* ---------------------------------------------------------------- rules */
 
 .rule {

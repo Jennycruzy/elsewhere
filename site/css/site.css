@@ -248,7 +248,7 @@ p {
 
 .lamp.on {
   background: var(--ink);
-  animation: lamp 2.4s var(--ease-in-out) infinite;
+  animation: lamp 2.4s var(--ease-out) infinite;
 }
 
 .lamp.off {
@@ -256,9 +256,30 @@ p {
 }
 
 @keyframes lamp {
-  50% {
-    opacity: 0.25;
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 45%, transparent);
   }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+/* small outlined action, used for replay and refresh */
+.replay {
+  flex: none;
+  background: none;
+  border: 1px solid var(--ink);
+  font: 12.5px var(--mono);
+  color: var(--ink);
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.replay:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (max-width: 720px) {

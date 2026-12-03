@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ELSEWHERE · live status</title>
+    <meta name="description" content="Is ELSEWHERE armed right now? The watcher on Reactive Lasna and both vaults, read live from the chains in your browser." />
+    <link rel="icon" href="../img/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/site.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="wordmark" href="../" aria-label="ELSEWHERE home">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="3" width="11" height="3" fill="currentColor" /><rect x="0" y="12" width="6" height="3" fill="#e0321c" /><rect x="13" y="3" width="5" height="3" fill="currentColor" opacity=".25" /></svg>
+          ELSEWHERE
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="../#attacks">Real attacks</a>
+          <a href="../#live">Live runs</a>
+          <a href="../#how">How it works</a>
+          <a class="status-link" href="./" aria-current="page"><span class="lamp" data-armed-lamp></span><span>Status</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="state">
+        <div class="wrap grid">
+          <p class="label label-col">Live status</p>
+          <div class="body-col">
+            <h1 class="display state-word" id="state-word" aria-live="polite">Checking</h1>
+            <p class="lede" id="state-line">Reading the watcher on Reactive Lasna and both vaults from public endpoints, in your browser.</p>
+            <div class="clock-row mono">
+              <span id="checked">–</span>
+              <div class="sweep" aria-hidden="true"><div class="sweep-bar" id="sweep"></div></div>
+              <button class="replay" type="button" id="refresh">Check now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-rule panels-section">
+        <div class="wrap">
+          <div class="panels" id="panels"></div>
+        </div>
+      </section>
+
+      <section class="section-rule">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col">Incidents</p>
+            <div class="body-col">
+              <h2 class="display h2">Every alarm the watcher has raised.</h2>
+              <p class="lede">
+                Read from the watcher's Alarm and ExitConfirmed events on Lasna, and each vault's Exited events.
+                Seconds run from the drain's block to the exit's block.
+              </p>
+            </div>
+          </div>
+          <div class="incidents-live" id="incidents"><p class="mono dim">Reading events…</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap grid">
+        <p class="label-col mono">ELSEWHERE</p>
+        <p class="body-col mono">Nothing on this page is cached or served by us: every value is a call to a public endpoint made by your browser just now.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../js/status.js"></script>
+  </body>
+</html>
