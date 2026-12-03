@@ -60,11 +60,24 @@ def rpc(url, method, params):
 
 
 def cast(*args):
-    return subprocess.run(["cast", *args], capture_output=True, text=True, check=True).stdout.strip()
+    for _ in range(6):  # public RPCs can lag a moment behind our own last send
+        r = subprocess.run(["cast", *args], capture_output=True, text=True)
+        if r.returncode == 0 or "nonce too low" not in r.stderr:
+            break
+        time.sleep(2)
+    if r.returncode != 0:
+        shown = ["<key>" if a == os.environ.get("PRIVATE_KEY") else a for a in args]
+        raise RuntimeError(f"cast {' '.join(shown)} failed: {r.stderr.strip()[-400:]}")
+    return r.stdout.strip()
 
 
 def block_time(url, number):
-    return int(rpc(url, "eth_getBlockByNumber", [hex(number), False])["timestamp"], 16)
+    for _ in range(20):  # a load-balanced RPC may not have the block on every backend yet
+        b = rpc(url, "eth_getBlockByNumber", [hex(number), False])
+        if b:
+            return int(b["timestamp"], 16)
+        time.sleep(1)
+    raise RuntimeError(f"block {number} not found on {url}")
 
 
 def deployment(chain_id):
@@ -84,8 +97,15 @@ def reenter_all(net, dep, family):
         wait = exited_at + delay - int(time.time()) + 3
         if wait > 0:
             time.sleep(wait)
-        cast("send", dep["vault"], "reenter(address,uint256,uint256)", pool, "0", "0",
-             "--rpc-url", net["rpc"], "--private-key", os.environ["PRIVATE_KEY"])
+        for attempt in range(10):  # the chain's clock can trail ours by a few seconds
+            try:
+                cast("send", dep["vault"], "reenter(address,uint256,uint256)", pool, "0", "0",
+                     "--rpc-url", net["rpc"], "--private-key", os.environ["PRIVATE_KEY"])
+                break
+            except RuntimeError:
+                if attempt == 9:
+                    raise
+                time.sleep(3)
 
 
 def fire_pattern(net, dep):

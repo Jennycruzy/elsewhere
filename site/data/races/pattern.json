@@ -1,0 +1,64 @@
+[
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0xdc840baba843ce243ebda4b67971e9894f9f6e383143250fdce5046640b97a49",
+  "originBlock": 66862405,
+  "originTime": 1796294349,
+  "alarm": {
+   "tx": "0x7e1b970c13ef4b61a6d63beb7c9c64e97016ffc5e59f530257cb0740dc26e70c",
+   "block": 9848011,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x50da73f117eef6ac4d08d6e9db00b92f9d9930df62fd06d5299cfc396c987374",
+    "block": 66862413,
+    "poolsPulled": 4,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0xb00aaa69f6658b97473494182c30d182f4a555ce7f2127b0ae1231f6d37ad80c",
+    "block": 69441924,
+    "poolsPulled": 4,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "run": 1,
+  "at": "2026-12-03T10:39:15Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xe004555ecc548bf1ea1f75b3b1da5fc6e47499763b25b4142591bc1744401868",
+  "originBlock": 69442077,
+  "originTime": 1796294505,
+  "alarm": {
+   "tx": "0xe5e468fffad1185dc19f24b5c20317a4d9ac2bbdfa4f3f1614d4078c5f6065eb",
+   "block": 9848154,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x4094595c1675540898c6313238f8607754ceb00d23e6006dba833bcfe48fc369",
+    "block": 66863187,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xa3b00017503f7fbd7211bef4bbe11d886ff809ed5b7bb68a03146420eabf1543",
+    "block": 69442079,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "run": 2,
+  "at": "2026-12-03T10:41:51Z"
+ }
+]
