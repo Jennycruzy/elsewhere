@@ -16,10 +16,20 @@ const BLOCKSCOUT = { base: "https://base-sepolia.blockscout.com", unichain: "htt
 let net = "base";
 let account = null;
 let following = 0; // bumps to cancel an older follow when a new one starts
+let relayBusy = false; // the relay button is sending or following its drain
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const head = async (n) => parseInt(await rpc(n, "eth_blockNumber"), 16);
-const timeOf = async (n, b) => parseInt((await rpc(n, "eth_getBlockByNumber", ["0x" + b.toString(16), false])).timestamp, 16);
+// A block someone else just reported (the relay's drain) can be a moment ahead of the public RPC this page reads:
+// ask again until it is there.
+async function timeOf(n, b) {
+  for (let i = 0; i < 30; i++) {
+    const blk = await rpc(n, "eth_getBlockByNumber", ["0x" + b.toString(16), false]).catch(() => null);
+    if (blk) return parseInt(blk.timestamp, 16);
+    await sleep(500);
+  }
+  throw new Error(`Block ${b} on ${NETWORKS[n].name} did not appear on the public RPC within 15 s.`);
+}
 const drainOf = (n) => deps[n].publicDrain;
 
 function log(html, bad = false) {
@@ -170,6 +180,11 @@ async function refresh() {
     <div><dt>Vault pools out now</dt><dd>Base ${outB} of ${deps.base.pools.length} · Unichain ${outU} of ${deps.unichain.pools.length}</dd></div>
     <div><dt>Next drain</dt><dd>${wait ? `in ${wait} s (one every ${Number(big(await call(net, d, S.cooldown)))} s, for everyone)` : "ready now"}</dd></div>`;
   $("#fire").disabled = !account || wait > 0;
+  if (!relayBusy) {
+    $("#relay-fire").disabled = wait > 0;
+    if (wait > 0) $("#relay-note").textContent = `Someone fired one recently; ready in ${wait} s.`;
+    else if ($("#relay-note").textContent.startsWith("Someone")) $("#relay-note").textContent = "";
+  }
   $("#fire-note").textContent = !account ? "" : wait > 0 ? `Someone fired one recently; ready in ${wait} s.` : "";
 }
 
@@ -219,6 +234,34 @@ $("#fire").addEventListener("click", async (e) => {
   }
 });
 
+// No wallet: the site's relay sends drain() and hands back the hash; everything after is read from the chains.
+$("#relay-fire").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  relayBusy = true;
+  const note = $("#relay-note");
+  note.textContent = `Sending the drain on ${NETWORKS[net].name}…`;
+  try {
+    const [b, u, l] = await Promise.all([head("base"), head("unichain"), head("lasna")]);
+    const res = await fetch(`/api/drain?net=${net}`, { method: "POST" });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      note.textContent = body.wait ? `${body.error}: ready again in ${body.wait} s.` : body.error || `The relay answered ${res.status}.`;
+      return;
+    }
+    note.innerHTML = `Sent by the relay: ${txLink(body.net, body.hash)}. Now reading the chains.`;
+    await follow(body.net, body.hash, body.block, { base: b, unichain: u, lasna: l });
+    note.textContent = "";
+  } catch (err) {
+    note.textContent = "";
+    log(err.message || String(err), true);
+  } finally {
+    relayBusy = false;
+    btn.disabled = false;
+    await refresh().catch(() => {});
+  }
+});
+
 $("#watch-latest").addEventListener("click", async (e) => {
   const btn = e.currentTarget; // currentTarget is null again once the event has been dispatched
   btn.disabled = true;
@@ -240,7 +283,7 @@ document.querySelectorAll(".net").forEach((b) =>
       x.classList.toggle("on", x === b);
       x.setAttribute("aria-selected", x === b);
     });
-    $("#fire").textContent = `Fire the drain on ${NETWORKS[net].name}`;
+    $("#relay-fire").textContent = `Fire it for me on ${NETWORKS[net].name}`;
     if (!following) drawTimeline(net);
     if (account) $("#who").textContent = `Connected ${short(account)} on ${NETWORKS[net].name}`;
     await refresh().catch((err) => log(err.message, true));

@@ -41,9 +41,9 @@ the first drain is its signal to leave everywhere else.
 
 ### Check it yourself in 90 seconds
 
-1. Open **[Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** and press **Follow the most recent drain**: the drain, the watcher's
-   alarm on Reactive Lasna and the exit on both networks, each with its hash and its second. Or fire one from your
-   own wallet.
+1. Open **[Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** and press **Fire it for me**: no wallet needed. The page shows the
+   drain, the watcher's alarm on Reactive Lasna and the exit on both networks, each with its hash and its second.
+   (Or fire it from your own wallet, or follow the most recent drain anyone fired.)
 2. Open any row of [Full loop, both directions](#full-loop-both-directions) in the explorers: three networks, one
    drain.
 3. Run `python3 evidence/verify.py`: it re-reads every live run, near miss, deployed address and real attack
@@ -64,7 +64,9 @@ the first drain is its signal to leave everywhere else.
 Detection and the cross-chain exit both run on Reactive Network: a reactive contract on Reactive reads the drain
 on the origin chain and sends the exit callback to the vault on every other chain. Nobody has to be awake, and no bot
 has to be running for the exit. (On the test networks, a small keeper puts the pools back in 30 seconds after each
-exit, so the next visitor's drain has liquidity to pull. It is an ordinary shareholder: any depositor can do the same.)
+exit, so the next visitor's drain has liquidity to pull. It is an ordinary shareholder: any depositor can do the same.
+A relay, [`ops/relay.py`](ops/relay.py), sends the public drain for visitors with no wallet; it can call nothing
+else.)
 
 ## Why minutes matter
 
@@ -207,7 +209,8 @@ python3 evidence/cost.py                        # what the deployment has cost s
 Deploying your own copy: `script/DeployWatcher.s.sol` on Lasna, then `script/DeployChain.s.sol` on each network
 (with `WATCHER` set), then `script/ConfigureWatcher.s.sol` on Lasna. Always pass `--slow`.
 `script/DeployPublicDrain.s.sol` adds the drain anyone can fire; `ops/keeper.py setup` then `ops/keeper.py run`
-(or `ops/elsewhere-keeper.service`) puts the pools back in after every exit.
+(or `ops/elsewhere-keeper.service`) puts the pools back in after every exit; `ops/relay.py` (or
+`ops/elsewhere-relay.service`) fires the public drain for visitors with no wallet.
 
 ## Repository
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ELSEWHERE · run a drain yourself</title>
-    <meta name="description" content="Fire the drain pattern from your own wallet and watch ELSEWHERE pull the vault out of the pools on both test networks, every step a transaction you can open." />
+    <meta name="description" content="Fire the drain pattern, no wallet needed, and watch ELSEWHERE pull the vault out of the pools on both test networks, every step a transaction you can open." />
     <link rel="icon" href="../../img/mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +39,7 @@
             <h1 class="display h1">Set it off yourself. Time it to the second.</h1>
             <p class="lede">
               One click sends the drain shape of a real attack (add liquidity, swap twice, remove, on three watched
-              pools in one transaction) from your own wallet. Then this page reads the chains: the watcher's alarm on
+              pools in one transaction), with no wallet needed or from your own. Then this page reads the chains: the watcher's alarm on
               Reactive Lasna, and the vault leaving the pools on both networks.
             </p>
             <div class="nets" role="tablist" aria-label="Network">
@@ -64,14 +64,18 @@
               <p class="label">02</p>
               <div>
                 <h2 class="h3">Fire it</h2>
-                <p class="prose">Any browser wallet with a little test ETH for gas. The drain contract brings its own test tokens, takes nothing from anyone, and lets one drain through every two minutes for everyone, because each one costs the watcher Reactive gas.</p>
+                <p class="prose">No wallet needed: press the button and this site's relay sends the drain for you. Or send it from your own browser wallet with a little test ETH. The drain contract brings its own test tokens, takes nothing from anyone, and lets one drain through every two minutes for everyone, because each one costs the watcher Reactive gas.</p>
                 <div class="row">
+                  <button class="btn" id="relay-fire">Fire it for me on Base Sepolia</button>
+                </div>
+                <p class="mono note" id="relay-note"></p>
+                <div class="row own-wallet">
                   <button class="btn ghost" id="connect">Connect wallet</button>
-                  <button class="btn" id="fire" disabled>Fire the drain on Base Sepolia</button>
+                  <button class="btn ghost" id="fire" disabled>Fire from my wallet</button>
                 </div>
                 <p class="mono note" id="who"></p>
                 <p class="mono note" id="fire-note"></p>
-                <p class="prose after">No wallet or no test ETH? <button class="linkish" id="watch-latest">Follow the most recent drain anyone fired</button>, read from the chains the same way.</p>
+                <p class="prose after">Or <button class="linkish" id="watch-latest">follow the most recent drain anyone fired</button>, read from the chains the same way.</p>
               </div>
             </li>
             <li class="step">
