@@ -1,12 +1,18 @@
 # ELSEWHERE
 
+[![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
+[![Sourcify](https://img.shields.io/badge/Sourcify-13%2F13%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
+[![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
+[![tests](https://img.shields.io/badge/forge%20tests-56%20passing-1f7a4d)](#run-it-yourself)
+
 When a DeFi protocol is drained on one chain, the attacker usually goes on to drain the same protocol on the other
 chains, one after another. ELSEWHERE watches every chain at once, and the moment the first drain lands it pulls your
 liquidity out of that protocol on all your other chains, before the attacker gets there.
 
 **Site: [elsewhere.38-49-216-59.sslip.io](https://elsewhere.38-49-216-59.sslip.io/)** · the three attacks replayed against
-their own clocks, every live run, and a [live status page](https://elsewhere.38-49-216-59.sslip.io/app/) that reads the
-contracts from your browser.
+their own clocks, every live run, a [live status page](https://elsewhere.38-49-216-59.sslip.io/app/) that reads the
+contracts from your browser, and **[try it with your own wallet](https://elsewhere.38-49-216-59.sslip.io/app/vault/)**: take free test tokens, deposit
+into a watched pool, and withdraw.
 
 Detection and the cross-chain exit both run on Reactive Network: a reactive contract on Reactive reads the drain
 on the origin chain and sends the exit callback to the vault on every other chain. Nobody has to be awake, and no bot
@@ -37,7 +43,12 @@ ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minute
 | ElsewhereVault | Base Sepolia | [`0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f`](https://base-sepolia.blockscout.com/address/0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f) |
 | ElsewhereVault | Unichain Sepolia | [`0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f`](https://unichain-sepolia.blockscout.com/address/0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f) |
 
-Every other address (pools, tokens, the test attacker, the replayers) is in [`deployments/`](deployments).
+Every other address (pools, tokens, the test attacker, the replayers) is in [`deployments/`](deployments). All 13
+contracts we deployed are verified on Sourcify, so the source behind each address can be read and rebuilt:
+[watcher](https://repo.sourcify.dev/5318007/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E),
+[vault on Base Sepolia](https://repo.sourcify.dev/84532/0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f),
+[vault on Unichain Sepolia](https://repo.sourcify.dev/1301/0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f), plus the test
+tokens, test attacker and replayer on both networks.
 
 ### Full loop, both directions
 
