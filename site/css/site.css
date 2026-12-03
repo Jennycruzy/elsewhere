@@ -391,3 +391,118 @@ section {
 .foot a {
   color: var(--ink);
 }
+
+/* ---------------------------------------------------------------- race */
+
+.race {
+  position: relative;
+  width: 100%;
+}
+
+.race-svg {
+  display: block;
+  overflow: visible;
+}
+
+.race-axis line {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.race-axis text {
+  font: 11.5px var(--mono);
+  fill: var(--ink-soft);
+}
+
+.race-track {
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.race-name {
+  font: 600 15px var(--display);
+  font-variation-settings: "wdth" 108;
+  fill: var(--ink);
+}
+
+.race-role {
+  font: 11.5px var(--mono);
+  fill: var(--signal);
+}
+
+.race-bar {
+  fill: var(--ink);
+}
+
+.race-bar.lost {
+  fill: var(--signal);
+}
+
+.race-cap line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.race-cap text {
+  font: 500 12px var(--mono);
+  fill: var(--ink);
+}
+
+.race-cap {
+  transition: opacity 0.25s;
+}
+
+.race-hit line {
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+
+.race-hit circle {
+  fill: var(--paper);
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+
+.race-hit.landed circle {
+  animation: land 0.6s var(--ease-out);
+}
+
+@keyframes land {
+  0% {
+    r: 18;
+    stroke-width: 1;
+    opacity: 0;
+  }
+  100% {
+    r: 6;
+    stroke-width: 2;
+    opacity: 1;
+  }
+}
+
+.race-hit-label {
+  font: 500 12px var(--mono);
+  fill: var(--signal);
+}
+
+.race-hit-sub {
+  font: 12px var(--mono);
+  fill: var(--ink-soft);
+}
+
+.race-head line {
+  stroke: var(--signal);
+  stroke-width: 1.5;
+}
+
+.race-clock {
+  font: 600 13px var(--mono);
+  fill: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.race-speed {
+  font: 12px var(--mono);
+  fill: var(--ink-faint);
+}
