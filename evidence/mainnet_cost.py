@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""What watching a real protocol on Reactive mainnet would cost per day, from today's chains.
+
+The Balancer family watches the Balancer V2 Vault's Swap event (the Vault has the same address on every chain).
+Every event the watcher is subscribed to is one react() delivery it pays for, so a day's cost is a day's Swap events
+times the cost of one delivery. This script:
+
+  1. counts the last 24 hours of Vault Swap events on Ethereum, Base and Arbitrum (all Reactive mainnet origins);
+  2. reads Reactive mainnet's gas price;
+  3. takes the gas of an ordinary delivery measured on Lasna (site/data/cost.json, from evidence/cost.py) and prices
+     it two ways: gas x price (lower bound) and Reactive's published fee, price x (gas + 100,000) (upper bound);
+     the watcher's real reserve spend on Lasna fell between the two;
+  4. converts with REACT's price from CoinGecko at the moment of the run.
+
+  python3 evidence/mainnet_cost.py
+Writes site/data/mainnet-cost.json.
+"""
+import datetime
+import json
+import pathlib
+import time
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VAULT = "0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+SWAP = "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b"  # Swap(bytes32,address,address,uint256,uint256)
+CHAINS = {  # rpc endpoints, log window in blocks the public RPC accepts
+    "Ethereum": (["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"], 7200),
+    "Base": (["https://mainnet.base.org", "https://base-rpc.publicnode.com"], 5000),
+    "Arbitrum": (["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"], 20000),
+}
+REACTIVE_MAINNET = "https://mainnet-rpc.rnk.dev/"
+PRICE_URL = "https://api.coingecko.com/api/v3/simple/price?ids=reactive-network&vs_currencies=usd&include_last_updated_at=true"
+OVERHEAD = 100_000  # Reactive's published per-delivery gas overhead
+
+
+def get(url, body=None):
+    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "curl/8"})
+    return json.load(urllib.request.urlopen(req, timeout=60))
+
+
+def rpc(urls, method, params):
+    last = None
+    for attempt in range(6):
+        for url in urls:
+            try:
+                out = get(url, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode())
+                if "error" in out:
+                    last = out["error"]
+                    continue
+                return out["result"]
+            except Exception as e:  # noqa: BLE001
+                last = e
+        time.sleep(2 + 3 * attempt)
+    raise RuntimeError(f"{method}: {last}")
+
+
+def block_time(urls, n):
+    return int(rpc(urls, "eth_getBlockByNumber", [hex(n), False])["timestamp"], 16)
+
+
+def day_of_swaps(urls, window):
+    """Swap events of the Vault in the 24 hours up to the latest block, found by block timestamps."""
+    head = int(rpc(urls, "eth_blockNumber", []), 16)
+    end_t = block_time(urls, head)
+    lo, hi = max(0, head - 10_000_000), head  # first block at or after end_t - 86400
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if block_time(urls, mid) < end_t - 86400:
+            lo = mid + 1
+        else:
+            hi = mid
+    start = lo
+    count, pools, b = 0, set(), start
+    while b <= head:
+        e = min(b + window - 1, head)
+        try:
+            logs = rpc(urls, "eth_getLogs", [{"address": VAULT, "topics": [SWAP], "fromBlock": hex(b), "toBlock": hex(e)}])
+        except RuntimeError:
+            if window > 500:
+                window //= 2
+                continue
+            raise
+        count += len(logs)
+        pools.update(log["topics"][1] for log in logs)
+        b = e + 1
+        time.sleep(0.3)
+    return {"fromBlock": start, "toBlock": head, "seconds": end_t - block_time(urls, start), "swaps": count,
+            "pools": len(pools)}
+
+
+def main():
+    cost = json.loads((ROOT / "site" / "data" / "cost.json").read_text())
+    gas = cost["reactDeliveries"]["ordinary"]["median"]
+    gwei = int(rpc([REACTIVE_MAINNET], "eth_gasPrice", []), 16) / 1e9
+    price = get(PRICE_URL)["reactive-network"]
+    per_event = {"low": gas * gwei / 1e9, "high": (gas + OVERHEAD) * gwei / 1e9}
+
+    chains = {}
+    for name, (urls, window) in CHAINS.items():
+        chains[name] = day_of_swaps(urls, window)
+        print(name, chains[name], flush=True)
+    events = sum(c["swaps"] for c in chains.values())
+    react = {k: round(events * v, 2) for k, v in per_event.items()}
+    usd = {k: round(v * price["usd"], 4) for k, v in react.items()}
+    out = {
+        "measuredAt": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "watched": "Balancer V2 Vault Swap events, " + ", ".join(chains),
+        "chains": chains,
+        "eventsPerDay": events,
+        "deliveryGas": gas,
+        "reactiveMainnetGasPriceGwei": gwei,
+        "reactPerEvent": {k: round(v, 5) for k, v in per_event.items()},
+        "reactPerDay": react,
+        "reactUsd": price["usd"],
+        "reactUsdAt": datetime.datetime.fromtimestamp(price["last_updated_at"], datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "usdPerDay": usd,
+        "note": "alarms are rare and add about 0.03 REACT each; exits are paid by each vault on its own chain",
+    }
+    (ROOT / "site" / "data" / "mainnet-cost.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"{events} events a day -> {react['low']}-{react['high']} REACT a day = ${usd['low']}-${usd['high']} a day")
+
+
+if __name__ == "__main__":
+    main()

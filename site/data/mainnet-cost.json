@@ -1,0 +1,45 @@
+{
+ "measuredAt": "2026-12-03T19:55:20Z",
+ "watched": "Balancer V2 Vault Swap events, Ethereum, Base, Arbitrum",
+ "chains": {
+  "Ethereum": {
+   "fromBlock": 26544658,
+   "toBlock": 26551840,
+   "seconds": 86400,
+   "swaps": 1136,
+   "pools": 100
+  },
+  "Base": {
+   "fromBlock": 65254457,
+   "toBlock": 65686457,
+   "seconds": 86400,
+   "swaps": 899,
+   "pools": 48
+  },
+  "Arbitrum": {
+   "fromBlock": 529548840,
+   "toBlock": 529874039,
+   "seconds": 86400,
+   "swaps": 2450,
+   "pools": 105
+  }
+ },
+ "eventsPerDay": 4485,
+ "deliveryGas": 111467,
+ "reactiveMainnetGasPriceGwei": 100.0,
+ "reactPerEvent": {
+  "low": 0.01115,
+  "high": 0.02115
+ },
+ "reactPerDay": {
+  "low": 49.99,
+  "high": 94.84
+ },
+ "reactUsd": 0.00162142,
+ "reactUsdAt": "2026-12-03T19:53:49Z",
+ "usdPerDay": {
+  "low": 0.0811,
+  "high": 0.1538
+ },
+ "note": "alarms are rare and add about 0.03 REACT each; exits are paid by each vault on its own chain"
+}

@@ -88,6 +88,10 @@ Read from the chains, not estimated ([`site/data/cost.json`](site/data/cost.json
   0.33 lREACT from the watcher's reserve over the five live cycles above.
 - An exit costs the vault 0.7M to 1.1M gas depending on how many pools it pulls (2 to 4): under 0.00001 ETH on
   either network.
+- On Reactive mainnet, watching every Balancer V2 pool on Ethereum, Base and Arbitrum would cost
+  50 to 95 REACT a day, about $0.08 to $0.15: 4,485 Vault swaps in the 24 hours to
+  2026-12-03 (1,136 / 899 / 2,450), each one delivery at the gas measured above, Reactive mainnet at
+  100 gwei and REACT at $0.00162142 ([`site/data/mainnet-cost.json`](site/data/mainnet-cost.json), `evidence/mainnet_cost.py`).
 
 ## How it works
 
