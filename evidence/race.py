@@ -67,8 +67,54 @@ def cast(*args):
         time.sleep(2)
     if r.returncode != 0:
         shown = ["<key>" if a == os.environ.get("PRIVATE_KEY") else a for a in args]
-        raise RuntimeError(f"cast {' '.join(shown)} failed: {r.stderr.strip()[-400:]}")
+        raise RuntimeError(f"cast {' '.join(shown)} failed: {(r.stderr.strip() or r.stdout.strip())[-400:]}")
     return r.stdout.strip()
+
+
+_next_nonce = {}
+
+
+def send(url, to, sig, *args):
+    """Send one transaction from PRIVATE_KEY and wait for its receipt.
+
+    Load-balanced public RPCs can report a nonce from before our own last transaction, and then a plain `cast send`
+    fails. So the transaction is signed here with an explicit nonce (the larger of the RPC's count and our own),
+    its hash is known before it is published, and publishing the same signed bytes again can never send it twice.
+    """
+    key = os.environ["PRIVATE_KEY"]
+    me = cast("wallet", "address", "--private-key", key)
+    for attempt in range(6):
+        pending = int(rpc(url, "eth_getTransactionCount", [me, "pending"]), 16)
+        nonce = max(pending, _next_nonce.get(url, 0))
+        raw = cast("mktx", to, sig, *map(str, args), "--nonce", str(nonce), "--rpc-url", url, "--private-key", key)
+        tx = cast("keccak", raw)
+        for _ in range(3):
+            pub = subprocess.run(["cast", "publish", raw, "--async", "--rpc-url", url], capture_output=True, text=True)
+            err = (pub.stdout + pub.stderr).lower()
+            if pub.returncode == 0 or "already known" in err or "nonce too low" in err:
+                break
+            time.sleep(2)
+        taken_for = 0
+        for _ in range(90):
+            r = rpc(url, "eth_getTransactionReceipt", [tx])
+            if r:
+                _next_nonce[url] = nonce + 1
+                if r["status"] != "0x1":
+                    raise RuntimeError(f"{sig} reverted: {tx}")
+                return {"transactionHash": tx, "blockNumber": r["blockNumber"], "status": r["status"]}
+            # The nonce is used but our receipt is not there. A lagging backend can show that for a moment even when
+            # the transaction is ours, so only after 10 s of it is the nonce taken by another one: build again.
+            if int(rpc(url, "eth_getTransactionCount", [me, "latest"]), 16) > nonce:
+                taken_for += 1
+                if taken_for >= 10:
+                    _next_nonce[url] = nonce + 1
+                    break
+            else:
+                taken_for = 0
+            time.sleep(1)
+        else:
+            raise RuntimeError(f"{sig}: no receipt for {tx} after 90 s")
+    raise RuntimeError(f"{sig}: could not get a transaction in after 6 tries")
 
 
 def block_time(url, number):
@@ -105,8 +151,7 @@ def reenter_all(net, dep, family):
             if attempt and not state(pool)[0]:
                 break  # a shareholder (the keeper) put it back first
             try:
-                cast("send", dep["vault"], "reenter(address,uint256,uint256)", pool, "0", "0",
-                     "--rpc-url", net["rpc"], "--private-key", os.environ["PRIVATE_KEY"])
+                send(net["rpc"], dep["vault"], "reenter(address,uint256,uint256)", pool, 0, 0)
                 break
             except RuntimeError:
                 if attempt == 9:
@@ -116,9 +161,7 @@ def reenter_all(net, dep, family):
 
 def fire_pattern(net, dep):
     pools = "[" + ",".join(dep["pools"][:3]) + "]"
-    out = json.loads(cast("send", dep["patternAttacker"], "run(address[],uint256,uint256)", pools,
-                          str(10 * 10**18), str(10**18), "--rpc-url", net["rpc"],
-                          "--private-key", os.environ["PRIVATE_KEY"], "--json"))
+    out = send(net["rpc"], dep["patternAttacker"], "run(address[],uint256,uint256)", pools, 10 * 10**18, 10**18)
     return out["transactionHash"], int(out["blockNumber"], 16)
 
 
