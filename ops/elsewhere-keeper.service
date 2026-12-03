@@ -1,0 +1,16 @@
+[Unit]
+Description=ELSEWHERE keeper: puts the watched pools back in after each exit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# KEEPER_PRIVATE_KEY lives in a root-only file on the host, never in the repository
+EnvironmentFile=/etc/elsewhere-keeper.env
+Environment=PATH=/root/.foundry/bin:/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=/opt/elsewhere
+ExecStart=/usr/bin/python3 -u ops/keeper.py run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
