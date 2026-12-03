@@ -188,6 +188,7 @@ def main():
     ap.add_argument("--on", choices=list(NETS), required=True)
     ap.add_argument("--fixture", choices=list(REPLAYS))
     ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--skip-health", action="store_true", help="fire even if evidence/health.py is not green")
     a = ap.parse_args()
     if a.kind == "replay" and not a.fixture:
         ap.error("replay needs --fixture")
@@ -196,6 +197,9 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(path.read_text()) if path.exists() else []
     for i in range(a.runs):
+        # a watcher or vault in debt silently drops the alarm or the exit, so never fire into one
+        if not a.skip_health and subprocess.run(["python3", str(ROOT / "evidence" / "health.py")]).returncode != 0:
+            raise SystemExit("health check is not green; fund or fix before racing (or pass --skip-health)")
         row = race(a.kind, a.on, a.fixture)
         row["run"] = len(rows) + 1
         row["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
