@@ -16,6 +16,7 @@ import pathlib
 import subprocess
 import sys
 import time
+import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NETS = {
@@ -48,12 +49,51 @@ def num(s):
     return int(s.split()[0])
 
 
+_next_nonce = {}
+
+
+def rpc_call(url, method, params):
+    req = urllib.request.Request(url, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(),
+                                 {"Content-Type": "application/json", "User-Agent": "curl/8"})
+    out = json.load(urllib.request.urlopen(req, timeout=30))
+    if "error" in out:
+        raise RuntimeError(out["error"])
+    return out["result"]
+
+
 def send(rpc, to, sig, *args):
-    out = json.loads(cast("send", to, sig, *map(str, args), "--rpc-url", rpc,
-                          "--private-key", os.environ["KEEPER_PRIVATE_KEY"], "--json"))
-    if out.get("status") != "0x1":
-        raise RuntimeError(f"{sig} reverted: {out.get('transactionHash')}")
-    return out["transactionHash"]
+    """Sign with an explicit nonce (the larger of the RPC's count and our own), then wait on that exact hash.
+
+    Public load-balanced RPCs can report a nonce from before our last transaction; a plain `cast send` then fails
+    ("replacement transaction underpriced"). Publishing the same signed bytes again can never send it twice.
+    """
+    key = os.environ["KEEPER_PRIVATE_KEY"]
+    addr = me()
+    for _ in range(6):
+        nonce = max(int(rpc_call(rpc, "eth_getTransactionCount", [addr, "pending"]), 16), _next_nonce.get(rpc, 0))
+        raw = cast("mktx", to, sig, *map(str, args), "--nonce", str(nonce), "--rpc-url", rpc, "--private-key", key)
+        tx = cast("keccak", raw)
+        subprocess.run(["cast", "publish", raw, "--async", "--rpc-url", rpc], capture_output=True, text=True, timeout=60)
+        taken_for = 0
+        for _ in range(90):
+            r = rpc_call(rpc, "eth_getTransactionReceipt", [tx])
+            if r:
+                _next_nonce[rpc] = nonce + 1
+                if r["status"] != "0x1":
+                    raise RuntimeError(f"{sig} reverted: {tx}")
+                return tx
+            # nonce used but no receipt for ours: a lagging backend for a moment, or really another tx after 10 s
+            if int(rpc_call(rpc, "eth_getTransactionCount", [addr, "latest"]), 16) > nonce:
+                taken_for += 1
+                if taken_for >= 10:
+                    _next_nonce[rpc] = nonce + 1
+                    break
+            else:
+                taken_for = 0
+            time.sleep(1)
+        else:
+            raise RuntimeError(f"{sig}: no receipt for {tx} after 90 s")
+    raise RuntimeError(f"{sig}: could not get a transaction in after 6 tries")
 
 
 def pool_state(rpc, vault, pool):
@@ -65,8 +105,14 @@ def deployment(chain_id):
     return json.loads((ROOT / "deployments" / f"{chain_id}.json").read_text())
 
 
+_me = None
+
+
 def me():
-    return cast("wallet", "address", "--private-key", os.environ["KEEPER_PRIVATE_KEY"])
+    global _me
+    if _me is None:
+        _me = cast("wallet", "address", "--private-key", os.environ["KEEPER_PRIVATE_KEY"])
+    return _me
 
 
 def setup():
