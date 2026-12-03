@@ -124,8 +124,11 @@ def fire_pattern(net, dep):
 
 def fire_replay(net, fixture):
     env = dict(os.environ, REPLAY=fixture)
-    subprocess.run(["forge", "script", "script/PlayReplay.s.sol", "--rpc-url", net["rpc"], "--broadcast", "--slow"],
-                   cwd=ROOT, env=env, capture_output=True, text=True, check=True)
+    r = subprocess.run(["forge", "script", "script/PlayReplay.s.sol", "--rpc-url", net["rpc"], "--broadcast", "--slow"],
+                       cwd=ROOT, env=env, capture_output=True, text=True)
+    if r.returncode != 0:
+        tail = (r.stdout + r.stderr).strip()[-600:].replace(os.environ.get("PRIVATE_KEY") or "\0", "<key>")
+        raise RuntimeError(f"forge script failed on {net['chainId']}: {tail}")
     run = json.loads((ROOT / "broadcast" / "PlayReplay.s.sol" / str(net["chainId"]) / "run-latest.json").read_text())
     r = run["receipts"][-1]
     return r["transactionHash"], int(r["blockNumber"], 16)
@@ -220,11 +223,20 @@ def main():
     path = ROOT / "site" / "data" / "races" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(path.read_text()) if path.exists() else []
+    fails = 0
     for i in range(a.runs):
         # a watcher or vault in debt silently drops the alarm or the exit, so never fire into one
         if not a.skip_health and subprocess.run(["python3", str(ROOT / "evidence" / "health.py")]).returncode != 0:
             raise SystemExit("health check is not green; fund or fix before racing (or pass --skip-health)")
-        row = race(a.kind, a.on, a.fixture)
+        try:
+            row = race(a.kind, a.on, a.fixture)
+            fails = 0
+        except Exception as e:  # noqa: BLE001  one failed run is reported and the next one still goes
+            fails += 1
+            print(f"run failed: {str(e)[-700:]}", flush=True)
+            if fails >= 3:
+                raise SystemExit("three runs in a row failed; stopping")
+            continue
         row["run"] = len(rows) + 1
         row["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         rows.append(row)
