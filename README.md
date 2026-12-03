@@ -120,6 +120,8 @@ with no debt, every vault is registered and armed, and every emitter is watched.
 forge test                                      # 56 tests: rules on the real attack logs, gas on the real
                                                 # Reactive system contract, the full loop on a Base Sepolia fork
 
+python3 evidence/verify.py                      # every deployed address, live run and attack tx in site/data, checked on chain
+                                                # (Python only, no keys; see docs/verify.md)
 python3 evidence/health.py                      # is everything armed right now?
 python3 evidence/race.py pattern --on base      # fire a drain on Base Sepolia, time the full loop (needs PRIVATE_KEY)
 python3 evidence/reactive_lag.py --network lasna  # how fast each origin chain reaches Reactive
