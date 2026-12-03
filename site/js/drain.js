@@ -220,7 +220,8 @@ $("#fire").addEventListener("click", async (e) => {
 });
 
 $("#watch-latest").addEventListener("click", async (e) => {
-  e.currentTarget.disabled = true;
+  const btn = e.currentTarget; // currentTarget is null again once the event has been dispatched
+  btn.disabled = true;
   try {
     const d = await latest();
     if (!d) return log("No drain has been fired yet.");
@@ -228,7 +229,7 @@ $("#watch-latest").addEventListener("click", async (e) => {
   } catch (err) {
     log(err.message || String(err), true);
   } finally {
-    e.currentTarget.disabled = false;
+    btn.disabled = false;
   }
 });
 
