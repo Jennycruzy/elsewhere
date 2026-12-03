@@ -85,8 +85,10 @@ function mark(id, seconds, n, hash, extra = "") {
   const li = $(`#tl-${id}`);
   if (!li) return;
   li.classList.add("hit");
-  li.querySelector(".tl-t").textContent = id === "drain" ? "0 s" : `+${seconds} s`;
-  li.querySelector(".tl-tx").innerHTML = `${txLink(n === "lasna" ? "lasna" : n, hash)}${extra}`;
+  li.querySelector(".tl-t").textContent = id === "drain" ? "0 s" : seconds < 0 ? `−${-seconds} s` : `+${seconds} s`;
+  // A block on another network can carry a time a second earlier: the networks' clocks are not in step.
+  const skew = seconds < 0 ? ` <span class="dim">clocks a second apart</span>` : "";
+  li.querySelector(".tl-tx").innerHTML = `${txLink(n === "lasna" ? "lasna" : n, hash)}${extra}${skew}`;
 }
 
 // Follow one drain to its end: alarm on Lasna and an exit on both networks, or five minutes.
