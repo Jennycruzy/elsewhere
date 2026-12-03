@@ -47,6 +47,16 @@ Seconds are measured from the drain's block time to each exit's block time.
 
 Every run is appended to [`site/data/races/`](site/data/races) by `evidence/race.py`.
 
+### Real attacks, replayed live
+
+The replayer re-emits the attacker's own transaction, log for log, from a stand-in for the attacked contract on a test
+network. The watcher sees exactly what it would have seen on mainnet that day.
+
+| Attack replayed | Replayed on | Replay tx | Alarm on Lasna | Exit on Base Sepolia | Exit on Unichain Sepolia | Attacker's next chain, that day |
+|---|---|---|---|---|---|---|
+| CrossCurve (1 event) | Base Sepolia | [`0x1c5dbe…8e23`](https://base-sepolia.blockscout.com/tx/0x1c5dbeca0f07e60e2a66667f3c8786f8f82949611e7386f6d90a3a9c88de8e23) | [`0x628b34…219c`](https://lasna.reactscan.net/tx/0x628b342e4b2e48a94d0900ee455d83c65442b4b44fc7e1013bac97bf7943219c) | [`0xeececa…5193`](https://base-sepolia.blockscout.com/tx/0xeececa193926443ba35b1c67112fbde41920b7dabb6aeae0148ad9a7bf2a5193) **1 s** | [`0x0a86e4…c759`](https://unichain-sepolia.blockscout.com/tx/0x0a86e412e297ea5f9bbb7d39c36954de1613fa0db4a16c21e8ecf7e9a355c759) **3 s** | Arbitrum, 1,960 s later |
+| KyberSwap Elastic (15 events) | Unichain Sepolia | [`0x02665c…ae25`](https://unichain-sepolia.blockscout.com/tx/0x02665cd112c512b40e75954a4d576af88f84a0bb9d17fa8cfdfc225a6b10ae25) | [`0xa60fea…eede`](https://lasna.reactscan.net/tx/0xa60fead3639e979c971b48ef681df824e6926758589580cd5b7da1a11e93eede) | [`0x2f4e01…bd96`](https://base-sepolia.blockscout.com/tx/0x2f4e018dc7c2028062961e2182ea707af57890ca04e40e36b470518fa0e2bd96) **1 s** | [`0x68fbf5…a0ff`](https://unichain-sepolia.blockscout.com/tx/0x68fbf5cbdb8e6974932221f143c0b70f0ace9109dfde1a79c2f60c79eaf3a0ff) **2 s** | Ethereum, 62 s later |
+
 ### Each leg, measured
 
 - **Origin block → Reactive.** Base Sepolia and Unichain Sepolia blocks reach Lasna within a second; on mainnet,
@@ -58,11 +68,11 @@ Every run is appended to [`site/data/races/`](site/data/races) by `evidence/race
 
 Read from the chains, not estimated ([`site/data/cost.json`](site/data/cost.json), `evidence/cost.py`):
 
-- An ordinary pool event costs the watcher about 111k gas; an alarm with its cross-chain fan-out about 211k.
-- A whole drain cycle (the drain, the alarm, both exits, and putting every vault back in its pools) took
-  0.44 lREACT from the watcher's reserve.
-- One exit that pulls 4 pools costs the vault about 1.09M gas: 0.0000065 ETH on Base Sepolia and 0.0000016 ETH on
-  Unichain Sepolia.
+- An ordinary pool event costs the watcher about 111k gas; an alarm with its cross-chain fan-out about 210k to 245k.
+- A whole drain cycle (the drain, the alarm, both exits, and putting every vault back in its pools) averaged
+  0.33 lREACT from the watcher's reserve over the five live cycles above.
+- An exit costs the vault 0.7M to 1.1M gas depending on how many pools it pulls (2 to 4): under 0.00001 ETH on
+  either network.
 
 ## How it works
 
