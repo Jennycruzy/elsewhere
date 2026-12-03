@@ -91,11 +91,24 @@ function drawTimeline(origin) {
     .join("");
 }
 
-function mark(id, seconds, n, hash, extra = "") {
+// Base Sepolia makes exactly five blocks a second under whole-second timestamps, Unichain Sepolia one: a block's slot
+// time is its timestamp plus one step for every earlier block with the same timestamp. Lasna's spacing varies.
+const GRID_MS = { base: 200, unichain: 1000 };
+async function blockMs(n, b) {
+  const step = GRID_MS[n];
+  const ts = await timeOf(n, b);
+  let k = 0;
+  while (k < 1000 / step - 1 && (await timeOf(n, b - k - 1)) === ts) k++;
+  return ts * 1000 + k * step;
+}
+const fmtMs = (v) => `${v < 0 ? "−" : "+"}${Math.abs(v).toLocaleString("en-US")} ms`;
+
+function mark(id, seconds, n, hash, extra = "", ms) {
   const li = $(`#tl-${id}`);
   if (!li) return;
   li.classList.add("hit");
-  li.querySelector(".tl-t").textContent = id === "drain" ? "0 s" : seconds < 0 ? `−${-seconds} s` : `+${seconds} s`;
+  li.querySelector(".tl-t").textContent =
+    id === "drain" ? "0 ms" : ms !== undefined ? fmtMs(ms) : seconds < 0 ? `−${-seconds} s` : `+${seconds} s`;
   // A block on another network can carry a time a second earlier: the networks' clocks are not in step.
   const skew = seconds < 0 ? ` <span class="dim">clocks a second apart</span>` : "";
   li.querySelector(".tl-tx").innerHTML = `${txLink(n === "lasna" ? "lasna" : n, hash)}${extra}${skew}`;
@@ -106,6 +119,7 @@ async function follow(origin, tx, originBlock, starts) {
   const me = ++following;
   drawTimeline(origin);
   const t0 = await timeOf(origin, originBlock);
+  const t0ms = await blockMs(origin, originBlock);
   mark("drain", 0, origin, tx, ` <span class="dim">${new Date(t0 * 1000).toISOString().slice(11, 19)} UTC</span>`);
   $("#verdict").textContent = "Watching the chains…";
   const txn = BigInt(tx);
@@ -127,9 +141,10 @@ async function follow(origin, tx, originBlock, starts) {
       if (!l) continue;
       const n = id === "alarm" ? "lasna" : id.slice(5);
       const secs = (await timeOf(n, parseInt(l.blockNumber, 16))) - t0;
-      done[id] = secs;
+      const ms = id === "alarm" ? undefined : (await blockMs(n, parseInt(l.blockNumber, 16))) - t0ms;
+      done[id] = ms ?? secs * 1000;
       const pulled = id === "alarm" ? "" : ` <span class="dim">${Number(dataWord(l, 2))} pool${dataWord(l, 2) === 1n ? "" : "s"} pulled</span>`;
-      mark(id, secs, n, l.transactionHash, pulled);
+      mark(id, secs, n, l.transactionHash, pulled, ms);
     }
     await sleep(1000);
   }
@@ -137,7 +152,7 @@ async function follow(origin, tx, originBlock, starts) {
   if (me !== following) return;
   const exits = NETS.map((n) => done[`exit-${n}`]).filter((x) => x !== undefined);
   if (exits.length === 2) {
-    $("#verdict").innerHTML = `Out on both networks <strong>${Math.max(...exits)} s</strong> after the drain block. Every line above is a transaction you can open.`;
+    $("#verdict").innerHTML = `Out on both networks <strong>${Math.max(...exits).toLocaleString("en-US")} ms</strong> after the drain block. Every line above is a transaction you can open.`;
   } else {
     $("#verdict").textContent = "Not every step landed within five minutes. The status page shows whether the watcher and vaults are armed.";
     document.querySelectorAll(".tl:not(.hit) .tl-t").forEach((e) => (e.textContent = "none"));

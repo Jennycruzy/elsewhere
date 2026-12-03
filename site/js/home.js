@@ -38,6 +38,11 @@ const allRuns = races.flat().filter((r) => r.complete).sort((a, b) => a.originTi
 const exitSeconds = allRuns.flatMap((r) => Object.values(r.exits).map((e) => e.seconds));
 const liveMax = Math.max(...exitSeconds);
 const liveMin = Math.min(...exitSeconds);
+// the same exits on the networks' block grid (Base: five blocks a second, Unichain: one), in ms
+const exitMs = allRuns.flatMap((r) => Object.values(r.exits).map((e) => e.ms)).filter((v) => v !== undefined);
+const msMin = Math.min(...exitMs);
+const msMax = Math.max(...exitMs);
+const fmtMs = (v) => `${v.toLocaleString("en-US")} ms`;
 const lagOf = (data, name) => data.chains.find((c) => c.name === name);
 const ethLag = lagOf(lagMain, "Ethereum").max;
 
@@ -55,7 +60,7 @@ const ethExit = ethLag + liveMax;
   const gaps = p.attackerGaps.map((g) => g.seconds).sort((a, b) => a - b);
   const span = (s) => (s < 120 ? `${s} s` : `${Math.round(s / 60)} min`);
   const cells = [
-    [`${p.runs.complete}/${p.runs.total}`, `live runs out on both networks, ${p.runs.medianSeconds} s median, ${p.runs.maxSeconds} s slowest`, "#live"],
+    [`${p.runs.complete}/${p.runs.total}`, p.runs.medianMs ? `live runs out on both networks, ${fmtMs(p.runs.medianMs)} median, ${fmtMs(p.runs.maxMs)} slowest` : `live runs out on both networks, ${p.runs.medianSeconds} s median, ${p.runs.maxSeconds} s slowest`, "#live"],
     p.nearMiss && [`${p.nearMiss.quiet}/${p.nearMiss.runs}`, "near misses quiet: the drain's shape on too few pools, no alarm, no exit", "#rules"],
     [`${span(gaps[0])}+`, `the real attackers needed to reach the next chain (up to ${span(gaps[gaps.length - 1])})`, "#attacks"],
     p.verify && [p.verify.passed.toLocaleString("en-US"), `on-chain checks passed, ${p.verify.failed} failed`, "#only"],
@@ -211,13 +216,17 @@ const what = (r) =>
   r.kind === "pattern"
     ? `Live drain<small>KyberSwap shape on real Uniswap v3 pools</small>`
     : `Replay · ${{ replay_kyber_base: "KyberSwap", replay_balancer_eth: "Balancer", replay_crosscurve_eth: "CrossCurve" }[r.fixture] || r.fixture}<small>the attacker's own logs, re-emitted</small>`;
-const exitCell = (r, net) => (r.exits[net] ? `<span class="s">${r.exits[net].seconds} s</span>${link(net, r.exits[net].tx)}` : "–");
+const exitCell = (r, net) => {
+  const e = r.exits[net];
+  if (!e) return "–";
+  return `<span class="s">${e.ms !== undefined ? fmtMs(e.ms) : `${e.seconds} s`}</span>${link(net, e.tx)}`;
+};
 // newest first; the latest few open, the rest one click away
 const FIRST = 10;
 const newest = allRuns.slice().reverse();
-const loops = allRuns.map((r) => Math.max(...Object.values(r.exits).map((e) => e.seconds))).sort((a, b) => a - b);
+const loops = allRuns.map((r) => r.fullLoopMs ?? 1000 * Math.max(...Object.values(r.exits).map((e) => e.seconds))).sort((a, b) => a - b);
 const median = loops.length ? (loops.length % 2 ? loops[(loops.length - 1) / 2] : (loops[loops.length / 2 - 1] + loops[loops.length / 2]) / 2) : 0;
-$("#runs").innerHTML = `<p class="runs-sum mono">${allRuns.length} runs · out on both networks in ${median} s at the median, ${loops[loops.length - 1]} s at the slowest</p>
+$("#runs").innerHTML = `<p class="runs-sum mono">${allRuns.length} runs · out on both networks in ${fmtMs(median)} at the median, ${fmtMs(loops[loops.length - 1])} at the slowest, on the block grid</p>
   <div class="runs-wrap"><table>
   <thead><tr><th>Run</th><th>Drain</th><th>Alarm · Lasna</th><th>Out · Base Sepolia</th><th>Out · Unichain Sepolia</th></tr></thead>
   <tbody>${newest
@@ -241,38 +250,29 @@ $("#runs-more")?.addEventListener("click", (e) => {
   btn.textContent = open ? `Show the latest ${FIRST}` : `Show all ${newest.length} runs`;
 });
 
-// dot strip: every exit so far, stacked by whole second
+// exit chart: every exit so far, one bar per 200 ms slot of the block grid
 (function dots() {
   const host = $("#dots");
-  const maxS = Math.max(5, liveMax + 1);
+  const vals = exitMs.length === exitSeconds.length ? exitMs : exitSeconds.map((v) => v * 1000);
+  const maxS = Math.max(4, Math.ceil(Math.max(...vals) / 1000) + 1);
   const W = 260;
-  const counts = exitSeconds.reduce((m, s) => ((m[s] = (m[s] || 0) + 1), m), {});
+  const counts = vals.reduce((m, v) => ((m[v] = (m[v] || 0) + 1), m), {});
   const tallest = Math.max(...Object.values(counts));
-  const bars = tallest > 15; // past fifteen a stack of dots stops fitting: one bar per second, count on top
-  const H = bars ? 200 : 40 + tallest * 15;
+  const H = 200;
   const pad = 18;
-  const x = (s) => pad + (s / maxS) * (W - pad * 2);
-  const stack = {};
+  const x = (ms) => pad + (ms / 1000 / maxS) * (W - pad * 2);
+  const bw = Math.max(3, ((W - pad * 2) / (maxS * 5)) * 0.72);
   let svg = `<svg viewBox="0 0 ${W} ${H + 48}">`;
   svg += `<line class="tick" x1="${pad}" x2="${W - pad}" y1="${H}" y2="${H}"/>`;
-  for (let s = 0; s <= maxS; s++) svg += `<line class="tick" x1="${x(s)}" x2="${x(s)}" y1="${H}" y2="${H + 5}"/><text class="lbl" x="${x(s)}" y="${H + 20}" text-anchor="middle">${s}</text>`;
+  for (let s = 0; s <= maxS; s++) svg += `<line class="tick" x1="${x(s * 1000)}" x2="${x(s * 1000)}" y1="${H}" y2="${H + 5}"/><text class="lbl" x="${x(s * 1000)}" y="${H + 20}" text-anchor="middle">${s}</text>`;
   svg += `<text class="lbl" x="${W - pad}" y="${H + 40}" text-anchor="end">seconds, drain to exit</text>`;
-  if (bars) {
-    Object.entries(counts).forEach(([sec, n], i) => {
+  Object.entries(counts)
+    .sort((a, b) => a[0] - b[0])
+    .forEach(([ms, n], i) => {
       const h = ((H - 40) * n) / tallest;
-      svg += `<rect x="${x(+sec) - 7}" y="${H - h}" width="14" height="${h}" style="opacity:0;transition:opacity .4s ${i * 120}ms"/>`;
-      svg += `<text class="lbl" x="${x(+sec)}" y="${H - h - 7}" text-anchor="middle">${n}</text>`;
+      svg += `<rect x="${x(+ms) - bw / 2}" y="${H - h}" width="${bw}" height="${h}" style="opacity:0;transition:opacity .4s ${i * 60}ms"><title>${fmtMs(+ms)}: ${n} exit${n === 1 ? "" : "s"}</title></rect>`;
     });
-  } else {
-    exitSeconds
-      .slice()
-      .sort((a, b) => a - b)
-      .forEach((s, i) => {
-        const k = (stack[s] = (stack[s] || 0) + 1);
-        svg += `<circle cx="${x(s)}" cy="${H - 9 - (k - 1) * 15}" r="5.5" style="opacity:0;transition:opacity .4s ${i * 80}ms"/>`;
-      });
-  }
-  svg += `<text class="note" x="${pad}" y="14">${exitSeconds.length} exits · ${liveMin}–${liveMax} s</text></svg>`;
+  svg += `<text class="note" x="${pad}" y="14">${vals.length} exits · ${fmtMs(Math.min(...vals))} to ${fmtMs(Math.max(...vals))}</text></svg>`;
   host.innerHTML = svg;
   const dio = new IntersectionObserver((es) => {
     if (!es[0].isIntersecting) return;
@@ -337,7 +337,7 @@ const maxExitEth = Math.max(...Object.values(cost.exits).map((e) => e.ethMedian)
 const figures = [
   { big: Math.max(baseS.max, uniS.max, 1), pre: "≤", unit: "s", text: `Base Sepolia and Unichain Sepolia blocks to Reactive Lasna, over ${baseS.blocks + uniS.blocks} blocks.`, src: "data/lag/lasna.json" },
   { big: ethLag, pre: "≤", unit: "s", text: `Ethereum mainnet blocks to Reactive mainnet (Base and Arbitrum: ≤ ${Math.max(lagOf(lagMain, "Base").max, lagOf(lagMain, "Arbitrum").max)} s).`, src: "data/lag/mainnet.json" },
-  { big: liveMax, pre: "", lead: `${liveMin}–`, unit: "s", text: `Drain block to exit block, every live run, both networks (${exitSeconds.length} exits).`, src: "data/races/" },
+  { big: msMax / 1000, dp: 1, pre: "", lead: `${(msMin / 1000).toFixed(1)}–`, unit: "s", text: `Drain block to exit block on the block grid, every live run, both networks (${exitMs.length} exits).`, src: "data/races/" },
   { big: cost.watcherReserve.spentPerDrainCycle, dp: 2, unit: "lREACT", text: "Per drain cycle from the watcher's reserve: the alarm, both exits, and putting every vault back.", src: "data/cost.json" },
   { big: maxExitEth * 1e6, dp: 1, unit: "µETH", text: "Per exit on either test network, median; one exit pulls every pool of the family.", src: "data/cost.json" },
   { big: normal.balancer.attack.max / normal.balancer.normal.max, dp: 0, pre: "", unit: "×", text: `The Balancer attack against the busiest ordinary transaction (${normal.balancer.attack.max} swaps to ${normal.balancer.normal.max}).`, src: "data/normal-days.json" },

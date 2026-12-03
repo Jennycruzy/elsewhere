@@ -84,7 +84,7 @@
                 <h2 class="h3">What the chains say</h2>
                 <ol class="timeline" id="timeline" aria-live="polite"></ol>
                 <p class="verdict-line" id="verdict"></p>
-                <p class="prose after">Seconds are block time minus the drain's block time, so they are whole seconds and the networks' clocks can differ by one. The pools go back in 30 seconds after an exit, ready for the next drain.</p>
+                <p class="prose after">Exit times are block slot times minus the drain's: Base Sepolia makes exactly five blocks a second and Unichain Sepolia one, so a block's time is its timestamp plus 200 ms for each earlier block in the same second. Reactive Lasna's blocks are not that regular, so the alarm is in whole seconds, and its clock can sit a second apart from the others. The pools go back in 30 seconds after an exit, ready for the next drain.</p>
               </div>
             </li>
           </ol>

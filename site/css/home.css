@@ -751,3 +751,12 @@
   font-size: 14px;
   max-width: 62em;
 }
+
+/* exit cells: the time on its own line, the hash under it, never broken */
+#runs td .s {
+  display: block;
+}
+
+#runs td a {
+  white-space: nowrap;
+}
