@@ -125,15 +125,32 @@ def fire_replay(net, fixture):
     return r["transactionHash"], int(r["blockNumber"], 16)
 
 
-def find(url, address, topic0, origin_tx, from_block, data_word):
-    """First log of `address`/`topic0` from `from_block` whose data word `data_word` equals origin_tx."""
-    logs = rpc(url, "eth_getLogs", [{"fromBlock": hex(from_block), "toBlock": "latest", "address": address,
-                                     "topics": [topic0]}])
-    for log in logs:
-        word = log["data"][2 + 64 * data_word: 2 + 64 * (data_word + 1)]
-        if int(word, 16) == int(origin_tx, 16):
-            return log
-    return None
+SPAN = 100  # public Base Sepolia RPC answers 413 past a few hundred blocks (5 a second), Unichain 400 past ~1,000
+
+
+class Finder:
+    """Watches one contract for the first log of `topic0` whose data word `data_word` equals origin_tx. Reads only
+    blocks it has not read yet, SPAN at a time, so a long wait never asks the RPC for a range it refuses."""
+
+    def __init__(self, url, address, topic0, origin_tx, from_block, data_word):
+        self.url, self.address, self.topic0 = url, address, topic0
+        self.origin, self.word, self.next = int(origin_tx, 16), data_word, from_block
+
+    def poll(self):
+        try:
+            head = int(rpc(self.url, "eth_blockNumber", []), 16)
+            while self.next <= head:
+                to = min(self.next + SPAN - 1, head)
+                logs = rpc(self.url, "eth_getLogs", [{"fromBlock": hex(self.next), "toBlock": hex(to),
+                                                      "address": self.address, "topics": [self.topic0]}])
+                for log in logs:
+                    w = log["data"][2 + 64 * self.word: 2 + 64 * (self.word + 1)]
+                    if int(w, 16) == self.origin:
+                        return log
+                self.next = to + 1
+        except Exception:  # noqa: BLE001  a refused or failed read is retried on the next poll, from the same block
+            pass
+        return None
 
 
 def race(kind, on, fixture=None):
@@ -154,11 +171,13 @@ def race(kind, on, fixture=None):
 
     row = {"kind": kind, "fixture": fixture, "family": family, "on": on, "originTx": tx, "originBlock": block,
            "originTime": t0, "alarm": None, "exits": {}}
+    # Alarm data: originTxHash, emitter, count. Exited data: originChainId, originTxHash, poolsPulled
+    alarm_finder = Finder(LASNA["rpc"], watcher, ALARM, tx, lasna_start, 0)
+    exit_finders = {name: Finder(n["rpc"], deps[name]["vault"], EXITED, tx, start[name], 1) for name, n in NETS.items()}
     deadline = time.time() + TIMEOUT
     while time.time() < deadline and (row["alarm"] is None or len(row["exits"]) < len(NETS)):
         if row["alarm"] is None:
-            # Alarm data: originTxHash, emitter, count
-            log = find(LASNA["rpc"], watcher, ALARM, tx, lasna_start, 0)
+            log = alarm_finder.poll()
             if log:
                 bn = int(log["blockNumber"], 16)
                 row["alarm"] = {"tx": log["transactionHash"], "block": bn,
@@ -166,8 +185,7 @@ def race(kind, on, fixture=None):
         for name, n in NETS.items():
             if name in row["exits"]:
                 continue
-            # Exited data: originChainId, originTxHash, poolsPulled
-            log = find(n["rpc"], deps[name]["vault"], EXITED, tx, start[name], 1)
+            log = exit_finders[name].poll()
             if log:
                 bn = int(log["blockNumber"], 16)
                 row["exits"][name] = {"tx": log["transactionHash"], "block": bn,
