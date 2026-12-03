@@ -439,6 +439,15 @@ section {
   fill: var(--signal);
 }
 
+.race-bar.held {
+  fill: var(--ink);
+}
+
+.race-held {
+  fill: var(--ink-soft);
+  font-weight: 400;
+}
+
 .race-cap line {
   stroke: var(--ink);
   stroke-width: 2;
@@ -484,11 +493,6 @@ section {
 .race-hit-label {
   font: 500 12px var(--mono);
   fill: var(--signal);
-}
-
-.race-hit-sub {
-  font: 12px var(--mono);
-  fill: var(--ink-soft);
 }
 
 .race-head line {

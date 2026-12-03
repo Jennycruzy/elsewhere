@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ELSEWHERE · out before the attacker arrives</title>
+    <meta
+      name="description"
+      content="When a DeFi protocol is drained on one chain, ELSEWHERE pulls depositors' liquidity out of the same protocol on every other chain in seconds. Runs on Reactive Network."
+    />
+    <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist+Mono:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap grid">
+        <a class="wordmark" href="./" aria-label="ELSEWHERE home">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="0" y="3" width="11" height="3" fill="currentColor" /><rect x="0" y="12" width="6" height="3" fill="#e0321c" /><rect x="13" y="3" width="5" height="3" fill="currentColor" opacity=".25" /></svg>
+          ELSEWHERE
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href="#attacks">Real attacks</a>
+          <a href="#live">Live runs</a>
+          <a href="#how">How it works</a>
+          <a class="status-link" href="app/"><span class="lamp" data-armed-lamp></span><span data-armed-text>Status</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================================================ hero -->
+      <section class="hero">
+        <div class="wrap grid">
+          <h1 class="display h1 hero-title">
+            <span class="line"><span>Drained on one chain.</span></span>
+            <span class="line"><span>Already out of the rest.</span></span>
+          </h1>
+          <p class="lede hero-lede reveal" style="--i: 3">
+            When a protocol is hacked, the attacker moves on to the same protocol on the next chain.
+            ELSEWHERE sees the first drain and pulls depositors' liquidity out everywhere else in seconds.
+          </p>
+          <div class="actions hero-actions reveal" style="--i: 4">
+            <a class="btn" href="#attacks">Three real attacks <span class="arrow">→</span></a>
+            <a class="btn ghost" href="app/">Live status</a>
+          </div>
+        </div>
+        <div class="wrap hero-race-wrap reveal" style="--i: 5">
+          <div class="race-caption grid">
+            <p class="label label-col">KyberSwap Elastic · 22 Nov 2023</p>
+            <p class="mono body-col caption-text">
+              Arrival times are the attacker's own, from mainnet. Exit time measured in a live replay of this attack.
+            </p>
+          </div>
+          <div class="race" id="hero-race"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ attacks -->
+      <section class="section-rule" id="attacks">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Real attacks</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">The attacker needed minutes. ELSEWHERE needs seconds.</h2>
+              <p class="lede reveal" style="--i: 2">
+                Each attack below is replayed from its mainnet blocks. The red marks are the moments the same
+                attacker reached the next chain. The black lines are depositors' liquidity, and where they stop is
+                where ELSEWHERE took it out.
+              </p>
+            </div>
+          </div>
+          <div class="incidents" id="incidents"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ rules -->
+      <section class="section-rule band" id="rules">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Ordinary days</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Silent on ordinary days. Certain on the bad one.</h2>
+              <p class="lede reveal" style="--i: 2">
+                Each rule counts something an ordinary user never does inside one transaction. Here are the busiest
+                ordinary transactions we could find against the attacker's first transaction, from the same mainnet
+                logs the tests run on.
+              </p>
+            </div>
+          </div>
+          <div class="rules" id="rules-list"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ live -->
+      <section class="section-rule" id="live">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Live runs</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Every run, on chain, both directions.</h2>
+              <p class="lede reveal" style="--i: 2">
+                A drain on one test network, the alarm on Reactive Lasna, and the exit on both networks. Seconds
+                run from the drain's block to each exit's block. Every hash opens in its explorer.
+              </p>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="label-col dots-col">
+              <div class="dots reveal" id="dots" aria-hidden="true"></div>
+            </div>
+            <div class="body-col">
+              <div class="runs reveal" id="runs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ how -->
+      <section class="section-rule" id="how">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">How it works</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">One contract watches every chain. One callback empties the rest.</h2>
+            </div>
+          </div>
+          <div class="flow" id="flow">
+            <svg class="flow-lines" aria-hidden="true"></svg>
+            <div class="flow-step reveal" data-step="0" style="--i: 0">
+              <p class="label">01 · Origin chain</p>
+              <h3 class="h3">The drain lands</h3>
+              <p class="prose">
+                The attacker's transaction emits swap, mint and burn events on the protocol's pools, or an event
+                that never fires in normal use.
+              </p>
+            </div>
+            <div class="flow-step reveal" data-step="1" style="--i: 1">
+              <p class="label">02 · Reactive Network</p>
+              <h3 class="h3">The watcher counts</h3>
+              <p class="prose">
+                <strong>ElsewhereWatcher</strong> is subscribed to every pool of the protocol on every chain. It
+                counts events per transaction, and the moment a rule's count is reached it opens an incident.
+              </p>
+            </div>
+            <div class="flow-step reveal" data-step="2" style="--i: 2">
+              <p class="label">03 · Every other chain</p>
+              <h3 class="h3">The vaults leave</h3>
+              <p class="prose">
+                In the same reaction it sends an exit callback to <strong>ElsewhereVault</strong> on each chain.
+                The vault removes every position in that protocol and holds the tokens for its depositors.
+              </p>
+            </div>
+          </div>
+          <div class="grid how-notes">
+            <div class="body-col notes">
+              <div class="reveal">
+                <p class="h3">Withdraw any time</p>
+                <p class="prose">In the pool or out of it, depositors redeem their share whenever they like.</p>
+              </div>
+              <div class="reveal" style="--i: 1">
+                <p class="h3">Back in when it is safe</p>
+                <p class="prose">After a delay, the owner or any depositor of that pool can put the liquidity back.</p>
+              </div>
+              <div class="reveal" style="--i: 2">
+                <p class="h3">Confirmed, not assumed</p>
+                <p class="prose">The watcher listens for each vault's exit event and records every confirmation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ legs -->
+      <section class="section-rule band" id="legs">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Measured</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Each leg timed. Every cost read from the chain.</h2>
+            </div>
+          </div>
+          <div class="figures" id="figures"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ check -->
+      <section class="section-rule" id="check">
+        <div class="wrap grid">
+          <p class="label label-col reveal">Check it yourself</p>
+          <div class="body-col">
+            <h2 class="display h2 reveal" style="--i: 1">Nothing here asks to be trusted.</h2>
+            <p class="lede reveal" style="--i: 2">
+              The status page reads the contracts from public endpoints in your browser. The repository holds the
+              scripts that produced every number on this page.
+            </p>
+            <div class="actions reveal" style="--i: 3">
+              <a class="btn" href="app/">Open live status <span class="arrow">→</span></a>
+              <a class="btn ghost" href="https://github.com/Jennycruzy/elsewhere">Source and evidence</a>
+            </div>
+            <pre class="mono cmd reveal" style="--i: 4"><span class="dim"># is everything armed right now?</span>
+python3 evidence/health.py
+<span class="dim"># fire a drain and time the full loop</span>
+python3 evidence/race.py pattern --on base</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap grid">
+        <p class="label-col mono">ELSEWHERE</p>
+        <p class="body-col mono" id="foot-addresses"></p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>
