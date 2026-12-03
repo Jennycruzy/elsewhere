@@ -1,0 +1,87 @@
+{
+  "measuredAt": "2026-12-03T10:49:16Z",
+  "watcher": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
+  "lasnaBlocks": [
+    9847601,
+    9848545
+  ],
+  "reactiveMainnetGasPriceGwei": 100.0,
+  "reactDeliveries": {
+    "ordinary": {
+      "count": 79,
+      "median": 111467,
+      "max": 136886,
+      "formulaFeeMedian": 0.0211467,
+      "formulaOnMainnetAtTodaysPrice": 0.0211467
+    },
+    "alarm": {
+      "count": 3,
+      "median": 210556,
+      "max": 244559,
+      "formulaFeeMedian": 0.0310556,
+      "formulaOnMainnetAtTodaysPrice": 0.0310556
+    }
+  },
+  "watcherReserve": {
+    "funded": 2.5,
+    "left": 1.1711641,
+    "spent": 1.3288359,
+    "gasTimesPrice": 0.9270697,
+    "publishedFormula": 1.7470697,
+    "spentPerDrainCycle": 0.4429453
+  },
+  "drainCycleNote": "one cycle = one drain, the alarm, both exits, and putting every vault back in its pools",
+  "exits": {
+    "base": {
+      "count": 2,
+      "median": 1088500.5,
+      "max": 1259757,
+      "ethMedian": 6.531003006296e-06
+    },
+    "unichain": {
+      "count": 2,
+      "median": 1088491.0,
+      "max": 1109018,
+      "ethMedian": 1.6327365111735e-06
+    }
+  },
+  "exitTxs": [
+    {
+      "race": "pattern",
+      "run": 1,
+      "on": "base",
+      "tx": "0x50da73f117eef6ac4d08d6e9db00b92f9d9930df62fd06d5299cfc396c987374",
+      "pools": 4,
+      "gas": 1259757,
+      "wei": 7558542005647
+    },
+    {
+      "race": "pattern",
+      "run": 1,
+      "on": "unichain",
+      "tx": "0xb00aaa69f6658b97473494182c30d182f4a555ce7f2127b0ae1231f6d37ad80c",
+      "pools": 4,
+      "gas": 1067964,
+      "wei": 1601946008480
+    },
+    {
+      "race": "pattern",
+      "run": 2,
+      "on": "base",
+      "tx": "0x4094595c1675540898c6313238f8607754ceb00d23e6006dba833bcfe48fc369",
+      "pools": 4,
+      "gas": 917244,
+      "wei": 5503464006945
+    },
+    {
+      "race": "pattern",
+      "run": 2,
+      "on": "unichain",
+      "tx": "0xa3b00017503f7fbd7211bef4bbe11d886ff809ed5b7bb68a03146420eabf1543",
+      "pools": 4,
+      "gas": 1109018,
+      "wei": 1663527013867
+    }
+  ],
+  "units": "react fees in REACT (lREACT on Lasna); exit fees in ETH on the vault's chain"
+}
