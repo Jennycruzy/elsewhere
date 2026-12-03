@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_crosscurve_eth",
+  "family": 4,
+  "on": "base",
+  "originTx": "0x1c5dbeca0f07e60e2a66667f3c8786f8f82949611e7386f6d90a3a9c88de8e23",
+  "originBlock": 66866857,
+  "originTime": 1796295240,
+  "alarm": {
+   "tx": "0x628b342e4b2e48a94d0900ee455d83c65442b4b44fc7e1013bac97bf7943219c",
+   "block": 9848832,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xeececa193926443ba35b1c67112fbde41920b7dabb6aeae0148ad9a7bf2a5193",
+    "block": 66866865,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x0a86e412e297ea5f9bbb7d39c36954de1613fa0db4a16c21e8ecf7e9a355c759",
+    "block": 69442815,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Arbitrum",
+   "seconds": 1960
+  },
+  "run": 1,
+  "at": "2026-12-03T10:54:06Z"
+ }
+]
