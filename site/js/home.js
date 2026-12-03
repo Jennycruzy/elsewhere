@@ -48,6 +48,29 @@ const kyberLive = allRuns.filter((r) => r.fixture === "replay_kyber_base");
 const kyberExit = kyberLive.length ? Math.max(...kyberLive.flatMap((r) => Object.values(r.exits).map((e) => e.seconds))) : liveMax;
 const ethExit = ethLag + liveMax;
 
+// ---------------------------------------------------------------- proof row (every figure from data/proof.json)
+
+(async function proofRow() {
+  const p = await loadJSON("data/proof.json");
+  const gaps = p.attackerGaps.map((g) => g.seconds).sort((a, b) => a - b);
+  const span = (s) => (s < 120 ? `${s} s` : `${Math.round(s / 60)} min`);
+  const cells = [
+    [`${p.runs.complete}/${p.runs.total}`, `live runs out on both networks, ${p.runs.medianSeconds} s median, ${p.runs.maxSeconds} s slowest`, "#live"],
+    p.nearMiss && [`${p.nearMiss.quiet}/${p.nearMiss.runs}`, "near misses quiet: the drain's shape on too few pools, no alarm, no exit", "#rules"],
+    [`${span(gaps[0])}+`, `the real attackers needed to reach the next chain (up to ${span(gaps[gaps.length - 1])})`, "#attacks"],
+    p.verify && [p.verify.passed.toLocaleString("en-US"), `on-chain checks passed, ${p.verify.failed} failed`, "#only"],
+    [`${p.sourcify.verified}/${p.sourcify.total}`, "contracts verified on Sourcify", "app/"],
+  ].filter(Boolean);
+  $("#proof-row").innerHTML = cells
+    .map(([n, l, href], i) => `<a class="proof-cell reveal" style="--i:${i}" href="${href}"><span class="display proof-n">${n}</span><span class="mono proof-l">${l}</span></a>`)
+    .join("");
+  const t = p.tests ? `${p.tests.passing} of ${p.tests.total} contract tests passing. ` : "";
+  $("#proof-note").textContent = `${t}Last full on-chain check ${p.verify ? p.verify.checkedAt.replace("T", " ").slice(0, 16) + " UTC" : ""}. Every figure on this page is read from the data the scripts write.`;
+  watchReveals($("#proof"));
+  if (p.nearMiss)
+    $("#near-note").innerHTML = `Live on the test networks too: ${p.nearMiss.runs} near misses, the drain's exact shape on one or two pools, where the rule needs three. <b>${p.nearMiss.quiet} of ${p.nearMiss.runs} stayed quiet</b>: no alarm on Lasna, no exit on either vault. <a href="https://github.com/Jennycruzy/elsewhere/blob/main/site/data/controls/near-miss.json" target="_blank" rel="noopener">Every transaction</a>.`;
+})();
+
 // ---------------------------------------------------------------- hero race
 
 function spec(inc, exitAt) {

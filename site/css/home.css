@@ -609,3 +609,145 @@
 .runs-more {
   margin-top: 20px;
 }
+
+/* ---------------------------------------------------------------- track label + proof row */
+
+.hero-track {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.proof {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+.proof-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+
+.proof-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px var(--gutter) 26px;
+  border-left: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.proof-cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.proof-cell:hover .proof-n {
+  color: var(--signal);
+}
+
+.proof-n {
+  font-size: clamp(34px, 3.6vw, 54px);
+  transition: color 0.2s;
+}
+
+.proof-l {
+  color: var(--ink-soft);
+  max-width: 22em;
+}
+
+.proof-note {
+  margin-top: 16px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 960px) {
+  .proof-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 0;
+  }
+  .proof-cell,
+  .proof-cell:first-child {
+    border-left: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .proof-cell:nth-child(even) {
+    padding-left: var(--gutter);
+    border-left: 1px solid var(--rule);
+  }
+}
+
+/* ---------------------------------------------------------------- only here */
+
+.only-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  row-gap: 36px;
+}
+
+.only-list li {
+  grid-column: span 6;
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 3.5em 1fr;
+  column-gap: 12px;
+  align-content: start;
+}
+
+.only-n {
+  color: var(--signal);
+  padding-top: 0.35em;
+}
+
+.only-list h3 {
+  margin: 0;
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.only-list p {
+  grid-column: 2;
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  max-width: 34em;
+}
+
+.check {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  row-gap: 14px;
+}
+
+.check-steps {
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.check-steps li + li {
+  margin-top: 8px;
+}
+
+.check-steps code {
+  background: var(--paper-deep);
+  padding: 1px 5px;
+}
+
+@media (max-width: 860px) {
+  .only-list li {
+    grid-column: 1 / -1;
+  }
+}
+
+.near-note {
+  margin-top: 28px;
+  font-size: 14px;
+  max-width: 62em;
+}

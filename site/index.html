@@ -40,6 +40,7 @@
       <!-- ============================================================ hero -->
       <section class="hero">
         <div class="wrap grid">
+          <p class="label hero-track reveal">Reactive Omni Buildathon · Every Second Counts</p>
           <h1 class="display h1 hero-title">
             <span class="line"><span>Drained on one chain.</span></span>
             <span class="line"><span>Already out of the rest.</span></span>
@@ -61,6 +62,40 @@
             </p>
           </div>
           <div class="race" id="hero-race"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ proof -->
+      <section class="proof section-rule" id="proof" aria-label="Measured">
+        <div class="wrap">
+          <div class="proof-row" id="proof-row"></div>
+          <p class="mono proof-note reveal" id="proof-note"></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ only -->
+      <section class="section-rule" id="only">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Only here</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">What only ELSEWHERE does.</h2>
+            </div>
+          </div>
+          <ol class="only-list grid">
+            <li class="reveal"><span class="mono only-n">01</span><h3>Protects you from other people's hacks.</h3><p>The signal is the attacker's own transaction, inside a protocol you don't control. Nothing in your wallet has to go wrong first.</p></li>
+            <li class="reveal" style="--i: 1"><span class="mono only-n">02</span><h3>Pulls liquidity that is at work.</h3><p>It takes your position out of the pools, with no permission from the protocol: no pause role, no governance vote, nothing to integrate on their side.</p></li>
+            <li class="reveal" style="--i: 2"><span class="mono only-n">03</span><h3>Rules from real attacks, timed against the real attackers.</h3><p>KyberSwap Elastic, Balancer V2 and CrossCurve, each replayed live from the attacker's own logs, against the moment that attacker reached the next chain.</p></li>
+            <li class="reveal" style="--i: 3"><span class="mono only-n">04</span><h3>Every number re-checked on chain.</h3><p>One script re-reads every run, near miss, address and attack transaction from public RPCs. No keys, nothing to install.</p></li>
+          </ol>
+          <div class="check grid reveal">
+            <p class="label label-col">Check it yourself in 90 seconds</p>
+            <ol class="body-col check-steps mono">
+              <li><a href="app/drain/">Run a drain</a> → <b>Follow the most recent drain</b>: the drain, the alarm on Reactive Lasna and both exits, each with its hash and its second.</li>
+              <li>Open any row of <a href="#live">Live runs</a> in the explorers: three networks, one drain.</li>
+              <li>Run <code>python3 evidence/verify.py</code> from the <a href="https://github.com/Jennycruzy/elsewhere" target="_blank" rel="noopener">repository</a>: it prints every check it made.</li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -97,6 +132,7 @@
             </div>
           </div>
           <div class="rules" id="rules-list"></div>
+          <p class="mono near-note reveal" id="near-note"></p>
         </div>
       </section>
 
@@ -207,7 +243,9 @@
               <a class="btn ghost" href="app/drain/">Set off a drain yourself</a>
               <a class="btn ghost" href="app/vault/">Try it with your wallet</a>
             </div>
-            <pre class="mono cmd reveal" style="--i: 4"><span class="dim"># is everything armed right now?</span>
+            <pre class="mono cmd reveal" style="--i: 4"><span class="dim"># re-check every run, near miss, address and attack tx on chain (no keys)</span>
+python3 evidence/verify.py
+<span class="dim"># is everything armed right now?</span>
 python3 evidence/health.py
 <span class="dim"># fire a drain and time the full loop</span>
 python3 evidence/race.py pattern --on base</pre>
