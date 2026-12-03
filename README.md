@@ -50,7 +50,7 @@ Every run is appended to [`site/data/races/`](site/data/races) by `evidence/race
 ### Real attacks, replayed live
 
 The replayer re-emits the attacker's own transaction, log for log, from a stand-in for the attacked contract on a test
-network. The watcher sees exactly what it would have seen on mainnet that day.
+network. The watcher sees the same events, in the same order, that it would have seen on mainnet that day.
 
 | Attack replayed | Replayed on | Replay tx | Alarm on Lasna | Exit on Base Sepolia | Exit on Unichain Sepolia | Attacker's next chain, that day |
 |---|---|---|---|---|---|---|
