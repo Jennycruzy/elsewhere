@@ -1,0 +1,38 @@
+{
+  "network": "lasna",
+  "reactiveBlocks": [
+    9847691,
+    9848290
+  ],
+  "note": "whole-second block clocks; small negative values mean the two chains' clocks differ by a second or two",
+  "measuredAt": "2026-12-03T10:44:40Z",
+  "chains": [
+    {
+      "chainId": 84532,
+      "name": "Base Sepolia",
+      "blocks": 3259,
+      "min": -2,
+      "median": -1,
+      "p90": 0,
+      "max": 0
+    },
+    {
+      "chainId": 1301,
+      "name": "Unichain Sepolia",
+      "blocks": 652,
+      "min": -1,
+      "median": -1.0,
+      "p90": 0,
+      "max": 0
+    },
+    {
+      "chainId": 11155111,
+      "name": "Ethereum Sepolia",
+      "blocks": 48,
+      "min": -1,
+      "median": 0.0,
+      "p90": 0,
+      "max": 2
+    }
+  ]
+}

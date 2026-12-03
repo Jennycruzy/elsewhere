@@ -1,0 +1,83 @@
+{
+  "network": "mainnet",
+  "reactiveBlocks": [
+    11256191,
+    11256790
+  ],
+  "note": "whole-second block clocks; small negative values mean the two chains' clocks differ by a second or two",
+  "measuredAt": "2026-12-03T10:45:06Z",
+  "chains": [
+    {
+      "chainId": 4663,
+      "name": "Robinhood Chain",
+      "blocks": 4628,
+      "min": -1,
+      "median": 0.0,
+      "p90": 0,
+      "max": 1
+    },
+    {
+      "chainId": 8453,
+      "name": "Base",
+      "blocks": 2376,
+      "min": -1,
+      "median": 0.0,
+      "p90": 0,
+      "max": 1
+    },
+    {
+      "chainId": 42161,
+      "name": "Arbitrum",
+      "blocks": 1913,
+      "min": -1,
+      "median": 0,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "chainId": 56,
+      "name": "BNB Chain",
+      "blocks": 1056,
+      "min": -1,
+      "median": 0.0,
+      "p90": 1,
+      "max": 1
+    },
+    {
+      "chainId": 43114,
+      "name": "Avalanche",
+      "blocks": 585,
+      "min": 0,
+      "median": 1,
+      "p90": 1,
+      "max": 2
+    },
+    {
+      "chainId": 999,
+      "name": "HyperEVM",
+      "blocks": 484,
+      "min": -1,
+      "median": 0.0,
+      "p90": 1,
+      "max": 5
+    },
+    {
+      "chainId": 130,
+      "name": "Unichain",
+      "blocks": 475,
+      "min": -1,
+      "median": -1,
+      "p90": 0,
+      "max": 0
+    },
+    {
+      "chainId": 1,
+      "name": "Ethereum",
+      "blocks": 40,
+      "min": 0,
+      "median": 1.0,
+      "p90": 3,
+      "max": 6
+    }
+  ]
+}
