@@ -4,6 +4,10 @@ When a DeFi protocol is drained on one chain, the attacker usually goes on to dr
 chains, one after another. ELSEWHERE watches every chain at once, and the moment the first drain lands it pulls your
 liquidity out of that protocol on all your other chains, before the attacker gets there.
 
+**Site: [elsewhere.38-49-216-59.sslip.io](https://elsewhere.38-49-216-59.sslip.io/)** · the three attacks replayed against
+their own clocks, every live run, and a [live status page](https://elsewhere.38-49-216-59.sslip.io/app/) that reads the
+contracts from your browser.
+
 Detection and the cross-chain exit both run on Reactive Network: a reactive contract on Reactive reads the drain
 on the origin chain and sends the exit callback to the vault on every other chain. Nobody has to be awake, and no bot
 or keeper has to be running.
