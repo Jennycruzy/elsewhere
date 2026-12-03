@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x02665cd112c512b40e75954a4d576af88f84a0bb9d17fa8cfdfc225a6b10ae25",
+  "originBlock": 69442855,
+  "originTime": 1796295283,
+  "alarm": {
+   "tx": "0xa60fead3639e979c971b48ef681df824e6926758589580cd5b7da1a11e93eede",
+   "block": 9848871,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x2f4e018dc7c2028062961e2182ea707af57890ca04e40e36b470518fa0e2bd96",
+    "block": 66867079,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x68fbf5cbdb8e6974932221f143c0b70f0ace9109dfde1a79c2f60c79eaf3a0ff",
+    "block": 69442857,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 1,
+  "at": "2026-12-03T10:54:47Z"
+ }
+]
