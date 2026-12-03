@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-03T10:50:29Z",
+  "checkedAt": "2026-12-03T10:55:25Z",
   "watcher": {
     "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
-    "reserveREACT": 1.1711641,
+    "reserveREACT": 0.8349552,
     "debtREACT": 0.0,
     "paused": false,
     "families": 4,
@@ -38,14 +38,18 @@
     "base": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.019974047051,
+      "reserveETH": 0.019964493749,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [
         "0x61F6c43703835e0Ef3A143eD3b20cfDA634BD616",
         "0xA294F751A13290eC442C5b7aF8cF235e6aD92C0f",
         "0xD589576E0a5bbD863e631fD5Bc2072F47EA95Aa3",
-        "0x52a2cD203D4b12E007447b19C52847EC2963F6e5"
+        "0x52a2cD203D4b12E007447b19C52847EC2963F6e5",
+        "0x871BB7Bb1C4b16535A68bc07FeF571c2Fa69BF03",
+        "0xbAB071730563FD6aD06577eE0c1856bE42080eFC",
+        "0x2349D75F1Ea9EAaE30e5561Ac9efA2256be954d5",
+        "0x10fb0C46d2Dd745d6ADb5ea31660e15b8F3573D0"
       ],
       "pools": {
         "0x61F6c43703835e0Ef3A143eD3b20cfDA634BD616": {
@@ -66,11 +70,11 @@
         },
         "0x871BB7Bb1C4b16535A68bc07FeF571c2Fa69BF03": {
           "family": 2,
-          "out": false
+          "out": true
         },
         "0xbAB071730563FD6aD06577eE0c1856bE42080eFC": {
           "family": 2,
-          "out": false
+          "out": true
         },
         "0xBEBA6473558958370b3cDF7Dd494ABdB2bC9248B": {
           "family": 3,
@@ -82,25 +86,29 @@
         },
         "0x2349D75F1Ea9EAaE30e5561Ac9efA2256be954d5": {
           "family": 4,
-          "out": false
+          "out": true
         },
         "0x10fb0C46d2Dd745d6ADb5ea31660e15b8F3573D0": {
           "family": 4,
-          "out": false
+          "out": true
         }
       }
     },
     "unichain": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.01199303106825,
+      "reserveETH": 0.01199064274275,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [
         "0x8F29a3eEb27488085Ec1870750bF257a762768bb",
         "0x7D8b042955ef0286528e4a9e4489Df311e4d1f61",
         "0xFFa9D82E690CD1F3CaFFEaa5C7F833C29f28571F",
-        "0xa15ED909Eb19360CE33597F1EE7E30d809e2113b"
+        "0xa15ED909Eb19360CE33597F1EE7E30d809e2113b",
+        "0x615faBC57C5B6A5A4DA0ff2ec0B7998781c11bB7",
+        "0x32F93d48285BE09b0453f468a51931CDeA7a1904",
+        "0xa137315b15608532748A3a0a6103bBd791Cc73d2",
+        "0xbe93345914bB81d47f6212158957A70C2Aa3a1C2"
       ],
       "pools": {
         "0x8F29a3eEb27488085Ec1870750bF257a762768bb": {
@@ -121,11 +129,11 @@
         },
         "0x615faBC57C5B6A5A4DA0ff2ec0B7998781c11bB7": {
           "family": 2,
-          "out": false
+          "out": true
         },
         "0x32F93d48285BE09b0453f468a51931CDeA7a1904": {
           "family": 2,
-          "out": false
+          "out": true
         },
         "0x9c3428098262a34e826a095CD77D063c8898a1e8": {
           "family": 3,
@@ -137,11 +145,11 @@
         },
         "0xa137315b15608532748A3a0a6103bBd791Cc73d2": {
           "family": 4,
-          "out": false
+          "out": true
         },
         "0xbe93345914bB81d47f6212158957A70C2Aa3a1C2": {
           "family": 4,
-          "out": false
+          "out": true
         }
       }
     }

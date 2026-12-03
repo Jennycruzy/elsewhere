@@ -1,51 +1,87 @@
 {
-  "measuredAt": "2026-12-03T10:49:16Z",
+  "measuredAt": "2026-12-03T10:55:25Z",
   "watcher": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
   "lasnaBlocks": [
     9847601,
-    9848545
+    9848879
   ],
   "reactiveMainnetGasPriceGwei": 100.0,
   "reactDeliveries": {
     "ordinary": {
-      "count": 79,
+      "count": 97,
       "median": 111467,
-      "max": 136886,
+      "max": 136898,
       "formulaFeeMedian": 0.0211467,
       "formulaOnMainnetAtTodaysPrice": 0.0211467
     },
     "alarm": {
-      "count": 3,
-      "median": 210556,
+      "count": 5,
+      "median": 228059,
       "max": 244559,
-      "formulaFeeMedian": 0.0310556,
-      "formulaOnMainnetAtTodaysPrice": 0.0310556
+      "formulaFeeMedian": 0.0328059,
+      "formulaOnMainnetAtTodaysPrice": 0.0328059
     }
   },
   "watcherReserve": {
     "funded": 2.5,
-    "left": 1.1711641,
-    "spent": 1.3288359,
-    "gasTimesPrice": 0.9270697,
-    "publishedFormula": 1.7470697,
-    "spentPerDrainCycle": 0.4429453
+    "left": 0.8349552,
+    "spent": 1.6650448,
+    "gasTimesPrice": 1.1652911,
+    "publishedFormula": 2.1852911,
+    "spentPerDrainCycle": 0.33300896
   },
   "drainCycleNote": "one cycle = one drain, the alarm, both exits, and putting every vault back in its pools",
   "exits": {
     "base": {
-      "count": 2,
-      "median": 1088500.5,
+      "count": 4,
+      "median": 742944.5,
       "max": 1259757,
-      "ethMedian": 6.531003006296e-06
+      "ethMedian": 4.4576670090275e-06
     },
     "unichain": {
-      "count": 2,
-      "median": 1088491.0,
+      "count": 4,
+      "median": 818300.0,
       "max": 1109018,
-      "ethMedian": 1.6327365111735e-06
+      "ethMedian": 1.227450013093e-06
     }
   },
   "exitTxs": [
+    {
+      "race": "crosscurve_eth",
+      "run": 1,
+      "on": "base",
+      "tx": "0xeececa193926443ba35b1c67112fbde41920b7dabb6aeae0148ad9a7bf2a5193",
+      "pools": 2,
+      "gas": 568645,
+      "wei": 3411870011110
+    },
+    {
+      "race": "crosscurve_eth",
+      "run": 1,
+      "on": "unichain",
+      "tx": "0x0a86e412e297ea5f9bbb7d39c36954de1613fa0db4a16c21e8ecf7e9a355c759",
+      "pools": 2,
+      "gas": 568636,
+      "wei": 852954017706
+    },
+    {
+      "race": "kyber_base",
+      "run": 1,
+      "on": "base",
+      "tx": "0x2f4e018dc7c2028062961e2182ea707af57890ca04e40e36b470518fa0e2bd96",
+      "pools": 2,
+      "gas": 554956,
+      "wei": 3329736009362
+    },
+    {
+      "race": "kyber_base",
+      "run": 1,
+      "on": "unichain",
+      "tx": "0x68fbf5cbdb8e6974932221f143c0b70f0ace9109dfde1a79c2f60c79eaf3a0ff",
+      "pools": 2,
+      "gas": 554946,
+      "wei": 832419016098
+    },
     {
       "race": "pattern",
       "run": 1,
