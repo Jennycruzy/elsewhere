@@ -192,10 +192,10 @@ abstract contract BalancerVaultForkBase is Test {
     }
 }
 
-/// @dev WETH/OLAS 50/50 weighted pool, the busiest Balancer V2 pool on Base when this was written.
+/// @dev WETH/OLAS 50/50 weighted pool, the busiest Balancer V2 pool on Base.
 contract BalancerVaultBaseForkTest is BalancerVaultForkBase {
     function _fork() internal override {
-        vm.createSelectFork("base", 65_759_000);
+        vm.createSelectFork("base"); // today's chain: the vault must work against the pool as it is now
     }
 
     function _proxy() internal pure override returns (address) {
@@ -211,10 +211,10 @@ contract BalancerVaultBaseForkTest is BalancerVaultForkBase {
     }
 }
 
-/// @dev WBTC/WETH/USDC weighted pool, the busiest Balancer V2 pool on Arbitrum when this was written.
+/// @dev WBTC/WETH/USDC weighted pool, the busiest Balancer V2 pool on Arbitrum.
 contract BalancerVaultArbitrumForkTest is BalancerVaultForkBase {
     function _fork() internal override {
-        vm.createSelectFork("arbitrum", 529_930_000);
+        vm.createSelectFork("arbitrum");
     }
 
     function _proxy() internal pure override returns (address) {

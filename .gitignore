@@ -12,3 +12,4 @@ __pycache__/
 .venv/
 broadcast/**/dry-run/
 broadcast/**/*.recovery.lock
+deployments/dryrun/
