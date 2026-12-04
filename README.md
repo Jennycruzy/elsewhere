@@ -4,6 +4,8 @@
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
 [![Sourcify](https://img.shields.io/badge/Sourcify-26%2F26%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
 [![tests](https://img.shields.io/badge/forge%20tests-126%20passing-1f7a4d)](#run-it-yourself)
+[![coverage](https://img.shields.io/badge/line%20coverage-89%25-1f7a4d)](docs/slither.md#coverage)
+[![Slither](https://img.shields.io/badge/Slither-0%20high-1f7a4d)](docs/slither.md)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other

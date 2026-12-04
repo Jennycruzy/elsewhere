@@ -41,3 +41,20 @@ the position manager refuses a `collect` of nothing. The vault now skips the col
 
 The mainnet vaults are `ElsewhereBalancerVault`, which has no `collect`. The `ElsewhereVault` contracts on Base Sepolia
 and Unichain Sepolia were deployed from the source verified on Sourcify at that commit, before this change.
+
+## Coverage
+
+`forge coverage --ir-minimum --no-match-coverage "(test|script|lib|src/testnet)"`, over the whole suite:
+
+| Contract | Lines | Statements | Branches | Functions |
+|---|---|---|---|---|
+| `ElsewhereWatcher` | 96.3% (207/215) | 97.0% (287/296) | 94.6% (70/74) | 90.6% (29/32) |
+| `ElsewhereVault` | 85.9% (122/142) | 88.1% (163/185) | 66.7% (22/33) | 70.0% (14/20) |
+| `ElsewhereBalancerVault` | 86.2% (94/109) | 85.6% (113/132) | 45.5% (10/22) | 62.5% (10/16) |
+| `ElsewhereGuard` | 80.0% (72/90) | 82.7% (105/127) | 77.3% (17/22) | 56.3% (9/16) |
+| Total | 89.0% (495/556) | 90.3% (668/740) | 78.8% (119/151) | 73.8% (62/84) |
+
+What is not covered is mostly owner settings and read-only helpers. The live deployments exercise them, and
+`evidence/verify.py` checks those deployments on chain. Under coverage instrumentation the copies replay
+(`test_realCopies_fireOnEveryDrain_andNothingElse`) runs out of memory, so its lines count as uncovered here. It passes
+in the normal `forge test` run.
