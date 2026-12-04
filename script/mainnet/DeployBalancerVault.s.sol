@@ -99,6 +99,9 @@ contract DeployBalancerVault is Script {
             })
         );
         bpt = IERC20(pool).balanceOf(me) - before;
+        // The amount is fixed when the script is simulated; by the time the join lands the pool has moved and pays a
+        // little less (on Base, 0.03% less). Deposit 99% of it so the deposit never asks for more than was paid.
+        bpt -= bpt / 100;
         IERC20(pool).approve(address(vault), bpt);
         vault.deposit(c.poolId, bpt);
     }
