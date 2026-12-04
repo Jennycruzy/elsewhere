@@ -45,7 +45,7 @@ the first drain is its signal to leave everywhere else.
 | Curve pools run by four teams, 30 Jul 2023 | **3 of 3** drains whose log carries value per share caught (it fell 42% or more), the first 5 h 57 min before the last pool fell; 4 wallets |
 | Curve rule on four ordinary months of 2026 | **0** alarms on 35,011 transactions across 101 pools, 651 of them with two or more deposits into one pool; worst ordinary fall 0.01% against a 10% line |
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
-| On-chain checks by `evidence/verify.py`, no keys needed | **1,526 passed, 0 failed** (2026-12-04) |
+| On-chain checks by `evidence/verify.py`, no keys needed | **1,850 passed, 0 failed** (2026-12-04) |
 | Contracts verified on Sourcify | **26 of 26** |
 | Foundry tests | **126 of 126** passing |
 <!-- proof:end -->

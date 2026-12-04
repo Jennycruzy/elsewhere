@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-04T18:53:07Z",
- "passed": 1526,
+ "checkedAt": "2026-12-04T22:06:15Z",
+ "passed": 1850,
  "failed": 0,
  "parts": [
   "deployments",
@@ -8,6 +8,7 @@
   "controls",
   "incidents",
   "copies",
-  "curve"
+  "curve",
+  "mainnet"
  ]
 }
