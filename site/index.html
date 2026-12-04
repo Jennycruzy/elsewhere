@@ -26,9 +26,11 @@
           ELSEWHERE
         </a>
         <nav class="nav" aria-label="Main">
+          <a href="#mainnet">Mainnet</a>
           <a href="#attacks">Real attacks</a>
           <a href="#copies">Copies</a>
           <a href="#curve">Curve</a>
+          <a href="#held">Your position</a>
           <a href="#live">Live runs</a>
           <a href="#how">How it works</a>
           <a href="app/vault/">Try it</a>
@@ -72,6 +74,29 @@
         <div class="wrap">
           <div class="proof-row" id="proof-row"></div>
           <p class="mono proof-note reveal" id="proof-note"></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ mainnet -->
+      <section class="section-rule band" id="mainnet">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">On mainnet now</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Watching the real Balancer code on seven networks, with real money behind it.</h2>
+              <p class="lede reveal" style="--i: 2">
+                The watcher runs on Reactive mainnet and reads every Balancer V2 Vault Swap event from every contract
+                that carries the Vault's code, on Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM and Unichain:
+                Balancer itself and every copy run by other teams. Vaults on Base and Arbitrum each hold a real
+                Balancer position and trust only that watcher to pull it out.
+              </p>
+            </div>
+          </div>
+          <div class="figures" id="mainnet-figures"></div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">Contracts</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="mainnet-contracts"></div></div>
+          </div>
         </div>
       </section>
 
@@ -173,6 +198,30 @@
           <div class="grid copies-block">
             <p class="label label-col reveal">Live: the first drain, from a pool no watcher lists</p>
             <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="curve-runs"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ held -->
+      <section class="section-rule band" id="held">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Your own position</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Keep your position. Approve once. The exit comes to your wallet.</h2>
+              <p class="lede reveal" style="--i: 2">
+                No deposit into a vault. A liquidity provider keeps their Uniswap v3 position in their own wallet,
+                approves the guard on the position manager once and registers it. When the watcher sees the same code
+                drained on any chain, the guard removes all of that position's liquidity and sends the tokens, fees
+                included, straight to the holder. The guard never holds a token; the position stays theirs, and once
+                they add liquidity again it is guarded again with no new step.
+              </p>
+            </div>
+          </div>
+          <div class="figures" id="held-figures"></div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">Live: a holder's own positions on both networks</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="held-runs"></div></div>
           </div>
         </div>
       </section>
@@ -324,5 +373,7 @@ python3 evidence/race.py pattern --on base</pre>
     <script type="module" src="js/home.js"></script>
     <script type="module" src="js/copies.js"></script>
     <script type="module" src="js/curve.js"></script>
+    <script type="module" src="js/held.js"></script>
+    <script type="module" src="js/mainnet.js"></script>
   </body>
 </html>

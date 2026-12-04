@@ -2,7 +2,7 @@
 
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
-[![Sourcify](https://img.shields.io/badge/Sourcify-21%2F21%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
+[![Sourcify](https://img.shields.io/badge/Sourcify-26%2F26%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
 [![tests](https://img.shields.io/badge/forge%20tests-111%20passing-1f7a4d)](#run-it-yourself)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
@@ -46,7 +46,7 @@ the first drain is its signal to leave everywhere else.
 | Curve rule on four ordinary months of 2026 | **0** alarms on 35,011 transactions across 101 pools, 651 of them with two or more deposits into one pool; worst ordinary fall 0.01% against a 10% line |
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
 | On-chain checks by `evidence/verify.py`, no keys needed | **1,526 passed, 0 failed** (2026-12-04) |
-| Contracts verified on Sourcify | **21 of 21** |
+| Contracts verified on Sourcify | **26 of 26** |
 | Foundry tests | **111 of 111** passing |
 <!-- proof:end -->
 
@@ -64,10 +64,10 @@ the first drain is its signal to leave everywhere else.
 
 | Judged on | Where to see it |
 |---|---|
-| **Execution:** reactive transactions and the callbacks they trigger | Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
+| **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
-| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [mainnet cost](#what-it-costs-to-run) 8 to 15 cents a day |
-| **Craft:** readable code, working demo, documentation | Tests and CI on every push, 15 contracts verified on Sourcify, [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
+| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for about 20 cents a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
+| **Craft:** readable code, working demo, documentation | Tests and CI on every push, all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
 ### How it runs
@@ -78,6 +78,31 @@ has to be running for the exit. (On the test networks, a small keeper puts the p
 exit, so the next visitor's drain has liquidity to pull. It is an ordinary shareholder: any depositor can do the same.
 A relay, [`ops/relay.py`](ops/relay.py), sends the public drain for visitors with no wallet; it can call nothing
 else.)
+
+## On mainnet now
+
+The watcher runs on **Reactive mainnet** and reads the Balancer V2 Vault's `Swap` event from **every contract** that
+carries the Vault's code on Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM and Unichain: Balancer itself, every
+copy run by other teams, and any copy deployed later. Two vaults, on **Base** and **Arbitrum**, each hold a real
+Balancer position and trust only that watcher to pull it out. All three are verified on Sourcify.
+
+<!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
+Read from the chains at 2026-12-04 21:50:46 UTC, 0.5 hours after it started watching:
+
+- **152 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
+- **7 of the 17 code-wide subscriptions on all of Reactive mainnet are this watcher's**, one per network, in Reactive's own subscription list. No other contract there reads the Balancer Vault's swaps.
+- **120.07 REACT a day** (about $0.20) to watch seven networks, measured from the watcher's own prepaid balance; 15.3 days prepaid.
+
+| Contract | Network | Address | Now |
+|---|---|---|---|
+| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,837.4 REACT prepaid, no debt |
+| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.0003 WETH + 14.70 OLAS in Balancer; 0 exits |
+| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.2e-06 WBTC + 0.00013 WETH + 0.20 USDC in Balancer; 0 exits |
+<!-- mainnet:end -->
+
+`python3 evidence/mainnet_live.py` reads all of it again from the chains: the watcher's subscriptions from Reactive's
+own list (`rnk_getFilters`), its prepaid balance and spend, its `Alarm` logs, every Balancer swap it has been sent, and
+each vault's reserve, position and `Exited` logs.
 
 ## Why minutes matter
 
@@ -193,6 +218,45 @@ judged by log index, not by arrival.
 An alarm at -1 s is a Lasna block stamped a second earlier than the drain's block: the networks' clocks are not in step, and the alarm names the drain tx.
 <!-- curve:end -->
 
+## Your own position, guarded where it sits
+
+No deposit into a vault is needed. A liquidity provider keeps their Uniswap v3 position in their own wallet, approves
+the guard ([`src/ElsewhereGuard.sol`](src/ElsewhereGuard.sol)) on the position manager once and registers the
+position. When the watcher fires, the guard removes all of that position's liquidity and sends the tokens, fees
+included, straight to the holder's wallet. The guard never holds a token, and the position NFT never moves: once the
+holder adds liquidity again, it is guarded again with no new step.
+
+- **Only the holder's own wallet is paid.** A pull goes to the wallet that registered the position, and only while it
+  still owns it. A position that is sold, or whose approval is revoked, is skipped and the rest of the family is still
+  pulled; the guard still confirms, so the watcher's record is complete.
+- **Bounded.** Each family takes up to 16 positions, each above a minimum size; 16 pulls measured 2.31M gas on a Base
+  Sepolia fork, inside the watcher's 4M callback gas.
+- **Tested against the real contracts.** `forge test --match-contract GuardFork` (15 tests) runs on a Base Sepolia
+  fork with the real Uniswap v3 position manager and the real Reactive callback proxy.
+- **Live on both test networks**, next to the vaults, in every family: guard
+  [`0x0b5fD511…4Bc4`](https://base-sepolia.blockscout.com/address/0x0b5fD5115bd5d39760aDa27918afe64F284D4Bc4) on Base
+  Sepolia and [`0x5315f21a…0d34`](https://unichain-sepolia.blockscout.com/address/0x5315f21a8Cd05CA0e8c02cd1c9ee133a6Cb40d34)
+  on Unichain Sepolia. A holder wallet that is neither the deployer nor the keeper,
+  [`0x3d4a4B65…5C47`](https://base-sepolia.blockscout.com/address/0x3d4a4B654B74AF0156DcD3fe2c5868a751885C47), holds
+  two positions on each network ([`script/GuardHolder.s.sol`](script/GuardHolder.s.sol) is everything it did). Every
+  live drain run since then records where they went:
+
+<!-- held:start (written by evidence/proof.py from site/data/races/*.json; do not edit by hand) -->
+9 of 9 runs out to the holder on both networks, 3 s at the median and 3 s at the slowest. The latest ten:
+
+| Drain | To the holder on Base Sepolia | To the holder on Unichain Sepolia |
+|---|---|---|
+| Base Sepolia [`0x087b27…`](https://base-sepolia.blockscout.com/tx/0x087b2774b848b954d718fed3d411cced95562ef7a262b898fb867e35542bd43b) | [1 s](https://base-sepolia.blockscout.com/tx/0x4bf0318fd51b5763404183d42476556d78e50ed959d0cd08015b75a075d6c24a), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x2b3c4730959e85143f4e59f7f6e4101810323e6d738ae86478a823d62656360a), 2 positions, 200.00 + 200.00 tokens |
+| Base Sepolia [`0x3a87f5…`](https://base-sepolia.blockscout.com/tx/0x3a87f519fc63fc204624decdc7a084ab1f4365019aa2baffec514490a48b9615) | [1 s](https://base-sepolia.blockscout.com/tx/0x71a19272dd2c3c9851e27516df63649c0f7774a7bf479b00cfca19ba85c05c4f), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0xecc37075b3d8fa62edfa5e9162a5f39cd850c8fd1e1b210ee71169b912891f7b), 2 positions, 200.00 + 200.00 tokens |
+| Base Sepolia [`0x7d845c…`](https://base-sepolia.blockscout.com/tx/0x7d845cb0cd122c973d618f553c416f39cdeb682d61d0db6865977f5b7f4a3a97) | [1 s](https://base-sepolia.blockscout.com/tx/0x0f83d5164efe12564da78b6349bf34606a5f0ea16654064a3914fd1a99c406fc), 2 positions, 200.00 + 200.00 tokens | [2 s](https://unichain-sepolia.blockscout.com/tx/0xe083173f1b19bf7e40521bb7589243d240b4352ccf313b4e597f80907424ae3e), 2 positions, 200.00 + 200.00 tokens |
+| Base Sepolia [`0xe493d5…`](https://base-sepolia.blockscout.com/tx/0xe493d554a408a5973b5c4530706808fbede1548501e81990aaac1fa538c82595) | [1 s](https://base-sepolia.blockscout.com/tx/0x944b4450774b566359df4f81e445747a20a2990ae159563d85c2d2d7dfdf6e30), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x9603b692dfeb339f0b318d48d52f55d9b8dd0713e46dd941cf4fe9440d827834), 2 positions, 200.00 + 200.00 tokens |
+| Unichain Sepolia [`0x23f3ca…`](https://unichain-sepolia.blockscout.com/tx/0x23f3ca9b9a906401fe787dd088442399afca2f2be6a6f88692c7ce5dbd4dfcba) | [1 s](https://base-sepolia.blockscout.com/tx/0xcd82fe263f083f8094234fb52015c726b2c298aa2dcaeee75e6a1e4054b29328), 2 positions, 200.00 + 200.00 tokens | [2 s](https://unichain-sepolia.blockscout.com/tx/0xf0303c2c730bbeba7de299e4098918e9ec0834ca31f3c34c1c0e5c0895d7b2ee), 2 positions, 200.00 + 200.00 tokens |
+| Unichain Sepolia [`0xdfc678…`](https://unichain-sepolia.blockscout.com/tx/0xdfc6786120e4bdda463f8f833f735adde508e36b54f3b3f91266c438237e3694) | [2 s](https://base-sepolia.blockscout.com/tx/0xade0c2cae082311a5712b43834222e72440b5f467715df639c93702af4ca032d), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x75ef0c884fe1567e1f8a6f652753765c4e9f891ac0ab4629b87b6835fe9036eb), 2 positions, 200.00 + 200.00 tokens |
+| Unichain Sepolia [`0x598323…`](https://unichain-sepolia.blockscout.com/tx/0x598323181ecdccdf91c57c42513ee8d64448d63c83085db3965417deeb8be5f5) | [2 s](https://base-sepolia.blockscout.com/tx/0xfc441c80652e1876d4b1dcf2a3c8d0fccfeecb7c0c66a76951da5d3c01cb9f52), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x772690e7d89ff100365fab2b584187f87fea3a2772768480a05a740eb046f1c6), 2 positions, 200.00 + 200.00 tokens |
+| Unichain Sepolia [`0xba2676…`](https://unichain-sepolia.blockscout.com/tx/0xba2676779f6f99a32af75471d7e6fb3dd5130f6d866b060bbf51f335d48ed8bb) | [2 s](https://base-sepolia.blockscout.com/tx/0x4d150c1a0c11b898f3edd9a5c9c91d5c660439d59e8e25fdb3bec4f68ab76f81), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x95e8ac84c020801b8ba48bb1922407a5721335c71d0ee6c642784fc1fa42d9fd), 2 positions, 200.00 + 200.00 tokens |
+| Base Sepolia [`0xf2e7f0…`](https://base-sepolia.blockscout.com/tx/0xf2e7f091f915bb7efc3bcb3bbe07f1333a7891bca5b52f5d345644d67297ca5c) | [2 s](https://base-sepolia.blockscout.com/tx/0x7f7ec0fc828ccff02a188c3ed887e12c9bc1f4e86c096de2702c375b4b28585c), 2 positions, 200.00 + 200.00 tokens | [3 s](https://unichain-sepolia.blockscout.com/tx/0x7531927b7a244371c3223bf6580ae93ec2801e753657fbe97fcb5fbff6264392), 2 positions, 200.00 + 200.00 tokens |
+<!-- held:end -->
+
 ## Live on Reactive Lasna, Base Sepolia and Unichain Sepolia
 
 | Contract | Network | Address |
@@ -267,14 +331,11 @@ Read from the chains, not estimated ([`site/data/cost.json`](site/data/cost.json
   0.33 lREACT from the watcher's reserve over the five live cycles above.
 - An exit costs the vault 0.7M to 1.1M gas depending on how many pools it pulls (2 to 4): under 0.00001 ETH on
   either network.
-- On Reactive mainnet, watching every Balancer V2 pool on Ethereum, Base and Arbitrum would cost
-  50 to 95 REACT a day, about $0.08 to $0.15: 4,485 Vault swaps in the 24 hours to
-  2026-12-03 (1,136 / 899 / 2,450), each one delivery at the gas measured above, Reactive mainnet at
-  100 gwei and REACT at $0.00162142 ([`site/data/mainnet-cost.json`](site/data/mainnet-cost.json), `evidence/mainnet_cost.py`).
+- On Reactive mainnet, watching the Balancer V2 Vault code on all seven networks was priced at 56 to 107 REACT a day before deploying: 5,045 Vault swaps in the 24 hours to 2026-12-04 (Ethereum 1,685, Base 1,028, Arbitrum 2,086, Avalanche 68, BSC 148, HyperEVM 30), each one delivery at the gas measured above ([`site/data/mainnet-cost.json`](site/data/mainnet-cost.json), `evidence/mainnet_cost.py`). The live watcher's own balance now gives the real figure: see [On mainnet now](#on-mainnet-now).
 
 ## How it works
 
-**ElsewhereWatcher** ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)) is the reactive contract on Lasna. It
+**ElsewhereWatcher** ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)) is the reactive contract, on Reactive mainnet and on Lasna. It
 groups the pools of one protocol into a *family* across chains, subscribes to their events, and counts them per
 transaction. Four rule kinds cover the incidents above:
 

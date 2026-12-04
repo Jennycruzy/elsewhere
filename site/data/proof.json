@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T18:55:11Z",
+ "generatedAt": "2026-12-04T21:51:39Z",
  "runs": {
   "total": 70,
   "complete": 70,
@@ -30,8 +30,8 @@
   ]
  },
  "sourcify": {
-  "verified": 21,
-  "total": 21
+  "verified": 26,
+  "total": 26
  },
  "tests": {
   "total": 111,

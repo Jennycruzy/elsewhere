@@ -7,7 +7,9 @@
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
              Alarm on Reactive Lasna names that origin tx, each vault's Exited names it too, and every "seconds"
-             figure equals exit block time minus origin block time (every "ms" figure, the same on the block grid)
+             figure equals exit block time minus origin block time (every "ms" figure, the same on the block grid);
+             for runs with a guard exit, the guard's Exited names the drain, and every recorded pull is a Pulled log
+             paying that holder that amount, with the tokens transferred to that holder in the same tx
 controls     every live near miss (the drain's shape on too few pools): the tx succeeded, and no Alarm on Lasna
              and no Exited on either vault names it in the blocks the run read
 incidents    every real attack tx in site/data/incidents/*.json exists on mainnet, sent by the attacker, in the
@@ -21,6 +23,9 @@ curve        the four Curve drains of 30 Jul 2023 in site/data/incidents/curve-2
              Ethereum, from the recorded wallet, in the recorded block, at the recorded time and gap; and the value per
              share read from the pool's own AddLiquidity logs in that tx (invariant / LP supply) falls by the recorded
              amount, over the 10% line for the three pools whose log carries it
+mainnet      the mainnet deployment in site/data/mainnet-live.json: the watcher's subscriptions are active in Reactive
+             mainnet's own list (rnk_getFilters), its Alarm logs and prepaid balance match, and each vault on Base and
+             Arbitrum is armed as recorded and holds the recorded Balancer pool tokens
 
 Exit code 0 when every check passes. Public RPCs only; set RPC_<CHAIN> (e.g. RPC_ETHEREUM) to use your own.
 """
@@ -41,6 +46,7 @@ RPCS = {
     84532: ("BASE_SEPOLIA", ["https://sepolia.base.org", "https://base-sepolia-rpc.publicnode.com"]),
     1301: ("UNICHAIN_SEPOLIA", ["https://sepolia.unichain.org", "https://unichain-sepolia-rpc.publicnode.com"]),
     5318007: ("LASNA", ["https://lasna-rpc.rnk.dev/"]),
+    1597: ("REACTIVE", ["https://mainnet-rpc.rnk.dev/"]),
     1: ("ETHEREUM", ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org", "https://rpc.mevblocker.io"]),
     8453: ("BASE", ["https://mainnet.base.org", "https://base.drpc.org"]),
     42161: ("ARBITRUM", ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"]),
@@ -147,12 +153,13 @@ def addresses(obj):
 
 
 def verify_deployments(t):
-    sets = [ROOT / "deployments", ROOT / "deployments" / "copies", ROOT / "deployments" / "curve"]
+    sets = [ROOT / "deployments", ROOT / "deployments" / "copies", ROOT / "deployments" / "curve",
+            ROOT / "deployments" / "mainnet"]
     for path in [p for d in sets for p in sorted(d.glob("*.json"))]:
         dep = json.loads(path.read_text())
         chain_id = int(path.stem)
-        if chain_id != 5318007:
-            dep = {k: v for k, v in dep.items() if k != "watcher"}  # the watcher lives on Lasna, not on this network
+        if chain_id not in (5318007, 1597):
+            dep = {k: v for k, v in dep.items() if k != "watcher"}  # the watcher lives on Reactive, not this network
         found = sorted(set(addresses(dep)))
         for a in found:
             code = rpc(chain_id, "eth_getCode", [a, "latest"], want=False) or "0x"
@@ -214,7 +221,78 @@ def verify_races(t):
                 if "ms" in ex:
                     ms = block_ms(cid, int(e["blockNumber"], 16)) - block_ms(origin, row["originBlock"])
                     t.check(ms == ex["ms"], f"{tag}: {name} exit ms {ex['ms']} != {ms}")
+            for name, g in (row.get("guard") or {}).items():
+                verify_guard_exit(t, tag, name, g, tx, origin, t0, sub)
         print(f"{path.relative_to(ROOT)}: {len(rows)} runs, {len(t.failed) - before} failures")
+
+
+PULLED = "0x6f0456cb06edc90a8efdf3aab0cda4596a1497fee7bb2af6ca16486ab73a7f51"  # Pulled(uint256,uint256,address,uint128,uint256,uint256)
+TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
+
+def verify_guard_exit(t, tag, name, g, tx, origin, t0, sub):
+    """A guard exit: the guard's Exited names the drain, its seconds are block time minus the drain's, and every
+    recorded pull is a Pulled log in that tx, paying that holder that much, with the tokens transferred to that
+    holder in the same tx."""
+    cid = NET_IDS[name]
+    guard = json.loads((ROOT / "deployments" / sub / f"{cid}.json").read_text()).get("guard", "").lower()
+    e = receipt(t, cid, g["tx"], f"{tag} {name} guard exit")
+    if e is None:
+        return
+    hit = [lg for lg in e["logs"] if lg["address"].lower() == guard and lg["topics"][0] == EXITED
+           and word(lg["data"], 1) == int(tx, 16) and word(lg["data"], 0) == origin]
+    t.check(bool(hit), f"{tag}: {name} guard tx {g['tx']} has no Exited for {tx}")
+    if hit:
+        t.check(word(hit[0]["data"], 2) == g["positionsPulled"], f"{tag}: {name} guard positionsPulled differs")
+    secs = block_time(cid, int(e["blockNumber"], 16)) - t0
+    t.check(secs == g["seconds"], f"{tag}: {name} guard seconds {g['seconds']} != {secs}")
+    pulled = {int(lg["topics"][1], 16): lg for lg in e["logs"]
+              if lg["address"].lower() == guard and lg["topics"][0] == PULLED}
+    for p in g["pulls"]:
+        lg = pulled.get(p["tokenId"])
+        t.check(lg is not None, f"{tag}: {name} guard tx has no Pulled for position {p['tokenId']}")
+        if lg is None:
+            continue
+        holder = "0x" + lg["topics"][3][-40:]
+        t.check(holder == p["holder"].lower(), f"{tag}: {name} position {p['tokenId']} paid {holder}, not {p['holder']}")
+        t.check(word(lg["data"], 1) == int(p["amount0"]) and word(lg["data"], 2) == int(p["amount1"]),
+                f"{tag}: {name} position {p['tokenId']} amounts differ")
+        got = sum(int(x["data"], 16) for x in e["logs"] if x["topics"][0] == TRANSFER and len(x["topics"]) == 3
+                  and x["topics"][2][-40:] == holder[2:])
+        t.check(got >= int(p["amount0"]) + int(p["amount1"]) - 2,
+                f"{tag}: {name} tokens transferred to {holder} in the guard tx fall short")
+
+
+def verify_mainnet(t):
+    """The mainnet deployment as site/data/mainnet-live.json describes it: the watcher's subscriptions are live in
+    Reactive mainnet's own list, its Alarm count and prepaid balance match the chain, and each vault is armed and holds
+    its Balancer position."""
+    m = json.loads((ROOT / "site" / "data" / "mainnet-live.json").read_text())
+    w = m["watcher"]["address"].lower()
+    filters = rpc(1597, "rnk_getFilters", [])["TopicFilters"]
+    live = {(f["ChainId"], (f["Contract"] or "any").lower(), f["Topics"][0]) for f in filters
+            if any(c.get("Active") and c["Contract"].lower() == w for c in f["Configs"])}
+    for s_ in m["watcher"]["subscriptions"]:
+        t.check((s_["chainId"], s_["contract"].lower(), s_["topic0"]) in live,
+                f"mainnet: subscription {s_['chainId']} {s_['contract']} not active on Reactive mainnet")
+    readers = {c["Contract"].lower() for f in filters if f["Topics"][0] == VAULT_SWAP for c in f["Configs"]
+               if c.get("Active")}
+    t.check(readers >= set(m["watcher"]["contractsReadingBalancerSwaps"]), "mainnet: Balancer swap readers differ")
+    run = json.loads((ROOT / "broadcast" / "DeployMainnetWatcher.s.sol" / "1597" / "run-latest.json").read_text())
+    head = int(rpc(1597, "eth_blockNumber", []), 16)
+    alarms = logs_between(1597, w, ALARM, int(run["receipts"][0]["blockNumber"], 16), head, 10_000)
+    t.check(len(alarms) >= m["watcher"]["alarms"], "mainnet: fewer Alarm logs on chain than recorded")
+    reserve = int(rpc(1597, "eth_call", [{"to": "0x8888888888888888888888888888888888888888",
+                                          "data": "0xd66bd524" + w[2:].rjust(64, "0")}, "latest"]), 16) / 1e18
+    t.check(reserve <= m["watcher"]["reserveREACT"] + 0.001, "mainnet: watcher reserve above what was recorded")
+    for name, v in m["vaults"].items():
+        cid = 8453 if name == "Base" else 42161
+        armed = int(rpc(cid, "eth_call", [{"to": v["address"], "data": "0x2f411093"}, "latest"]), 16) == 1
+        t.check(armed == v["armed"], f"mainnet: {name} vault armed differs")
+        held = int(rpc(cid, "eth_call", [{"to": v["pool"], "data": "0x70a08231" + v["address"][2:].lower().rjust(64, "0")},
+                                         "latest"]), 16) / 1e18
+        t.check(abs(held - v["poolTokens"]) < 1e-12 or v["exits"], f"mainnet: {name} vault pool tokens differ")
+    print(f"mainnet: {len(m['watcher']['subscriptions'])} subscriptions, {len(m['vaults'])} vaults checked")
 
 
 def logs_between(chain_id, address, topic0, frm, to, span):
@@ -373,11 +451,11 @@ def verify_curve(t):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve"])
+    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve", "mainnet"])
     a = ap.parse_args()
     t = Tally()
     parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
-             "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve}
+             "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve, "mainnet": verify_mainnet}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)

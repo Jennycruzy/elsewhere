@@ -20,7 +20,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
 # contracts this repository deployed (the Uniswap v3 factory and position manager are Uniswap's own)
-OWN_PER_CHAIN = ["vault", "tokenA", "tokenB", "tokenC", "patternAttacker", "replayer", "publicDrain"]
+OWN_PER_CHAIN = ["vault", "tokenA", "tokenB", "tokenC", "patternAttacker", "replayer", "publicDrain", "guard"]
 
 
 def load(path):
@@ -34,10 +34,10 @@ def own_contracts():
         chain = int(path.stem)
         keys = ["watcher"] if chain == 5318007 else OWN_PER_CHAIN
         out += [(chain, k, dep[k]) for k in keys if k in dep]
-    for set_ in ("copies", "curve"):  # the code-watching sets: each one's watcher and vaults
+    for set_ in ("copies", "curve", "mainnet"):  # each set's watcher and vaults
         for path in sorted((ROOT / "deployments" / set_).glob("*.json")):
             dep = json.loads(path.read_text())
-            key = "watcher" if int(path.stem) == 5318007 else "vault"
+            key = "vault" if "vault" in dep else "watcher"
             out.append((int(path.stem), f"{set_} {key}", dep[key]))
     return out
 
@@ -175,6 +175,83 @@ def curve_block(s):
     return s
 
 
+def held_block(s):
+    """The held-position table: live runs whose guard exit pulled the holder's own positions, latest ten."""
+    rows, done, loops = [], 0, []
+    runs = [r for name in ORDER for r in (load(DATA / "races" / f"{name}.json") or [])
+            if r.get("guard") and any(g["pulls"] for g in r["guard"].values())]
+    runs.sort(key=lambda r: r["originTime"])
+    for r in runs:
+        g = r["guard"]
+        if all(n in g for n in EXPLORER):
+            done += 1
+            loops.append(max(g[n]["seconds"] for n in EXPLORER))
+    for r in runs[-10:][::-1]:
+        g = r["guard"]
+
+        def cell(n):
+            if n not in g:
+                return "none"
+            amt = " + ".join(f"{(int(p['amount0']) + int(p['amount1'])) / 1e18:.2f}" for p in g[n]["pulls"])
+            return f"[{g[n]['seconds']} s]({EXPLORER[n]}{g[n]['tx']}), {len(g[n]['pulls'])} positions, {amt} tokens"
+        rows.append(f"| {NETS[r['on']]} [`{r['originTx'][:8]}…`]({EXPLORER[r['on']]}{r['originTx']}) | {cell('base')} "
+                    f"| {cell('unichain')} |")
+    loops.sort()
+    head = (f"{done} of {len(runs)} runs out to the holder on both networks"
+            + (f", {loops[len(loops) // 2]} s at the median and {loops[-1]} s at the slowest" if loops else "")
+            + ". The latest ten:\n\n")
+    block = ("<!-- held:start (written by evidence/proof.py from site/data/races/*.json; do not edit by hand) -->\n"
+             + head + "| Drain | To the holder on Base Sepolia | To the holder on Unichain Sepolia |\n|---|---|---|\n"
+             + "\n".join(rows) + "\n<!-- held:end -->")
+    s, n = re.subn(r"<!-- held:start.*?<!-- held:end -->", lambda m: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no held block")
+    return s
+
+
+def mainnet_block(s):
+    """The mainnet table, from site/data/mainnet-live.json."""
+    m = load(DATA / "mainnet-live.json")
+    if not m:
+        return s
+    w = m["watcher"]
+    nets = {1: "Ethereum", 8453: "Base", 42161: "Arbitrum", 43114: "Avalanche", 56: "BSC", 999: "HyperEVM",
+            130: "Unichain"}
+    code = [x for x in w["subscriptions"] if x["contract"] == "any"]
+    hrs = m["hoursWatching"]
+    since = f"{hrs:.1f} hours" if hrs < 48 else f"{hrs / 24:.1f} days"
+    exp = {8453: "https://basescan.org/address/", 42161: "https://arbiscan.io/address/"}
+
+    def pos(v):
+        return " + ".join(f"{x['amount']:.2g} {x['symbol']}" if x["amount"] < 0.01 else f"{x['amount']:.2f} {x['symbol']}"
+                          for x in v["share"])
+    rows = [f"| ElsewhereWatcher | Reactive mainnet | [`{w['address']}`](https://reactscan.net/address/{w['address']}) | "
+            f"reads {', '.join(nets[x['chainId']] for x in code)}; {w['reserveREACT']:,.1f} REACT prepaid, "
+            f"{'no debt' if not w['debtREACT'] else 'owes ' + str(w['debtREACT'])} |"]
+    for name, v in m["vaults"].items():
+        chain = 8453 if name == "Base" else 42161
+        rows.append(f"| ElsewhereBalancerVault | {name} | [`{v['address']}`]({exp[chain]}{v['address']}) | "
+                    f"{'armed' if v['armed'] else 'NOT armed'}; holds {pos(v)} in Balancer; {v['exits']} exits |")
+    others = len(w["contractsReadingBalancerSwaps"]) - 1
+    block = ("<!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->\n"
+             f"Read from the chains at {m['measuredAt'].replace('T', ' ').replace('Z', ' UTC')}, {since} after it started "
+             f"watching:\n\n"
+             f"- **{m['swapsRead']:,} real Balancer swaps read, {w['alarms']} alarms.** Each swap is a `react()` delivery the "
+             "watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real "
+             "attack made 85 to 121).\n"
+             f"- **{len(code)} of the {w['codeWideSubscriptionsOnReactive']} code-wide subscriptions on all of Reactive "
+             "mainnet are this watcher's**, one per network, in Reactive's own subscription list"
+             + (". No other contract there reads the Balancer Vault's swaps.\n" if others == 0 else ".\n")
+             + f"- **{w['reactPerDay']} REACT a day** (about ${w['reactPerDay'] * m['reactUsd']:.2f}) to watch seven networks, "
+             f"measured from the watcher's own prepaid balance; {w['daysLeft']} days prepaid.\n\n"
+             "| Contract | Network | Address | Now |\n|---|---|---|---|\n" + "\n".join(rows) + "\n<!-- mainnet:end -->")
+    s, n = re.subn(r"<!-- mainnet:start.*?<!-- mainnet:end -->", lambda _: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no mainnet block")
+    return s
+
+
+NETS = {"base": "Base Sepolia", "unichain": "Unichain Sepolia"}
 EXPLORER = {"base": "https://base-sepolia.blockscout.com/tx/", "unichain": "https://unichain-sepolia.blockscout.com/tx/"}
 
 
@@ -273,6 +350,8 @@ def write_readme(p):
     s = loops_block(s, load(DATA / "summary.json"))
     s = copies_block(s)
     s = curve_block(s)
+    s = held_block(s)
+    s = mainnet_block(s)
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)
