@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-04T20:18:57Z",
+  "checkedAt": "2026-12-04T21:24:51Z",
   "watcher": {
     "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
-    "reserveREACT": 84.38560389999999,
+    "reserveREACT": 79.3661051,
     "debtREACT": 0.0,
     "paused": false,
     "families": 4,
-    "drainCyclesLeft": 253,
+    "drainCyclesLeft": 238,
     "familyChecks": [
       {
         "family": 1,
@@ -38,10 +38,14 @@
     "base": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.019451527097,
+      "reserveETH": 0.019384428329,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [
+        "0x61F6c43703835e0Ef3A143eD3b20cfDA634BD616",
+        "0xA294F751A13290eC442C5b7aF8cF235e6aD92C0f",
+        "0xD589576E0a5bbD863e631fD5Bc2072F47EA95Aa3",
+        "0x52a2cD203D4b12E007447b19C52847EC2963F6e5",
         "0xBEBA6473558958370b3cDF7Dd494ABdB2bC9248B",
         "0x03489FaaC630C35f6Aca298661efF9420141B802",
         "0x2349D75F1Ea9EAaE30e5561Ac9efA2256be954d5",
@@ -50,19 +54,19 @@
       "pools": {
         "0x61F6c43703835e0Ef3A143eD3b20cfDA634BD616": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0xA294F751A13290eC442C5b7aF8cF235e6aD92C0f": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0xD589576E0a5bbD863e631fD5Bc2072F47EA95Aa3": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0x52a2cD203D4b12E007447b19C52847EC2963F6e5": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0x871BB7Bb1C4b16535A68bc07FeF571c2Fa69BF03": {
           "family": 2,
@@ -93,10 +97,14 @@
     "unichain": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.01186727958525,
+      "reserveETH": 0.01185050489325,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [
+        "0x8F29a3eEb27488085Ec1870750bF257a762768bb",
+        "0x7D8b042955ef0286528e4a9e4489Df311e4d1f61",
+        "0xFFa9D82E690CD1F3CaFFEaa5C7F833C29f28571F",
+        "0xa15ED909Eb19360CE33597F1EE7E30d809e2113b",
         "0x9c3428098262a34e826a095CD77D063c8898a1e8",
         "0x36274D3DFB95b7EC88b1821533E586Dfc9BB843f",
         "0xa137315b15608532748A3a0a6103bBd791Cc73d2",
@@ -105,19 +113,19 @@
       "pools": {
         "0x8F29a3eEb27488085Ec1870750bF257a762768bb": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0x7D8b042955ef0286528e4a9e4489Df311e4d1f61": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0xFFa9D82E690CD1F3CaFFEaa5C7F833C29f28571F": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0xa15ED909Eb19360CE33597F1EE7E30d809e2113b": {
           "family": 1,
-          "out": false
+          "out": true
         },
         "0x615faBC57C5B6A5A4DA0ff2ec0B7998781c11bB7": {
           "family": 2,

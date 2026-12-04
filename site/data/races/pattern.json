@@ -1469,5 +1469,621 @@
   "complete": true,
   "run": 42,
   "at": "2026-12-04T20:19:44Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xba2676779f6f99a32af75471d7e6fb3dd5130f6d866b060bbf51f335d48ed8bb",
+  "originBlock": 69565870,
+  "originTime": 1796418298,
+  "alarm": {
+   "tx": "0xc5a44375c39504d5efd8a2a724b56b1f9f4d93ead7353327aeb8be2f09b41a4e",
+   "block": 9961837,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x4c792db777d059cedf6e77635851cc40668761a4227452eddeda7a1cfa37c5e4",
+    "block": 67482155,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x15b3371437492924aadb5b47318806fe29cf35de391f982e38adb8c939c8fc6c",
+    "block": 69565872,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x4d150c1a0c11b898f3edd9a5c9c91d5c660439d59e8e25fdb3bec4f68ab76f81",
+    "block": 67482156,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634011338332402,
+      "amount0": "99999999861464134978",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615914040577960,
+      "amount0": "99999998937182572823",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x95e8ac84c020801b8ba48bb1922407a5721335c71d0ee6c642784fc1fa42d9fd",
+    "block": 69565873,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041637233833428490,
+      "amount0": "100000000388000653717",
+      "amount1": "100000000496843178922"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516618953033753359,
+      "amount0": "100000001727260573059",
+      "amount1": "100000002518136612366"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 43,
+  "at": "2026-12-04T21:05:05Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0x598323181ecdccdf91c57c42513ee8d64448d63c83085db3965417deeb8be5f5",
+  "originBlock": 69565945,
+  "originTime": 1796418373,
+  "alarm": {
+   "tx": "0x222e8c5c5fc276b9476afe9425b40f41dca83b4eb5f3074f93479b91d66d57c5",
+   "block": 9961906,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x19d28ab18a2e0cfbf31620385f4653072594a72ede8d81d92dcbef06869a63f7",
+    "block": 67482531,
+    "poolsPulled": 4,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0x4cccab0204eb3ed618547b3e2306f2dec23a9d83abc5e1f43da567d623ab476c",
+    "block": 69565948,
+    "poolsPulled": 4,
+    "seconds": 3
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xfc441c80652e1876d4b1dcf2a3c8d0fccfeecb7c0c66a76951da5d3c01cb9f52",
+    "block": 67482532,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634011338332402,
+      "amount0": "99999999861464134978",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615914040577960,
+      "amount0": "99999998937182572823",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x772690e7d89ff100365fab2b584187f87fea3a2772768480a05a740eb046f1c6",
+    "block": 69565948,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636988250299196,
+      "amount0": "100000000385551069720",
+      "amount1": "100000000496843173429"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516618702142266313,
+      "amount0": "100000001702789459720",
+      "amount1": "100000002518136428282"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 44,
+  "at": "2026-12-04T21:06:21Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xdfc6786120e4bdda463f8f833f735adde508e36b54f3b3f91266c438237e3694",
+  "originBlock": 69566109,
+  "originTime": 1796418537,
+  "alarm": {
+   "tx": "0x407eb082dd64cbd256dc514f889bd3fb4267e906a21b05b60addba206025938a",
+   "block": 9962057,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x58011142816dff3b5058f0c048b7bbb23269768e17f274692fa49615e6fd5a21",
+    "block": 67483350,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x2eac8f62c5174aa0cfe497622402de600166aa63c7f5f78e80ba1a13efa13f46",
+    "block": 69566111,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xade0c2cae082311a5712b43834222e72440b5f467715df639c93702af4ca032d",
+    "block": 67483351,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634011338332402,
+      "amount0": "99999999861464134978",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615914040577960,
+      "amount0": "99999998937182572823",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x75ef0c884fe1567e1f8a6f652753765c4e9f891ac0ab4629b87b6835fe9036eb",
+    "block": 69566112,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636742667296116,
+      "amount0": "100000000383101486981",
+      "amount1": "100000000496843167936"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516618451252029742,
+      "amount0": "100000001678318468349",
+      "amount1": "100000002518136244199"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 45,
+  "at": "2026-12-04T21:09:04Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0x23f3ca9b9a906401fe787dd088442399afca2f2be6a6f88692c7ce5dbd4dfcba",
+  "originBlock": 69566195,
+  "originTime": 1796418623,
+  "alarm": {
+   "tx": "0xee0dccec46200543112270cd173dc86df757d9701bab1c921d01c97a6b40dc5c",
+   "block": 9962135,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xfdffe61ecd669eac2e2444f6b0ede52cb343d349a8fd05a22c88e8ff0117b111",
+    "block": 67483777,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xefd7de0e2e129291f86f85e7b47d6f7035af5212bc9a64170668351c3b7fe5ba",
+    "block": 69566197,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xcd82fe263f083f8094234fb52015c726b2c298aa2dcaeee75e6a1e4054b29328",
+    "block": 67483778,
+    "positionsPulled": 2,
+    "seconds": 1,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634011338332402,
+      "amount0": "99999999861464134978",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615914040577960,
+      "amount0": "99999998937182572823",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0xf0303c2c730bbeba7de299e4098918e9ec0834ca31f3c34c1c0e5c0895d7b2ee",
+    "block": 69566197,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636497084419249,
+      "amount0": "100000000380651905501",
+      "amount1": "100000000496843162443"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516618200363043640,
+      "amount0": "100000001653847598944",
+      "amount1": "100000002518136060117"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 46,
+  "at": "2026-12-04T21:10:30Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0xe493d554a408a5973b5c4530706808fbede1548501e81990aaac1fa538c82595",
+  "originBlock": 67486278,
+  "originTime": 1796419124,
+  "alarm": {
+   "tx": "0x73b124f5587cab53a69dc7a5081fd488b3dce00287ad245b1d47a7001225dad8",
+   "block": 9962589,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x5648448c452a800c3a3763bc63205d983455f655be351192b122ca40c803be41",
+    "block": 67486283,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xfda29e900804c6f865ef180841030f44cfa19e149be64b02a324ff3ce4ae992f",
+    "block": 69566698,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x944b4450774b566359df4f81e445747a20a2990ae159563d85c2d2d7dfdf6e30",
+    "block": 67486284,
+    "positionsPulled": 2,
+    "seconds": 1,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634011338332402,
+      "amount0": "100000000355857678874",
+      "amount1": "100000000496843107144"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615914040577960,
+      "amount0": "100000001430847388415",
+      "amount1": "100000002518134389724"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x9603b692dfeb339f0b318d48d52f55d9b8dd0713e46dd941cf4fe9440d827834",
+    "block": 69566699,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636251501668595,
+      "amount0": "99999999883808743059",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516617949475307999,
+      "amount0": "99999999135711538933",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 47,
+  "at": "2026-12-04T21:18:57Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0x7d845cb0cd122c973d618f553c416f39cdeb682d61d0db6865977f5b7f4a3a97",
+  "originBlock": 67487476,
+  "originTime": 1796419364,
+  "alarm": {
+   "tx": "0xb10227a41085654df09381fb0019f26e12c7688794f134218b71dee332a6b574",
+   "block": 9962804,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xf615bed56001c45096de6d3f10e5d015f0a4ea21e2c1140baf25784c701fbd1a",
+    "block": 67487481,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xa237638a256b885d4dc34fe143f60b782cce346d4f79a202bf9bf37f56b55b75",
+    "block": 69566938,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x0f83d5164efe12564da78b6349bf34606a5f0ea16654064a3914fd1a99c406fc",
+    "block": 67487482,
+    "positionsPulled": 2,
+    "seconds": 1,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041633765756858961,
+      "amount0": "100000000353408111393",
+      "amount1": "100000000496843101652"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615663164236218,
+      "amount0": "100000001406377752294",
+      "amount1": "100000002518134205644"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0xe083173f1b19bf7e40521bb7589243d240b4352ccf313b4e597f80907424ae3e",
+    "block": 69566938,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636251501668595,
+      "amount0": "99999999883808743059",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516617949475307999,
+      "amount0": "99999999135711538933",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 48,
+  "at": "2026-12-04T21:22:51Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0x3a87f519fc63fc204624decdc7a084ab1f4365019aa2baffec514490a48b9615",
+  "originBlock": 67488075,
+  "originTime": 1796419483,
+  "alarm": {
+   "tx": "0x602489664ef0a1fabc67fac830ba1a3c5795e248e6ba40b9f26ffca0f1a14c4c",
+   "block": 9962913,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x0d15cafb24e5414017c022383dc4178dad0b6e464fbfe878f8dad8dcfa95a7f4",
+    "block": 67488079,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x2d30721bcd2f4459bcb9cec62a03025457256ceac44c2b029372e6d6fb6f2209",
+    "block": 69567057,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x71a19272dd2c3c9851e27516df63649c0f7774a7bf479b00cfca19ba85c05c4f",
+    "block": 67488080,
+    "positionsPulled": 2,
+    "seconds": 1,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041633520175511732,
+      "amount0": "100000000350958545170",
+      "amount1": "100000000496843096158"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615412289144875,
+      "amount0": "100000001381908238132",
+      "amount1": "100000002518134021565"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0xecc37075b3d8fa62edfa5e9162a5f39cd850c8fd1e1b210ee71169b912891f7b",
+    "block": 69567058,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636251501668595,
+      "amount0": "99999999883808743059",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516617949475307999,
+      "amount0": "99999999135711538933",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 49,
+  "at": "2026-12-04T21:24:51Z"
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0x087b2774b848b954d718fed3d411cced95562ef7a262b898fb867e35542bd43b",
+  "originBlock": 67488462,
+  "originTime": 1796419561,
+  "alarm": {
+   "tx": "0xbc0d673cc03cc938909e527305b7a3b84c6f3da62f5597e85d105c8d4cd3d9ec",
+   "block": 9962985,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xeb3155169c310273fedd9cd4360d0caec6cea3ca9a3d68455405b5689caac9f3",
+    "block": 67488469,
+    "poolsPulled": 4,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xafd4f6ca739485171f4049b0ed39fbf39d35fe131d9f2f21687199b2dc542084",
+    "block": 69567135,
+    "poolsPulled": 4,
+    "seconds": 2
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x4bf0318fd51b5763404183d42476556d78e50ed959d0cd08015b75a075d6c24a",
+    "block": 67488470,
+    "positionsPulled": 2,
+    "seconds": 1,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041633274594290716,
+      "amount0": "100000000348508980206",
+      "amount1": "100000000496843090665"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516615161415303925,
+      "amount0": "100000001357438845928",
+      "amount1": "100000002518133837487"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x2b3c4730959e85143f4e59f7f6e4101810323e6d738ae86478a823d62656360a",
+    "block": 69567136,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041636251501668595,
+      "amount0": "99999999883808743059",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516617949475307999,
+      "amount0": "99999999135711538933",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 50,
+  "at": "2026-12-04T21:26:08Z"
  }
 ]
