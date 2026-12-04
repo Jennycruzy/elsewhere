@@ -1392,5 +1392,82 @@
   "run": 41,
   "at": "2026-12-03T20:40:16Z",
   "fullLoopMs": 3000
+ },
+ {
+  "kind": "pattern",
+  "fixture": null,
+  "family": 1,
+  "on": "base",
+  "originTx": "0xf2e7f091f915bb7efc3bcb3bbe07f1333a7891bca5b52f5d345644d67297ca5c",
+  "originBlock": 67468537,
+  "originTime": 1796415576,
+  "alarm": {
+   "tx": "0x6554be2bbd3002a0bd6aa8ca00ea65d48b71f8b947585adcf0a5bf7f12faafb7",
+   "block": 9959326,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x4192a46520ecde4a65a911bf4de228354d0fa16ad03e94b9e3cfddfa3bbd8fd2",
+    "block": 67468546,
+    "poolsPulled": 4,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0x2fd6ae4ffa01966c67b670bf6a2b84d6355fafd3ae7ec2a0c10907619db56ec0",
+    "block": 69563151,
+    "poolsPulled": 4,
+    "seconds": 3
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x7f7ec0fc828ccff02a188c3ed887e12c9bc1f4e86c096de2702c375b4b28585c",
+    "block": 67468547,
+    "positionsPulled": 2,
+    "seconds": 2,
+    "pulls": [
+     {
+      "tokenId": 86433,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041634256919932057,
+      "amount0": "100000000358307247614",
+      "amount1": "100000000496843112637"
+     },
+     {
+      "tokenId": 86434,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516616164918170108,
+      "amount0": "100000001455317146496",
+      "amount1": "100000002518134573803"
+     }
+    ]
+   },
+   "unichain": {
+    "tx": "0x7531927b7a244371c3223bf6580ae93ec2801e753657fbe97fcb5fbff6264392",
+    "block": 69563151,
+    "positionsPulled": 2,
+    "seconds": 3,
+    "pulls": [
+     {
+      "tokenId": 418308,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 20051041637233833428490,
+      "amount0": "99999999893607054560",
+      "amount1": "99999999999999999999"
+     },
+     {
+      "tokenId": 418309,
+      "holder": "0x3d4a4b654b74af0156dcd3fe2c5868a751885c47",
+      "liquidity": 2050516618953033753359,
+      "amount0": "99999999233595012008",
+      "amount1": "99999999999999999999"
+     }
+    ]
+   }
+  },
+  "complete": true,
+  "run": 42,
+  "at": "2026-12-04T20:19:44Z"
  }
 ]

@@ -44,6 +44,10 @@ EXITED = "0x" + subprocess.run(
 ALARM = "0x" + subprocess.run(
     ["cast", "keccak", "Alarm(uint256,uint256,uint256,uint256,address,uint256)"], capture_output=True, text=True, check=True
 ).stdout.strip()[2:]
+PULLED = "0x" + subprocess.run(
+    ["cast", "keccak", "Pulled(uint256,uint256,address,uint128,uint256,uint256)"], capture_output=True, text=True,
+    check=True
+).stdout.strip()[2:]
 REPLAYS = {
     # fixture: (family, incident file, chain the real attacker reached next)
     "replay_kyber_base": (2, "kyber-2023-11-22"),
@@ -223,6 +227,39 @@ class Finder:
         return None
 
 
+def topup_guard(net, dep, family):
+    """Put liquidity back in the guarded holder's family-1 positions after an exit, as that holder would: with
+    script/GuardHolder.s.sol and HOLDER_KEY. Positions stay registered, so they are guarded again with no new step."""
+    if family != 1 or "guard" not in dep or not os.environ.get("HOLDER_KEY"):
+        return
+    ids = cast("call", dep["guard"], "familyPositions(uint256)(uint256[])", "1", "--rpc-url", net["rpc"])
+    ids = [i.strip().split()[0] for i in ids.strip("[]").split(",") if i.strip()]
+    if not ids:
+        return
+    empty = [i for i in ids if cast("call", dep["guard"], "ready(uint256)(bool)", i, "--rpc-url", net["rpc"]) != "true"]
+    if not empty:
+        return
+    env = dict(os.environ, POSITION_IDS=",".join(ids[:2]))
+    r = subprocess.run(["forge", "script", "script/GuardHolder.s.sol", "--rpc-url", net["rpc"], "--broadcast", "--slow"],
+                       cwd=ROOT, env=env, capture_output=True, text=True)
+    if r.returncode != 0:
+        tail = (r.stdout + r.stderr).strip()[-600:].replace(os.environ["HOLDER_KEY"], "<key>")
+        raise RuntimeError(f"guard holder top-up failed on {net['chainId']}: {tail}")
+
+
+def guard_pulls(url, tx):
+    """The positions one guard exit pulled, from its receipt: which position, to which wallet, how much."""
+    rec = rpc(url, "eth_getTransactionReceipt", [tx])
+    out = []
+    for log in rec["logs"]:
+        if log["topics"][0] == PULLED:
+            d = log["data"][2:]
+            out.append({"tokenId": int(log["topics"][1], 16), "holder": "0x" + log["topics"][3][-40:],
+                        "liquidity": int(d[0:64], 16), "amount0": str(int(d[64:128], 16)),
+                        "amount1": str(int(d[128:192], 16))})
+    return out
+
+
 def race(kind, on, fixture=None):
     origin_net = NETS[on]
     deps = {name: deployment(n["chainId"]) for name, n in NETS.items()}
@@ -230,6 +267,7 @@ def race(kind, on, fixture=None):
     family = 1 if kind == "pattern" else REPLAYS[fixture][0]
     for name, n in NETS.items():
         reenter_all(n, deps[name], family)
+        topup_guard(n, deps[name], family)
     start = {name: int(rpc(n["rpc"], "eth_blockNumber", []), 16) for name, n in NETS.items()}
     lasna_start = int(rpc(LASNA["rpc"], "eth_blockNumber", []), 16)
 
@@ -244,8 +282,13 @@ def race(kind, on, fixture=None):
     # Alarm data: originTxHash, emitter, count. Exited data: originChainId, originTxHash, poolsPulled
     alarm_finder = Finder(LASNA["rpc"], watcher, ALARM, tx, lasna_start, 0)
     exit_finders = {name: Finder(n["rpc"], deps[name]["vault"], EXITED, tx, start[name], 1) for name, n in NETS.items()}
+    guards = {name: deps[name]["guard"] for name in NETS if deps[name].get("guard")}
+    guard_finders = {name: Finder(NETS[name]["rpc"], g, EXITED, tx, start[name], 1) for name, g in guards.items()}
+    if guards:
+        row["guard"] = {}
     deadline = time.time() + TIMEOUT
-    while time.time() < deadline and (row["alarm"] is None or len(row["exits"]) < len(NETS)):
+    while time.time() < deadline and (row["alarm"] is None or len(row["exits"]) < len(NETS)
+                                      or len(row.get("guard", {})) < len(guards)):
         if row["alarm"] is None:
             log = alarm_finder.poll()
             if log:
@@ -261,8 +304,19 @@ def race(kind, on, fixture=None):
                 row["exits"][name] = {"tx": log["transactionHash"], "block": bn,
                                       "poolsPulled": int(log["data"][2 + 128: 2 + 192], 16),
                                       "seconds": block_time(n["rpc"], bn) - t0}
+        for name, f in guard_finders.items():
+            if name in row["guard"]:
+                continue
+            log = f.poll()
+            if log:
+                bn = int(log["blockNumber"], 16)
+                url = NETS[name]["rpc"]
+                row["guard"][name] = {"tx": log["transactionHash"], "block": bn,
+                                      "positionsPulled": int(log["data"][2 + 128: 2 + 192], 16),
+                                      "seconds": block_time(url, bn) - t0, "pulls": guard_pulls(url, log["transactionHash"])}
         time.sleep(1)
-    row["complete"] = row["alarm"] is not None and len(row["exits"]) == len(NETS)
+    row["complete"] = (row["alarm"] is not None and len(row["exits"]) == len(NETS)
+                       and len(row.get("guard", {})) == len(guards))
     if fixture and SET == "copies":
         inc = json.loads((ROOT / "site" / "data" / "incidents" / f"{REPLAYS[fixture][1]}.json").read_text())
         origin = json.loads((ROOT / "test" / "fixtures" / f"{fixture}.json").read_text())["originTxHash"]
@@ -326,6 +380,8 @@ def main():
         rows.append(row)
         path.write_text(json.dumps(rows, indent=1))
         exits = ", ".join(f"{k} {v['seconds']} s" for k, v in row["exits"].items())
+        exits += "".join(f" | guard {k} {v['seconds']} s, {v['positionsPulled']} held positions"
+                         for k, v in row.get("guard", {}).items())
         print(f"run {row['run']}: {row['originTx'][:12]} alarm "
               f"{row['alarm']['seconds'] if row['alarm'] else '-'} s | exits: {exits or 'none'}"
               f"{'' if row['complete'] else ' | INCOMPLETE'}", flush=True)

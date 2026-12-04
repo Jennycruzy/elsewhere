@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-04T14:42:57Z",
+  "checkedAt": "2026-12-04T20:18:57Z",
   "watcher": {
     "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
-    "reserveREACT": 84.4498323,
+    "reserveREACT": 84.38560389999999,
     "debtREACT": 0.0,
     "paused": false,
     "families": 4,
