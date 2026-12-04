@@ -89,17 +89,17 @@ copy run by other teams, and any copy deployed later. Two vaults, on **Base** an
 Balancer position and trust only that watcher to pull it out. All three are verified on Sourcify.
 
 <!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
-Read from the chains at 2026-12-04 21:50:46 UTC, 0.5 hours after it started watching:
+Read from the chains at 2026-12-04 23:06:56 UTC, 1.8 hours after it started watching:
 
-- **152 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
+- **916 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
 - **7 of the 17 code-wide subscriptions on all of Reactive mainnet are this watcher's**, one per network, in Reactive's own subscription list. No other contract there reads the Balancer Vault's swaps.
-- **120.07 REACT a day** (about $0.20) to watch seven networks, measured from the watcher's own prepaid balance; 15.3 days prepaid.
+- **223.01 REACT a day** (about $0.36) to watch seven networks, measured from the watcher's own prepaid balance; 8.2 days prepaid.
 
 | Contract | Network | Address | Now |
 |---|---|---|---|
-| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,837.4 REACT prepaid, no debt |
-| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.0003 WETH + 14.70 OLAS in Balancer; 0 exits |
-| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.2e-06 WBTC + 0.00013 WETH + 0.20 USDC in Balancer; 0 exits |
+| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,823.4 REACT prepaid, no debt |
+| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.00031 WETH + 14.05 OLAS in Balancer; 0 exits |
+| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.3e-06 WBTC + 0.00014 WETH + 0.18 USDC in Balancer; 0 exits |
 <!-- mainnet:end -->
 
 `python3 evidence/mainnet_live.py` reads all of it again from the chains: the watcher's subscriptions from Reactive's
