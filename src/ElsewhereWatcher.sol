@@ -14,6 +14,10 @@ import { ISystemContract } from "@reactive/src/interfaces/ISystemContract.sol";
 ///    emit Mint, Burn and at least `minSwaps` Swaps. Normal traffic matched this on one pool per transaction at most.
 ///  - Balancer V2 Vault (3 Nov 2025): inside one transaction, one poolId gets at least `minVaultSwaps` Swap events.
 ///    The attack used 85 to 121; normal days peaked at 5.
+///  - Curve pools (30 Jul 2023): inside one transaction, a pool's value per share, read from its own `AddLiquidity`
+///    log (invariant / LP supply), falls by more than `minVaultSwaps` basis points between two deposits. A healthy
+///    pool's value per share does not fall; the re-entrant deposit of the attack mints shares after the pool's
+///    coins have left, so it fell 42% to 62%. Four months of ordinary deposits never fell 0.001%.
 ///
 /// The network delivers each log of a transaction as its own `react()` call, at least once and without removing
 /// duplicates, so all counting is keyed by (chain, tx hash) and every log is counted once.
@@ -28,6 +32,11 @@ contract ElsewhereWatcher is AbstractReactive {
     uint256 public constant CL_BURN = 0x0c396cd989a39f4459b5fa1aed6a9a8dcdbc45908acfd67e028cd568da98982c;
     /// @dev Balancer V2 Vault `Swap(bytes32,address,address,uint256,uint256)`; topic1 is the poolId.
     uint256 public constant VAULT_SWAP = 0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b;
+    /// @dev Curve plain pool `AddLiquidity(address,uint256[N],uint256[N],uint256,uint256)` for N = 2, 3, 4: the data
+    /// holds the amounts, the fees, then the invariant and the LP supply after the deposit.
+    uint256 public constant CURVE_ADD_2 = 0x26f55a85081d24974e85c6c00045d0f0453991e95873f52bff0d21af4079a768;
+    uint256 public constant CURVE_ADD_3 = 0x423f6495a08fc652425cf4ed0d1f9e37e571d9b9529b1c1c23cce780b2e7df0d;
+    uint256 public constant CURVE_ADD_4 = 0x3f1915775e0c9a38a57a7bb7f1f9005f486fb904e1f84aa215364d567319a58d;
     /// @dev ElsewhereVault `Exited(uint256,uint256,uint256,uint256,uint256)`.
     uint256 public constant VAULT_EXITED = uint256(keccak256("Exited(uint256,uint256,uint256,uint256,uint256)"));
 
@@ -36,6 +45,9 @@ contract ElsewhereWatcher is AbstractReactive {
     /// @dev Tripwire: one event signature that a healthy protocol never (or almost never) emits, e.g. an
     /// unauthenticated bridge entry point; fires at `minVaultSwaps` such events from one emitter in one tx.
     uint8 public constant KIND_TRIPWIRE = 3;
+    /// @dev Curve: value per share falls by more than `minVaultSwaps` basis points between two deposits into one
+    /// pool inside one tx, on a pool holding at least `curveMinSupply` LP.
+    uint8 public constant KIND_CURVE = 4;
 
     uint256 public constant MAX_VAULTS_PER_FAMILY = 16;
     uint64 public constant MIN_CALLBACK_GAS = 100_000;
@@ -92,6 +104,14 @@ contract ElsewhereWatcher is AbstractReactive {
     mapping(uint256 familyId => uint256) public tripTopic;
     /// @dev (chainId, txHash, emitter) -> tripwire events seen.
     mapping(bytes32 => uint256) internal _tripEvents;
+    /// @dev Curve family -> smallest LP supply that counts; below it a near-empty pool's value per share is dust.
+    mapping(uint256 familyId => uint256) public curveMinSupply;
+    /// @dev chainId => Curve family watching every contract on that chain that emits a Curve `AddLiquidity` log.
+    mapping(uint256 chainId => uint256 familyId) public curveFamilyOn;
+    /// @dev keccak(chainId, txHash, pool) => the highest and the lowest value per share seen in that tx, each with
+    /// its log index: hiVp | hiIdx << 96 | loVp << 128 | loIdx << 224. Logs can arrive in any order, so a drop is
+    /// judged by log index, not by arrival.
+    mapping(bytes32 => uint256) internal _curveTx;
     /// @dev One alarm per keccak(chainId, txHash, familyId).
     mapping(bytes32 => bool) internal _alarmed;
     /// @dev Exit confirmations per keccak(incident, chainId, vault).
@@ -189,6 +209,18 @@ contract ElsewhereWatcher is AbstractReactive {
         _setParams(f, familyId, minPools, minSwaps, minVaultSwaps, cooldown, callbackGas);
     }
 
+    /// @notice A Curve family: alarms when a pool's value per share falls by more than `dropBps` between two
+    /// deposits in one tx, on a pool holding at least `minSupply` LP.
+    function addCurveFamily(uint16 dropBps, uint256 minSupply, uint32 cooldown, uint64 callbackGas)
+        external
+        onlyOwner
+        returns (uint256 familyId)
+    {
+        if (dropBps == 0 || dropBps >= 10_000 || minSupply == 0) revert InvalidParams();
+        familyId = _newFamily(KIND_CURVE, 0, 0, dropBps, cooldown, callbackGas);
+        curveMinSupply[familyId] = minSupply;
+    }
+
     /// @notice Watch one emitter: a pool for CL families, the Balancer Vault for Vault families.
     function watch(uint256 familyId, uint256 chainId, address emitter) external onlyOwner {
         Family storage f = _family(familyId);
@@ -201,6 +233,8 @@ contract ElsewhereWatcher is AbstractReactive {
             SYSTEM.subscribe(chainId, emitter, CL_BURN, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
         } else if (f.kind == KIND_VAULT) {
             SYSTEM.subscribe(chainId, emitter, VAULT_SWAP, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        } else if (f.kind == KIND_CURVE) {
+            _subscribeCurve(chainId, emitter);
         } else {
             SYSTEM.subscribe(chainId, emitter, tripTopic[familyId], REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
         }
@@ -218,6 +252,24 @@ contract ElsewhereWatcher is AbstractReactive {
         codeFamilyOn[chainId] = familyId;
         SYSTEM.subscribe(chainId, address(0), VAULT_SWAP, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
         emit CodeWatched(familyId, chainId, VAULT_SWAP);
+    }
+
+    /// @notice Watch the Curve code on `chainId`: subscribe to the `AddLiquidity` log of 2-, 3- and 4-coin pools from
+    /// every contract there. On 30 Jul 2023 four pools run by four teams (JPEG'd, Metronome, Alchemix, Curve) were
+    /// drained over six hours by four different wallets; each pool is judged on its own.
+    function watchCurveCode(uint256 familyId, uint256 chainId) external onlyOwner {
+        Family storage f = _family(familyId);
+        if (f.kind != KIND_CURVE || chainId == 0) revert InvalidParams();
+        if (curveFamilyOn[chainId] != 0) revert AlreadyWatched();
+        curveFamilyOn[chainId] = familyId;
+        _subscribeCurve(chainId, address(0));
+        emit CodeWatched(familyId, chainId, CURVE_ADD_2);
+    }
+
+    function _subscribeCurve(uint256 chainId, address emitter) internal {
+        SYSTEM.subscribe(chainId, emitter, CURVE_ADD_2, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        SYSTEM.subscribe(chainId, emitter, CURVE_ADD_3, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        SYSTEM.subscribe(chainId, emitter, CURVE_ADD_4, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
     }
 
     /// @notice Register an ELSEWHERE vault that holds this family's liquidity on `chainId`.
@@ -296,8 +348,12 @@ contract ElsewhereWatcher is AbstractReactive {
             return;
         }
         uint256 familyId = familyOfEmitter[_key(log.chainId, log.contractAddress)];
-        if (familyId == 0 && t0 == VAULT_SWAP) familyId = codeFamilyOn[log.chainId];
-        if (familyId == 0) return;
+        uint256 coins = _curveCoins(t0);
+        if (familyId == 0) {
+            if (t0 == VAULT_SWAP) familyId = codeFamilyOn[log.chainId];
+            else if (coins != 0) familyId = curveFamilyOn[log.chainId];
+            if (familyId == 0) return;
+        }
         Family storage f = _families[familyId];
         if (!f.active) return;
 
@@ -305,9 +361,53 @@ contract ElsewhereWatcher is AbstractReactive {
             if (t0 == CL_MINT || t0 == CL_BURN || t0 == CL_SWAP) _onPoolLog(f, familyId, log);
         } else if (f.kind == KIND_VAULT) {
             if (t0 == VAULT_SWAP) _onVaultSwap(f, familyId, log);
+        } else if (f.kind == KIND_CURVE) {
+            if (coins != 0) _onCurveAdd(f, familyId, log, coins);
         } else if (t0 == tripTopic[familyId]) {
             _onTripwire(f, familyId, log);
         }
+    }
+
+    function _curveCoins(uint256 t0) internal pure returns (uint256) {
+        if (t0 == CURVE_ADD_2) return 2;
+        if (t0 == CURVE_ADD_3) return 3;
+        if (t0 == CURVE_ADD_4) return 4;
+        return 0;
+    }
+
+    /// @dev Value per share (1e18 = 1.0) from a Curve `AddLiquidity` log: invariant / LP supply after the deposit.
+    function curveValuePerShare(bytes calldata data, uint256 coins) public pure returns (uint256 vp, uint256 supply) {
+        if (data.length < (2 * coins + 2) * 32) return (0, 0);
+        uint256 invariant = uint256(bytes32(data[2 * coins * 32:(2 * coins + 1) * 32]));
+        supply = uint256(bytes32(data[(2 * coins + 1) * 32:(2 * coins + 2) * 32]));
+        if (supply == 0 || invariant > type(uint256).max / 1e18) return (0, supply);
+        vp = invariant * 1e18 / supply;
+        if (vp > type(uint96).max) vp = type(uint96).max;
+    }
+
+    function _onCurveAdd(Family storage f, uint256 familyId, LogRecord calldata log, uint256 coins) internal {
+        (uint256 vp, uint256 supply) = curveValuePerShare(log.data, coins);
+        if (vp == 0 || supply < curveMinSupply[familyId]) return;
+        uint256 idx = log.logIndex & type(uint32).max;
+        bytes32 k = keccak256(abi.encode(log.chainId, log.txHash, log.contractAddress));
+        uint256 s = _curveTx[k];
+        uint256 keep = 10_000 - f.minVaultSwaps;
+        if (s == 0) {
+            _curveTx[k] = vp | (idx << 96) | (vp << 128) | (idx << 224);
+            return;
+        }
+        uint256 hiVp = uint96(s);
+        uint256 hiIdx = uint32(s >> 96);
+        uint256 loVp = uint96(s >> 128);
+        uint256 loIdx = uint32(s >> 224);
+        // A later deposit worth less per share than an earlier one, by more than the family's drop.
+        uint256 dropBps;
+        if (idx > hiIdx && vp * 10_000 < hiVp * keep) dropBps = 10_000 - vp * 10_000 / hiVp;
+        else if (idx < loIdx && loVp * 10_000 < vp * keep) dropBps = 10_000 - loVp * 10_000 / vp;
+        if (vp > hiVp) (hiVp, hiIdx) = (vp, idx);
+        if (vp < loVp) (loVp, loIdx) = (vp, idx);
+        _curveTx[k] = hiVp | (hiIdx << 96) | (loVp << 128) | (loIdx << 224);
+        if (dropBps != 0) _alarm(f, familyId, log, dropBps);
     }
 
     function _onPoolLog(Family storage f, uint256 familyId, LogRecord calldata log) internal {
