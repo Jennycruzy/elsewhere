@@ -30,7 +30,8 @@ CHAINS = {  # rpc endpoints, log window in blocks the public RPC accepts
     "Base": (["https://mainnet.base.org", "https://base-rpc.publicnode.com"], 5000),
     "Arbitrum": (["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"], 20000),
     "Avalanche": (["https://avalanche-c-chain-rpc.publicnode.com", "https://api.avax.network/ext/bc/C/rpc"], 2000),
-    "BSC": (["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org"], 5000),
+    "BSC": (["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org", "https://bsc.drpc.org",
+             "https://bsc-dataseed1.binance.org"], 5000),
     "HyperEVM": (["https://rpc.hyperliquid.xyz/evm"], 1000),
 }
 PAUSE = {"https://rpc.hyperliquid.xyz/evm": 2.0, "https://bsc-rpc.publicnode.com": 0.8}  # strict public rate limits
@@ -46,7 +47,7 @@ def get(url, body=None):
 
 def rpc(urls, method, params):
     last = None
-    for attempt in range(6):
+    for attempt in range(10):  # public endpoints rate-limit in bursts; back off up to ~2.5 min
         for url in urls:
             try:
                 out = get(url, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode())
@@ -56,7 +57,7 @@ def rpc(urls, method, params):
                 return out["result"]
             except Exception as e:  # noqa: BLE001
                 last = e
-        time.sleep(2 + 3 * attempt)
+        time.sleep(2 + 5 * attempt)
     raise RuntimeError(f"{method}: {last}")
 
 

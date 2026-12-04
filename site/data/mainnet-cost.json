@@ -1,30 +1,76 @@
 {
- "measuredAt": "2026-12-03T19:55:20Z",
- "watched": "Balancer V2 Vault Swap events, Ethereum, Base, Arbitrum",
+ "measuredAt": "2026-12-04T21:03:16Z",
+ "watched": "Balancer V2 Vault Swap events from Balancer and the known copies of its Vault, Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM; a copy nobody has listed yet adds its own events",
  "chains": {
   "Ethereum": {
-   "fromBlock": 26544658,
-   "toBlock": 26551840,
+   "fromBlock": 26551949,
+   "toBlock": 26559123,
    "seconds": 86400,
-   "swaps": 1136,
-   "pools": 100
+   "swaps": 1685,
+   "pools": 133,
+   "contracts": [
+    "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "0xd315a9c38ec871068fec378e4ce78af528c76293"
+   ]
   },
   "Base": {
-   "fromBlock": 65254457,
-   "toBlock": 65686457,
+   "fromBlock": 65693112,
+   "toBlock": 66125114,
    "seconds": 86400,
-   "swaps": 899,
-   "pools": 48
+   "swaps": 1028,
+   "pools": 48,
+   "contracts": [
+    "0x03c01acae3d0173a93d819efdc832c7c4f153b06",
+    "0x7122e35ceC2eED4A989D9b0A71998534A203972C",
+    "0xBA12222222228d8Ba445958a75a0704d566BF2C8"
+   ]
   },
   "Arbitrum": {
-   "fromBlock": 529548840,
-   "toBlock": 529874039,
+   "fromBlock": 529879309,
+   "toBlock": 530212671,
    "seconds": 86400,
-   "swaps": 2450,
-   "pools": 105
+   "swaps": 2086,
+   "pools": 80,
+   "contracts": [
+    "0x25898DEe0634106C2FcBB51B3DB5b14aA1c238a4",
+    "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "0xd315a9c38ec871068fec378e4ce78af528c76293"
+   ]
+  },
+  "Avalanche": {
+   "fromBlock": 102120314,
+   "toBlock": 102219628,
+   "seconds": 86400,
+   "swaps": 68,
+   "pools": 8,
+   "contracts": [
+    "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "0xad68ea482860cd7077a5d0684313dd3a9bc70fbb"
+   ]
+  },
+  "BSC": {
+   "fromBlock": 137251694,
+   "toBlock": 137441665,
+   "seconds": 86400,
+   "swaps": 148,
+   "pools": 7,
+   "contracts": [
+    "0x03c01acae3d0173a93d819efdc832c7c4f153b06",
+    "0xee1c8dbfbf958484c6a4571f5fb7b99b74a54aa7"
+   ]
+  },
+  "HyperEVM": {
+   "fromBlock": 52939925,
+   "toBlock": 53027765,
+   "seconds": 86400,
+   "swaps": 30,
+   "pools": 1,
+   "contracts": [
+    "0x2c0b37305F77309D0BD04fa75848DA2cBb5C4B90"
+   ]
   }
  },
- "eventsPerDay": 4485,
+ "eventsPerDay": 5045,
  "deliveryGas": 111467,
  "reactiveMainnetGasPriceGwei": 100.0,
  "reactPerEvent": {
@@ -32,14 +78,14 @@
   "high": 0.02115
  },
  "reactPerDay": {
-  "low": 49.99,
-  "high": 94.84
+  "low": 56.24,
+  "high": 106.69
  },
- "reactUsd": 0.00162142,
- "reactUsdAt": "2026-12-03T19:53:49Z",
+ "reactUsd": 0.00168026,
+ "reactUsdAt": "2026-12-04T20:16:26Z",
  "usdPerDay": {
-  "low": 0.0811,
-  "high": 0.1538
+  "low": 0.0945,
+  "high": 0.1793
  },
  "note": "alarms are rare and add about 0.03 REACT each; exits are paid by each vault on its own chain"
 }
