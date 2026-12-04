@@ -3,7 +3,7 @@
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
 [![Sourcify](https://img.shields.io/badge/Sourcify-26%2F26%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![tests](https://img.shields.io/badge/forge%20tests-111%20passing-1f7a4d)](#run-it-yourself)
+[![tests](https://img.shields.io/badge/forge%20tests-126%20passing-1f7a4d)](#run-it-yourself)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
@@ -47,7 +47,7 @@ the first drain is its signal to leave everywhere else.
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
 | On-chain checks by `evidence/verify.py`, no keys needed | **1,526 passed, 0 failed** (2026-12-04) |
 | Contracts verified on Sourcify | **26 of 26** |
-| Foundry tests | **111 of 111** passing |
+| Foundry tests | **126 of 126** passing |
 <!-- proof:end -->
 
 ### Check it yourself in 90 seconds
