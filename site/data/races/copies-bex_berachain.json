@@ -1,0 +1,39 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_bex_berachain",
+  "family": 1,
+  "on": "base",
+  "originTx": "0x5773586edb76e484193d1c6c2f9b08b65345b8b54b902745d0f6a736e22c794c",
+  "originBlock": 67369055,
+  "originTime": 1796395679,
+  "alarm": {
+   "tx": "0x2da0938111a65fc8860986674c6d5b4159729d8713f3d9e0ea2e9be255173c7c",
+   "block": 9941000,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xa55f77047f659bf10904ab295ad55e6bcb8f481ea0b8ee4c5e6c9eee11345cbb",
+    "block": 67369062,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0xfe27aef27c0a3c8d30bc9528d377cf41e862370c510ee1f0729cd4d969de0f11",
+    "block": 69543254,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "berachain",
+   "team": "BEX",
+   "from": "0xd875de13dc789b070a9f2a4549fbbb94ccda4112",
+   "secondsAfterEthereumAlarm": 66
+  },
+  "run": 1,
+  "at": "2026-12-04T14:48:06Z"
+ }
+]

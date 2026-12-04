@@ -8,6 +8,7 @@ This script reads every Vault `Swap` log those two copies emitted from 07:40 to 
   test/fixtures/copies_window.json         every log, in the format of the other fixtures, and the drain txs
                                            (forge replays it)
   site/data/incidents/copies-2025-11-03.json  each transaction the rule fires on: chain, time, sender, swaps
+  test/fixtures/replay_bex_berachain.json, replay_beets_sonic.json  two of the drains, every log, for the Replayer
 
 It also checks, on chain, which live contracts on the networks Reactive serves carry the same `Swap` log in their
 code (Balancer itself and copies run by other teams), and writes site/data/copies-live.json.
@@ -140,6 +141,25 @@ def main():
     (ROOT / "site/data/incidents/copies-2025-11-03.json").write_text(json.dumps(out, indent=1))
     print(f"fires {len(fires)}, senders {len(out['senders'])}, "
           f"other than the Ethereum attacker {len(out['sendersOtherThanEthereumAttacker'])}")
+
+    # Two of the drains, every Swap log with all topics and data, for the on-chain Replayer on the test networks:
+    # the first one on Berachain (a wallet other than the Ethereum attacker, 66 s after Ethereum) and the first
+    # copycat on Sonic, two hours later from yet another wallet.
+    bera = next(f for f in fires if f["chain"] == "berachain")
+    sonic_late = next(f for f in fires if f["chain"] == "sonic" and f["from"] != eth_attacker.lower())
+    for name, f in (("replay_bex_berachain", bera), ("replay_beets_sonic", sonic_late)):
+        w = WINDOW[f["chain"]]
+        receipt = rpc(w["rpc"], "eth_getTransactionReceipt", [f["tx"]])
+        logs = [l for l in receipt["logs"] if l["topics"] and l["topics"][0] == VAULT_SWAP
+                and l["address"].lower() == w["vault"].lower()]
+        pad = lambda l: (l["topics"] + ["0x" + "0" * 64] * 4)  # noqa: E731
+        (ROOT / "test" / "fixtures" / f"{name}.json").write_text(json.dumps({
+            "originChainId": w["chainId"], "originTxHash": f["tx"], "originTimestamp": f["timestamp"],
+            "origin": [l["address"] for l in logs], "topicCount": [len(l["topics"]) for l in logs],
+            "topic0": [pad(l)[0] for l in logs], "topic1": [pad(l)[1] for l in logs],
+            "topic2": [pad(l)[2] for l in logs], "topic3": [pad(l)[3] for l in logs],
+            "data": [l["data"] for l in logs]}, indent=0))
+        print(f"{name}: {len(logs)} logs, {f['utc']} UTC, from {f['from']}")
 
     live = []
     for team, chain, cid, addr, url in LIVE:

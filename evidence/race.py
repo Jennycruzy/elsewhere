@@ -5,6 +5,10 @@
       The pattern attacker runs the Kyber drain shape on three real Uniswap v3 pools (family 1) on one network.
   python3 evidence/race.py replay --fixture replay_balancer_eth --on base [--runs N]
       The replayer plays a real mainnet attack transaction again, byte for byte (families 2-4).
+  ELSEWHERE_SET=copies python3 evidence/race.py replay --fixture replay_bex_berachain --on base [--runs N]
+      The copies set (deployments/copies/): a watcher that watches the Balancer V2 Vault code instead of listed
+      addresses. The replayer plays a drain of a copy run by another team (BEX on Berachain, Beets on Sonic) from a
+      stand-in that no watcher lists; rows go to site/data/races/copies-<name>.json.
 
 For each run it records the origin tx and its block time, the watcher's Alarm on Reactive Lasna, and every vault's
 Exited for that tx on Base Sepolia and Unichain Sepolia, with block times; "seconds" is exit block time minus origin
@@ -42,6 +46,12 @@ REPLAYS = {
 }
 POOL_KEYS = {1: "pools", 2: "kyberReplayPools", 3: "balancerReplayPools", 4: "crosscurveReplayPools"}
 TIMEOUT = int(os.environ.get("RACE_TIMEOUT", "300"))
+SET = os.environ.get("ELSEWHERE_SET", "")  # "" = the main deployment, "copies" = deployments/copies/
+if SET == "copies":
+    REPLAYS = {
+        "replay_bex_berachain": (1, "copies-2025-11-03"),
+        "replay_beets_sonic": (1, "copies-2025-11-03"),
+    }
 
 
 def rpc(url, method, params):
@@ -127,7 +137,7 @@ def block_time(url, number):
 
 
 def deployment(chain_id):
-    return json.loads((ROOT / "deployments" / f"{chain_id}.json").read_text())
+    return json.loads((ROOT / "deployments" / SET / f"{chain_id}.json").read_text())
 
 
 def reenter_all(net, dep, family):
@@ -245,7 +255,13 @@ def race(kind, on, fixture=None):
                                       "seconds": block_time(n["rpc"], bn) - t0}
         time.sleep(1)
     row["complete"] = row["alarm"] is not None and len(row["exits"]) == len(NETS)
-    if fixture:
+    if fixture and SET == "copies":
+        inc = json.loads((ROOT / "site" / "data" / "incidents" / f"{REPLAYS[fixture][1]}.json").read_text())
+        origin = json.loads((ROOT / "test" / "fixtures" / f"{fixture}.json").read_text())["originTxHash"]
+        real = next(f for f in inc["fires"] if f["tx"] == origin)
+        row["realDrain"] = {"chain": real["chain"], "team": real["team"], "from": real["from"],
+                            "secondsAfterEthereumAlarm": real["secondsAfterEthereumAlarm"]}
+    elif fixture:
         inc = json.loads((ROOT / "site" / "data" / "incidents" / f"{REPLAYS[fixture][1]}.json").read_text())
         row["attackerNextChain"] = {"chain": inc["arrivals"][0]["chain"],
                                     "seconds": inc["arrivals"][0]["secondsAfterAlarm"]}
@@ -263,6 +279,8 @@ def main():
     if a.kind == "replay" and not a.fixture:
         ap.error("replay needs --fixture")
     name = "pattern" if a.kind == "pattern" else a.fixture.removeprefix("replay_")
+    if SET:
+        name = f"{SET}-{name}"
     path = ROOT / "site" / "data" / "races" / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(path.read_text()) if path.exists() else []
