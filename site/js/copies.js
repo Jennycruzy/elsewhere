@@ -61,7 +61,7 @@ $("#copies-runs").innerHTML = runs.length
   ? `<p class="runs-sum mono">${done.length} of ${runs.length} runs complete${median !== null ? ` · out on both networks in ${median} s at the median, ${loops[loops.length - 1]} s at the slowest` : ""} · the watcher that lists addresses: silent on every run</p>
   <table><thead><tr><th>Drain played</th><th>Alarm on Lasna</th><th>Out on Base Sepolia</th><th>Out on Unichain Sepolia</th></tr></thead><tbody>${runs
     .map((r) => `<tr><td class="what">${r.realDrain ? `${r.realDrain.team}, ${span(r.realDrain.secondsAfterEthereumAlarm)} after Ethereum` : r.fixture}<small>played on ${net(r.on)} · ${tx(NETWORKS[r.on].tx, r.originTx)}</small></td>
-      <td data-label="Alarm on Lasna">${r.alarm ? `<span class="s">${r.alarm.seconds} s</span>${tx(NETWORKS.lasna.tx, r.alarm.tx)}` : "none"}</td>
+      <td data-label="Alarm on Lasna">${r.alarm ? `<span class="s">${r.alarm.seconds < 0 ? `−${-r.alarm.seconds}` : r.alarm.seconds} s</span>${tx(NETWORKS.lasna.tx, r.alarm.tx)}${r.alarm.seconds < 0 ? ` <span class="dim">clocks a second apart</span>` : ""}` : "none"}</td>
       <td data-label="Out on Base Sepolia">${cell(r, "base")}</td><td data-label="Out on Unichain Sepolia">${cell(r, "unichain")}</td></tr>`)
     .join("")}</tbody></table>`
   : `<p class="mono">No live runs recorded yet.</p>`;

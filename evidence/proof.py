@@ -114,7 +114,10 @@ def copies_block(s):
                         f"{r['alarm']['tx']})" if r["alarm"] else "none") + f" | {cell('base')} | {cell('unichain')} |")
     block = ("<!-- copies:start (written by evidence/proof.py from site/data/copies/races/*.json; do not edit by hand) -->\n"
              "| Real drain played | Played on | Drain tx | Alarm on Lasna | Out on Base Sepolia | Out on Unichain Sepolia |"
-             "\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n<!-- copies:end -->")
+             "\n|---|---|---|---|---|---|\n" + "\n".join(rows)
+             + "\n\nTimes are block time minus the drain's block time. An alarm at -1 s is a Lasna block stamped a second"
+             " earlier than the drain's block on another network: the networks' clocks are not in step. The alarm"
+             " names the drain tx, so it could only come after it.\n<!-- copies:end -->")
     s, n = re.subn(r"<!-- copies:start.*?<!-- copies:end -->", lambda m: block, s, flags=re.S)
     if n != 1:
         raise SystemExit("README.md has no copies block")

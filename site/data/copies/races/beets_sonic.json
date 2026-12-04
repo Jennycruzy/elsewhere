@@ -1,0 +1,113 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_beets_sonic",
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0x47f9f1669df9a2f8a707c450b6d5b6307bf2ae2bea9dc8f178298232b29db60e",
+  "originBlock": 69543317,
+  "originTime": 1796395745,
+  "alarm": {
+   "tx": "0x00b077487d5d3a9ff64a24058820e6c8f29ebdcbfa24562801ce8984f84385c8",
+   "block": 9941060,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x6538b57842fbc22ed35678437a2b687d731242793d92e8b57ec203f8ee8ce079",
+    "block": 67369391,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0x495e19bfb58d74b579ee74b5a13e4d610075e0b8d71757954c40a8dd3de7fdf7",
+    "block": 69543320,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "sonic",
+   "team": "Beets",
+   "from": "0xb8e17b3588f2e50074a4768cdd1d1ba14acf5761",
+   "secondsAfterEthereumAlarm": 7111
+  },
+  "run": 1,
+  "at": "2026-12-04T14:49:11Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_beets_sonic",
+  "family": 1,
+  "on": "base",
+  "originTx": "0xb51b0bd6be27a01e44fbf2a9f965576b3abac2e4f59aa6a2a5d73e70e339b3f8",
+  "originBlock": 67371234,
+  "originTime": 1796396115,
+  "alarm": {
+   "tx": "0x02d8abb8d771ae911d008fd756cca7702679c3a139947a9f395a0753e458cfb9",
+   "block": 9941402,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x094727c0b189665d4150b92ad84a3c81f0aeb4f606640fb0e9537debd2e58b7a",
+    "block": 67371241,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0xc7e88c3c9b5f69ddf60b990c4a733444fad3497f1663d9fc603c74f71841a349",
+    "block": 69543690,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "sonic",
+   "team": "Beets",
+   "from": "0xb8e17b3588f2e50074a4768cdd1d1ba14acf5761",
+   "secondsAfterEthereumAlarm": 7111
+  },
+  "run": 2,
+  "at": "2026-12-04T14:55:22Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_beets_sonic",
+  "family": 1,
+  "on": "base",
+  "originTx": "0xfa1a8fee42d7e3d6c14543af1a3d2dce9a6736d3e7e37cad8789fc2004b7163e",
+  "originBlock": 67371666,
+  "originTime": 1796396202,
+  "alarm": {
+   "tx": "0xf00930de91eae07c79a13187c7baa5a3a23caa27015b18c0baced8211072b854",
+   "block": 9941481,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x58ff947e540fbdc43083b6ad33f0f79021dbc733e5e97a7821f46ca900415a11",
+    "block": 67371674,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x5a61e7984732c46331cee6521933ab7ced151cc3f82dc2ece6980f52a3346714",
+    "block": 69543776,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "sonic",
+   "team": "Beets",
+   "from": "0xb8e17b3588f2e50074a4768cdd1d1ba14acf5761",
+   "secondsAfterEthereumAlarm": 7111
+  },
+  "run": 3,
+  "at": "2026-12-04T14:56:48Z"
+ }
+]

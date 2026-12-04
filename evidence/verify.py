@@ -146,10 +146,12 @@ def verify_deployments(t):
     for path in sorted((ROOT / "deployments").glob("*.json")) + sorted((ROOT / "deployments" / "copies").glob("*.json")):
         dep = json.loads(path.read_text())
         chain_id = int(path.stem)
+        if chain_id != 5318007:
+            dep = {k: v for k, v in dep.items() if k != "watcher"}  # the watcher lives on Lasna, not on this network
         found = sorted(set(addresses(dep)))
         for a in found:
             code = rpc(chain_id, "eth_getCode", [a, "latest"], want=False) or "0x"
-            t.check(len(code) > 2, f"deployments/{path.name}: no code at {a}")
+            t.check(len(code) > 2, f"{path.relative_to(ROOT)}: no code at {a}")
         print(f"{path.relative_to(ROOT)}: {len(found)} addresses checked")
 
 

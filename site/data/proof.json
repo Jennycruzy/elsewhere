@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T22:56:43Z",
+ "generatedAt": "2026-12-04T15:17:34Z",
  "runs": {
   "total": 70,
   "complete": 70,
@@ -17,24 +17,25 @@
   "unread": 0
  },
  "verify": {
-  "checkedAt": "2026-12-03T22:28:14Z",
-  "passed": 1061,
+  "checkedAt": "2026-12-04T15:15:18Z",
+  "passed": 1425,
   "failed": 0,
   "parts": [
    "deployments",
    "races",
    "controls",
-   "incidents"
+   "incidents",
+   "copies"
   ]
  },
  "sourcify": {
-  "verified": 15,
-  "total": 15
+  "verified": 18,
+  "total": 18
  },
  "tests": {
-  "total": 60,
-  "passing": 60,
-  "ranAt": "2026-12-03T22:32:45Z"
+  "total": 96,
+  "passing": 96,
+  "ranAt": "2026-12-04T15:17:15Z"
  },
  "attackerGaps": [
   {
@@ -52,5 +53,18 @@
    "nextChain": "Ethereum",
    "seconds": 62
   }
- ]
+ ],
+ "copies": {
+  "realTransactions": 3489,
+  "realDrains": 25,
+  "realWallets": 5,
+  "walletsNotTheEthereumAttacker": 4,
+  "busiestOrdinaryTx": 11,
+  "liveContractsWithTheLog": 13,
+  "liveContractsChecked": 13,
+  "runs": 6,
+  "complete": 6,
+  "fullLoopMedianSeconds": 3,
+  "fullLoopMaxSeconds": 3
+ }
 }

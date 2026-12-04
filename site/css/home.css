@@ -776,3 +776,9 @@
   margin: 0 0 14px;
   color: var(--ink-soft);
 }
+
+#copies-runs .dim {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-faint);
+}

@@ -1,11 +1,12 @@
 {
- "checkedAt": "2026-12-03T22:28:14Z",
- "passed": 1061,
+ "checkedAt": "2026-12-04T15:15:18Z",
+ "passed": 1425,
  "failed": 0,
  "parts": [
   "deployments",
   "races",
   "controls",
-  "incidents"
+  "incidents",
+  "copies"
  ]
 }

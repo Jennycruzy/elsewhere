@@ -35,5 +35,79 @@
   },
   "run": 1,
   "at": "2026-12-04T14:48:06Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_bex_berachain",
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xb38a4ca6b3aa7de1a02f364d497f2b2f265fa3fe37a66eadd4181f5785c19acb",
+  "originBlock": 69543861,
+  "originTime": 1796396289,
+  "alarm": {
+   "tx": "0x905cd32b242525a2e620ba328262eab800f3a32eca006052112dd0f2600b2f00",
+   "block": 9941562,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x008485fd6a5bfbf6dc89d9dc32318ac7e5bdbb426455048d6d6fa2a252742fbe",
+    "block": 67372107,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xa85ac17f46fd006ce46796a4b064917e513fb8bba69030bcdb119f8acf1fb7a1",
+    "block": 69543863,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "berachain",
+   "team": "BEX",
+   "from": "0xd875de13dc789b070a9f2a4549fbbb94ccda4112",
+   "secondsAfterEthereumAlarm": 66
+  },
+  "run": 2,
+  "at": "2026-12-04T14:58:15Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_bex_berachain",
+  "family": 1,
+  "on": "base",
+  "originTx": "0x9d3ae6f57f26e2064636d51e09d7923dd51a573239283c4f47f79a1f04446962",
+  "originBlock": 67372553,
+  "originTime": 1796396379,
+  "alarm": {
+   "tx": "0x94ce540d0a61ca9783cde9f555a08047ac241334c18077479822909764e401de",
+   "block": 9941648,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x757017d3be272342c7bb317a6c228dea27b8ef5bd37d41d87cac3cfcf0065fd6",
+    "block": 67372562,
+    "poolsPulled": 2,
+    "seconds": 2
+   },
+   "unichain": {
+    "tx": "0xb1a03939a6febd2db0a96da96a46b2ff833f45b2d7efc0e4dbaee229a8911579",
+    "block": 69543954,
+    "poolsPulled": 2,
+    "seconds": 3
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "chain": "berachain",
+   "team": "BEX",
+   "from": "0xd875de13dc789b070a9f2a4549fbbb94ccda4112",
+   "secondsAfterEthereumAlarm": 66
+  },
+  "run": 3,
+  "at": "2026-12-04T14:59:46Z"
  }
 ]

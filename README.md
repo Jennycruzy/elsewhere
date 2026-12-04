@@ -2,8 +2,8 @@
 
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
-[![Sourcify](https://img.shields.io/badge/Sourcify-15%2F15%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![tests](https://img.shields.io/badge/forge%20tests-60%20passing-1f7a4d)](#run-it-yourself)
+[![Sourcify](https://img.shields.io/badge/Sourcify-18%2F18%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
+[![tests](https://img.shields.io/badge/forge%20tests-96%20passing-1f7a4d)](#run-it-yourself)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
@@ -38,9 +38,11 @@ the first drain is its signal to leave everywhere else.
 | Live runs: a drain, the alarm on Lasna, both networks out | **70 of 70** complete; out on both networks in **2,000 ms** at the median, 2,800 ms at p90, **3,000 ms** at the slowest |
 | Near misses: the drain's shape on too few pools | **50 of 50** quiet: no alarm, no exit |
 | Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
-| On-chain checks by `evidence/verify.py`, no keys needed | **1,061 passed, 0 failed** (2026-12-03) |
-| Contracts verified on Sourcify | **15 of 15** |
-| Foundry tests | **60 of 60** passing |
+| Copies of the same code run by other teams, 3 Nov 2025 | **25 of 25** real drains caught by the rule, **0** of the other 3,464 transactions; 4 of the 5 drain wallets were not the Ethereum attacker |
+| Live runs on a copy no watcher lists | **6 of 6** complete; out on both networks in **3 s** at the median, **3 s** at the slowest |
+| On-chain checks by `evidence/verify.py`, no keys needed | **1,425 passed, 0 failed** (2026-12-04) |
+| Contracts verified on Sourcify | **18 of 18** |
+| Foundry tests | **96 of 96** passing |
 <!-- proof:end -->
 
 ### Check it yourself in 90 seconds
@@ -123,6 +125,16 @@ transaction is still counted on its own, so two busy copies never add up to an a
   lists by address. The watcher that lists addresses stays silent; the one that watches the code gets both vaults out:
 
 <!-- copies:start (written by evidence/proof.py from site/data/copies/races/*.json; do not edit by hand) -->
+| Real drain played | Played on | Drain tx | Alarm on Lasna | Out on Base Sepolia | Out on Unichain Sepolia |
+|---|---|---|---|---|---|
+| Beets copycat drain (Sonic, 2 h after Ethereum) | Unichain Sepolia | [`0x47f9f1…`](https://unichain-sepolia.blockscout.com/tx/0x47f9f1669df9a2f8a707c450b6d5b6307bf2ae2bea9dc8f178298232b29db60e) | [0 s](https://lasna.reactscan.net/tx/0x00b077487d5d3a9ff64a24058820e6c8f29ebdcbfa24562801ce8984f84385c8) | [2 s](https://base-sepolia.blockscout.com/tx/0x6538b57842fbc22ed35678437a2b687d731242793d92e8b57ec203f8ee8ce079) | [3 s](https://unichain-sepolia.blockscout.com/tx/0x495e19bfb58d74b579ee74b5a13e4d610075e0b8d71757954c40a8dd3de7fdf7) |
+| Beets copycat drain (Sonic, 2 h after Ethereum) | Base Sepolia | [`0xb51b0b…`](https://base-sepolia.blockscout.com/tx/0xb51b0bd6be27a01e44fbf2a9f965576b3abac2e4f59aa6a2a5d73e70e339b3f8) | [0 s](https://lasna.reactscan.net/tx/0x02d8abb8d771ae911d008fd756cca7702679c3a139947a9f395a0753e458cfb9) | [2 s](https://base-sepolia.blockscout.com/tx/0x094727c0b189665d4150b92ad84a3c81f0aeb4f606640fb0e9537debd2e58b7a) | [3 s](https://unichain-sepolia.blockscout.com/tx/0xc7e88c3c9b5f69ddf60b990c4a733444fad3497f1663d9fc603c74f71841a349) |
+| Beets copycat drain (Sonic, 2 h after Ethereum) | Base Sepolia | [`0xfa1a8f…`](https://base-sepolia.blockscout.com/tx/0xfa1a8fee42d7e3d6c14543af1a3d2dce9a6736d3e7e37cad8789fc2004b7163e) | [-1 s](https://lasna.reactscan.net/tx/0xf00930de91eae07c79a13187c7baa5a3a23caa27015b18c0baced8211072b854) | [1 s](https://base-sepolia.blockscout.com/tx/0x58ff947e540fbdc43083b6ad33f0f79021dbc733e5e97a7821f46ca900415a11) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x5a61e7984732c46331cee6521933ab7ced151cc3f82dc2ece6980f52a3346714) |
+| BEX drain (Berachain, 66 s after Ethereum) | Base Sepolia | [`0x577358…`](https://base-sepolia.blockscout.com/tx/0x5773586edb76e484193d1c6c2f9b08b65345b8b54b902745d0f6a736e22c794c) | [0 s](https://lasna.reactscan.net/tx/0x2da0938111a65fc8860986674c6d5b4159729d8713f3d9e0ea2e9be255173c7c) | [2 s](https://base-sepolia.blockscout.com/tx/0xa55f77047f659bf10904ab295ad55e6bcb8f481ea0b8ee4c5e6c9eee11345cbb) | [3 s](https://unichain-sepolia.blockscout.com/tx/0xfe27aef27c0a3c8d30bc9528d377cf41e862370c510ee1f0729cd4d969de0f11) |
+| BEX drain (Berachain, 66 s after Ethereum) | Unichain Sepolia | [`0xb38a4c…`](https://unichain-sepolia.blockscout.com/tx/0xb38a4ca6b3aa7de1a02f364d497f2b2f265fa3fe37a66eadd4181f5785c19acb) | [-1 s](https://lasna.reactscan.net/tx/0x905cd32b242525a2e620ba328262eab800f3a32eca006052112dd0f2600b2f00) | [1 s](https://base-sepolia.blockscout.com/tx/0x008485fd6a5bfbf6dc89d9dc32318ac7e5bdbb426455048d6d6fa2a252742fbe) | [2 s](https://unichain-sepolia.blockscout.com/tx/0xa85ac17f46fd006ce46796a4b064917e513fb8bba69030bcdb119f8acf1fb7a1) |
+| BEX drain (Berachain, 66 s after Ethereum) | Base Sepolia | [`0x9d3ae6…`](https://base-sepolia.blockscout.com/tx/0x9d3ae6f57f26e2064636d51e09d7923dd51a573239283c4f47f79a1f04446962) | [0 s](https://lasna.reactscan.net/tx/0x94ce540d0a61ca9783cde9f555a08047ac241334c18077479822909764e401de) | [2 s](https://base-sepolia.blockscout.com/tx/0x757017d3be272342c7bb317a6c228dea27b8ef5bd37d41d87cac3cfcf0065fd6) | [3 s](https://unichain-sepolia.blockscout.com/tx/0xb1a03939a6febd2db0a96da96a46b2ff833f45b2d7efc0e4dbaee229a8911579) |
+
+Times are block time minus the drain's block time. An alarm at -1 s is a Lasna block stamped a second earlier than the drain's block on another network: the networks' clocks are not in step. The alarm names the drain tx, so it could only come after it.
 <!-- copies:end -->
 
 ## Live on Reactive Lasna, Base Sepolia and Unichain Sepolia
