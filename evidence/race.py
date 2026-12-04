@@ -11,6 +11,10 @@
       stand-in that no watcher lists; rows go to site/data/copies/races/<name>.json. Runs are spaced past the
       family's cooldown (RACE_GAP, default 70 s): inside the cooldown a drain joins the open incident, whose vaults
       have already confirmed their exit, so it raises an Alarm but asks nobody to exit again.
+  ELSEWHERE_SET=curve python3 evidence/race.py replay --fixture replay_peth_curve --on base [--runs N]
+      The Curve set (deployments/curve/): a watcher that watches the Curve code. The replayer plays the first of the
+      four Curve drains of 30 Jul 2023 (pETH/ETH, JPEG'd) from a stand-in that no watcher lists; the watcher reads
+      the pool's value per share from its own AddLiquidity logs. Rows go to site/data/curve/races/<name>.json.
 
 For each run it records the origin tx and its block time, the watcher's Alarm on Reactive Lasna, and every vault's
 Exited for that tx on Base Sepolia and Unichain Sepolia, with block times; "seconds" is exit block time minus origin
@@ -48,12 +52,14 @@ REPLAYS = {
 }
 POOL_KEYS = {1: "pools", 2: "kyberReplayPools", 3: "balancerReplayPools", 4: "crosscurveReplayPools"}
 TIMEOUT = int(os.environ.get("RACE_TIMEOUT", "300"))
-SET = os.environ.get("ELSEWHERE_SET", "")  # "" = the main deployment, "copies" = deployments/copies/
+SET = os.environ.get("ELSEWHERE_SET", "")  # "" = the main deployment, "copies" / "curve" = deployments/<set>/
 if SET == "copies":
     REPLAYS = {
         "replay_bex_berachain": (1, "copies-2025-11-03"),
         "replay_beets_sonic": (1, "copies-2025-11-03"),
     }
+elif SET == "curve":
+    REPLAYS = {"replay_peth_curve": (1, "curve-2023-07-30")}
 
 
 def rpc(url, method, params):
@@ -263,6 +269,15 @@ def race(kind, on, fixture=None):
         real = next(f for f in inc["fires"] if f["tx"] == origin)
         row["realDrain"] = {"chain": real["chain"], "team": real["team"], "from": real["from"],
                             "secondsAfterEthereumAlarm": real["secondsAfterEthereumAlarm"]}
+    elif fixture and SET == "curve":
+        inc = json.loads((ROOT / "site" / "data" / "incidents" / f"{REPLAYS[fixture][1]}.json").read_text())
+        origin = json.loads((ROOT / "test" / "fixtures" / f"{fixture}.json").read_text())["originTxHash"]
+        real = next(d for d in inc["drains"] if d["tx"] == origin)
+        after = [d for d in inc["drains"] if d["timestamp"] > real["timestamp"]]
+        row["realDrain"] = {"pool": real["pool"], "team": real["team"], "from": real["from"],
+                            "dropBps": real["dropBps"],
+                            "nextDrains": [{"pool": d["pool"], "team": d["team"],
+                                            "secondsLater": d["timestamp"] - real["timestamp"]} for d in after]}
     elif fixture:
         inc = json.loads((ROOT / "site" / "data" / "incidents" / f"{REPLAYS[fixture][1]}.json").read_text())
         row["attackerNextChain"] = {"chain": inc["arrivals"][0]["chain"],

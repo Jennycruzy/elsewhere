@@ -2,7 +2,7 @@
 """Check every number this repository shows against the chains themselves. Python 3 only, no keys, no installs.
 
   python3 evidence/verify.py              # everything
-  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents or copies
+  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents, copies or curve
 
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
@@ -17,6 +17,10 @@ copies       copies of the Balancer V2 Vault run by other teams: each real drain
              recorded time, with at least 20 Vault Swap logs on one pool; each contract in site/data/copies-live.json
              carries the Swap log in its code today; and for each copies live run (site/data/races/copies-*.json),
              the watcher that lists addresses (deployments/5318007.json) raised no Alarm for that drain
+curve        the four Curve drains of 30 Jul 2023 in site/data/incidents/curve-2023-07-30.json: each tx is on
+             Ethereum, from the recorded wallet, in the recorded block, at the recorded time and gap; and the value per
+             share read from the pool's own AddLiquidity logs in that tx (invariant / LP supply) falls by the recorded
+             amount, over the 10% line for the three pools whose log carries it
 
 Exit code 0 when every check passes. Public RPCs only; set RPC_<CHAIN> (e.g. RPC_ETHEREUM) to use your own.
 """
@@ -37,7 +41,7 @@ RPCS = {
     84532: ("BASE_SEPOLIA", ["https://sepolia.base.org", "https://base-sepolia-rpc.publicnode.com"]),
     1301: ("UNICHAIN_SEPOLIA", ["https://sepolia.unichain.org", "https://unichain-sepolia-rpc.publicnode.com"]),
     5318007: ("LASNA", ["https://lasna-rpc.rnk.dev/"]),
-    1: ("ETHEREUM", ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org"]),
+    1: ("ETHEREUM", ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org", "https://rpc.mevblocker.io"]),
     8453: ("BASE", ["https://mainnet.base.org", "https://base.drpc.org"]),
     42161: ("ARBITRUM", ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"]),
     10: ("OPTIMISM", ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"]),
@@ -143,7 +147,8 @@ def addresses(obj):
 
 
 def verify_deployments(t):
-    for path in sorted((ROOT / "deployments").glob("*.json")) + sorted((ROOT / "deployments" / "copies").glob("*.json")):
+    sets = [ROOT / "deployments", ROOT / "deployments" / "copies", ROOT / "deployments" / "curve"]
+    for path in [p for d in sets for p in sorted(d.glob("*.json"))]:
         dep = json.loads(path.read_text())
         chain_id = int(path.stem)
         if chain_id != 5318007:
@@ -164,11 +169,11 @@ def deployed(sub=""):
 
 def verify_races(t):
     main = [(p, "") for p in sorted((ROOT / "site" / "data" / "races").glob("*.json"))]
-    copies = [(p, "copies") for p in sorted((ROOT / "site" / "data" / "copies" / "races").glob("*.json"))]
-    for path, sub in main + copies:
+    sets = [(p, sub) for sub in ("copies", "curve") for p in sorted((ROOT / "site" / "data" / sub / "races").glob("*.json"))]
+    for path, sub in main + sets:
         if path.stem == "index":
             continue
-        # copies runs belong to the copies set (deployments/copies/): its own watcher and vaults
+        # copies and curve runs belong to their own set (deployments/<set>/): its own watcher and vaults
         watcher, vaults = deployed(sub)
         rows = json.loads(path.read_text())
         before = len(t.failed)
@@ -330,13 +335,49 @@ def verify_copies(t):
     print(f"copies live runs: the address-listed watcher silent on {n}, {len(t.failed) - before} failures")
 
 
+CURVE_ADD = {"0x26f55a85081d24974e85c6c00045d0f0453991e95873f52bff0d21af4079a768": 2,
+             "0x423f6495a08fc652425cf4ed0d1f9e37e571d9b9529b1c1c23cce780b2e7df0d": 3,
+             "0x3f1915775e0c9a38a57a7bb7f1f9005f486fb904e1f84aa215364d567319a58d": 4}
+
+
+def verify_curve(t):
+    inc = json.loads((ROOT / "site" / "data" / "incidents" / "curve-2023-07-30.json").read_text())
+    before = len(t.failed)
+    first = inc["drains"][0]["timestamp"]
+    for d in inc["drains"]:
+        tag = f"curve-2023-07-30.json {d['pool']} {d['tx'][:10]}"
+        r = receipt(t, 1, d["tx"], tag)
+        if r is None:
+            continue
+        t.check(r["from"].lower() == d["from"], f"{tag}: sender differs")
+        t.check(int(r["blockNumber"], 16) == d["block"], f"{tag}: block differs")
+        t.check(block_time(1, d["block"]) == d["timestamp"], f"{tag}: time differs")
+        t.check(d["timestamp"] - first == d["secondsAfterFirst"], f"{tag}: gap differs")
+        vps = []
+        for lg in sorted(r["logs"], key=lambda x: int(x["logIndex"], 16)):
+            if lg["address"].lower() != d["address"] or lg["topics"][0] not in CURVE_ADD:
+                continue
+            c = CURVE_ADD[lg["topics"][0]]
+            invariant, supply = word(lg["data"], 2 * c), word(lg["data"], 2 * c + 1)
+            if supply >= int(inc["minSupply"]):
+                vps.append(invariant * 10**18 // supply)
+        drop = max((10_000 - b * 10_000 // a for i, a in enumerate(vps) for b in vps[i + 1:] if b < a), default=0)
+        if d["dropBps"] is None:
+            t.check(not vps and not d["ruleFires"], f"{tag}: file says no value per share, the logs carry one")
+        else:
+            t.check(drop == d["dropBps"], f"{tag}: value per share fell {drop} bps, file says {d['dropBps']}")
+            t.check((drop > inc["dropBps"]) == d["ruleFires"], f"{tag}: rule verdict differs")
+    t.check(len({d["from"] for d in inc["drains"]}) == len(inc["wallets"]), "curve: wallet count differs")
+    print(f"site/data/incidents/curve-2023-07-30.json: {len(inc['drains'])} drains, {len(t.failed) - before} failures")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies"])
+    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve"])
     a = ap.parse_args()
     t = Tally()
     parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
-             "incidents": verify_incidents, "copies": verify_copies}
+             "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)

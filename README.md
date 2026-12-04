@@ -2,8 +2,8 @@
 
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
-[![Sourcify](https://img.shields.io/badge/Sourcify-18%2F18%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![tests](https://img.shields.io/badge/forge%20tests-96%20passing-1f7a4d)](#run-it-yourself)
+[![Sourcify](https://img.shields.io/badge/Sourcify-21%2F21%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
+[![tests](https://img.shields.io/badge/forge%20tests-111%20passing-1f7a4d)](#run-it-yourself)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
@@ -21,7 +21,9 @@ the first drain is its signal to leave everywhere else.
 - **It watches the code, not a list of addresses.** One subscription per chain covers Balancer V2 and every copy of
   its Vault that other teams run, including copies nobody has listed. On 3 Nov 2025 two such copies were drained
   66 seconds to two hours after Ethereum, mostly by other wallets.
-  [The same code, run by other teams](#the-same-code-run-by-other-teams).
+  [The same code, run by other teams](#the-same-code-run-by-other-teams). The same holds for Curve: every Curve
+  pool's own deposit log tells the watcher whether its shares just lost value, and on 30 Jul 2023 four pools run by
+  four teams were drained over six hours by four wallets. [Four Curve pools, four teams](#four-curve-pools-four-teams).
 - **It protects you from other people's hacks.** The trigger is the attacker's own transaction inside a protocol you
   don't control, not anything in your wallet.
 - **It pulls liquidity that is at work in pools, with no permission from the protocol.** No pause role, no
@@ -40,9 +42,12 @@ the first drain is its signal to leave everywhere else.
 | Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
 | Copies of the same code run by other teams, 3 Nov 2025 | **25 of 25** real drains caught by the rule, **0** of the other 3,464 transactions; 4 of the 5 drain wallets were not the Ethereum attacker |
 | Live runs on a copy no watcher lists | **6 of 6** complete; out on both networks in **3 s** at the median, **3 s** at the slowest |
-| On-chain checks by `evidence/verify.py`, no keys needed | **1,425 passed, 0 failed** (2026-12-04) |
-| Contracts verified on Sourcify | **18 of 18** |
-| Foundry tests | **96 of 96** passing |
+| Curve pools run by four teams, 30 Jul 2023 | **3 of 3** drains whose log carries value per share caught (it fell 42% or more), the first 5 h 57 min before the last pool fell; 4 wallets |
+| Curve rule on four ordinary months of 2026 | **0** alarms on 35,011 transactions across 101 pools, 651 of them with two or more deposits into one pool; worst ordinary fall 0.01% against a 10% line |
+| Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
+| On-chain checks by `evidence/verify.py`, no keys needed | **1,526 passed, 0 failed** (2026-12-04) |
+| Contracts verified on Sourcify | **21 of 21** |
+| Foundry tests | **111 of 111** passing |
 <!-- proof:end -->
 
 ### Check it yourself in 90 seconds
@@ -137,6 +142,57 @@ transaction is still counted on its own, so two busy copies never add up to an a
 Times are block time minus the drain's block time. An alarm at -1 s is a Lasna block stamped a second earlier than the drain's block on another network: the networks' clocks are not in step. The alarm names the drain tx, so it could only come after it.
 <!-- copies:end -->
 
+## Four Curve pools, four teams
+
+On 30 Jul 2023 a compiler bug let attackers re-enter Curve pools. Four pools that run the same Curve code, each run
+by a different team, were drained one after another, each by a different wallet:
+
+| Pool | Run by | Drain | After the first | What the watcher reads in that pool's own log |
+|---|---|---|---|---|
+| pETH/ETH | JPEG'd | [`0xa84aa0…1620c`](https://etherscan.io/tx/0xa84aa065ce61dbb1eb50ab6ae67fc31a9da50dd2c74eefd561661bfce2f1620c) | first, 13:10 UTC | value per share fell **62%** inside the drain |
+| msETH/ETH | Metronome | [`0xc93eb2…00964`](https://etherscan.io/tx/0xc93eb238ff42632525e990119d3edc7775299a70b56e54d83ec4f53736400964) | 1 h 39 min | fell **56%** |
+| alETH/ETH | Alchemix | [`0xb676d7…c9801`](https://etherscan.io/tx/0xb676d789bb8b66a08105c844a49c2bcffb400e5c1cfabd4bc30cca4bff3c9801) | 2 h 24 min | fell **42%** |
+| CRV/ETH | Curve | [`0x2e7dc8…e477c`](https://etherscan.io/tx/0x2e7dc8b2fb7e25fd00ed9565dcc0ad4546363171d5e00f196d48103983ae477c) | 5 h 57 min | a crypto pool, whose deposit log carries no invariant: covered by the alarm on the first drain |
+
+The msETH drain was sent by a bot that copied the attack transaction and later returned the funds; the pool was
+emptied all the same.
+
+**The rule.** Every 2-, 3- and 4-coin Curve pool logs `AddLiquidity` with its invariant and its LP supply after the
+deposit. Their ratio is the value of one share, and in a healthy pool it does not fall: fees only add to it. The
+re-entrant deposit of the attack mints shares after the pool's coins have already left, so inside the drain
+transaction the value per share falls between the first deposit and the second. The watcher fires when it falls by
+more than 10% between two deposits into one pool in one transaction, on a pool holding at least 100 LP (in a
+near-empty pool the ratio is rounding dust). Logs reach the watcher one by one and not always in order, so the drop is
+judged by log index, not by arrival.
+
+`watchCurveCode` subscribes to those three logs from **every contract** on a chain, like `watchCode` for Balancer.
+
+- **Checked on the real logs.** `evidence/curve.py` reads every Curve `AddLiquidity` log on Ethereum on the attack
+  day (240 transactions) and over four ordinary months of 2026 (35,011 transactions across 101 pools, 651 of them
+  with two or more deposits into one pool). The rule fires on the three drains and on nothing else. In those four
+  months no ordinary deposit lost more than 0.01% of value per share; the attack's smallest fall was 42%.
+  `forge test --match-contract WatcherCurve` replays them all, with two controls: at a 0.05% line it still fires only
+  on the drains, and without the near-empty floor it fires on dust pools.
+- **Two simpler rules failed first, and were dropped.** "Two deposits into one pool in one transaction" fired on 28
+  ordinary transactions in one week. "Two deposits, then two withdrawals" fired on 4 ordinary transactions in one
+  month: in their logs the attack and an ordinary batch look the same. Value per share tells them apart.
+- **Live on the test networks.** A third watcher ([`deployments/curve/`](deployments/curve)) watches the Curve code on
+  Base Sepolia and Unichain Sepolia. The replayer plays the real pETH drain, log for log, from a stand-in that no
+  watcher lists by address:
+
+<!-- curve:start (written by evidence/proof.py from site/data/curve/races/*.json; do not edit by hand) -->
+| Real drain played | Played on | Drain tx | Alarm on Lasna | Out on Base Sepolia | Out on Unichain Sepolia |
+|---|---|---|---|---|---|
+| pETH/ETH drain (JPEG'd, the first of four) | Base Sepolia | [`0x1af144…`](https://base-sepolia.blockscout.com/tx/0x1af1442d272c0dcc6e530d73abc5353f0e2c742213cf184ff61d36c284ff90dd) | [-1 s](https://lasna.reactscan.net/tx/0x7d17bb659413a2cad0ff413dcb402357355ed8dc9eb440a3785c6c59c8e18421) | [1 s](https://base-sepolia.blockscout.com/tx/0x262d76b142c2aab0e5b0c6dae35954636cce0d72f56943d4147f4d1da79a3744) | [2 s](https://unichain-sepolia.blockscout.com/tx/0xbe60dded321def51905789957f351cfce0b721c4582d7aa9f3ce41f1ca72d194) |
+| pETH/ETH drain (JPEG'd, the first of four) | Base Sepolia | [`0xde8ae9…`](https://base-sepolia.blockscout.com/tx/0xde8ae9bb4c894db250966492e9fccc4e866267ed70f52f27ff469e201a705da8) | [-1 s](https://lasna.reactscan.net/tx/0xfd56f04fa9f2cf3da7f9798fdbd025cefdf8d702553f94cb81f621036dce9b48) | [1 s](https://base-sepolia.blockscout.com/tx/0x37f3400e6237a09b8eef2d851f88803f7d61ec1b5b24ffdbc3daba3a5e3bb26e) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x95885db7e419eb89e547ed3b3eb4e02cfd3d17a3d6e47709913aadc5286a6307) |
+| pETH/ETH drain (JPEG'd, the first of four) | Base Sepolia | [`0x9a91eb…`](https://base-sepolia.blockscout.com/tx/0x9a91ebe6e03770b6ca4bfefab78e6bcf2f15b17be285c60175635efd14952434) | [-1 s](https://lasna.reactscan.net/tx/0x9482a97ca779583d08e5a38e5cd6b43eeeb23fcf56e3cc6180034a2efa230e1f) | [1 s](https://base-sepolia.blockscout.com/tx/0x02e5a5627571ba98f77083b1c441856b19071ca7b9cb35efd6903679a312aac7) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x03f72159c823885fa93885e95a8658221173bc12e7cd845bf64975c419bfc6b5) |
+| pETH/ETH drain (JPEG'd, the first of four) | Unichain Sepolia | [`0xe40129…`](https://unichain-sepolia.blockscout.com/tx/0xe401290c767e24fb9b13f78046ee887d4b3a33f463f6c70052c97d3ab0a81c45) | [0 s](https://lasna.reactscan.net/tx/0xa74550670e7d69071472aa1922791749d63e106fbc237a01085da806715a1e8a) | [1 s](https://base-sepolia.blockscout.com/tx/0xcddd47153795bfca97a28cd9c6c84cd45304fe66f89a5c7b705e9608e19e883a) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x3438099ac529b0306221a190f6d8841b355a844d9d1f904ce03fe838c968f051) |
+| pETH/ETH drain (JPEG'd, the first of four) | Unichain Sepolia | [`0xadd23a…`](https://unichain-sepolia.blockscout.com/tx/0xadd23a83ed8b342e35f3a50a260a532e88bcbcf44e2cf7d0cfc636167fcf7ea2) | [-1 s](https://lasna.reactscan.net/tx/0xda1fbef8e56f16f2b9eedc727ec428724528ecb3e1b50e13d379385e3beee5fb) | [1 s](https://base-sepolia.blockscout.com/tx/0xa52badb6de373c8a7cf7862f96435ec748794ffca7c86d91860926c82cf53d65) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x017ee622a01fbd97db19d01720bc8aaea18f6fd57d7e3e7118b4893348302325) |
+| pETH/ETH drain (JPEG'd, the first of four) | Unichain Sepolia | [`0xe3e4c3…`](https://unichain-sepolia.blockscout.com/tx/0xe3e4c3083d142a5de1a0ab5e32a9dd590bb68e3001a0b9da0b2ad8ac3fd077eb) | [-1 s](https://lasna.reactscan.net/tx/0xddb566f30086dc76e110df2a38ddb90e9ad3688f54d902c5b9749f3ea7b9c3f5) | [1 s](https://base-sepolia.blockscout.com/tx/0x9f327c7706debacf07e12453d9d99196d8624141fd440b76dbb0b3af294a9833) | [2 s](https://unichain-sepolia.blockscout.com/tx/0x9cbae3f1765a923507b3527390a44bfb9e076707f14d8b7da0a20e67d7f00e3a) |
+
+An alarm at -1 s is a Lasna block stamped a second earlier than the drain's block: the networks' clocks are not in step, and the alarm names the drain tx.
+<!-- curve:end -->
+
 ## Live on Reactive Lasna, Base Sepolia and Unichain Sepolia
 
 | Contract | Network | Address |
@@ -220,12 +276,14 @@ Read from the chains, not estimated ([`site/data/cost.json`](site/data/cost.json
 
 **ElsewhereWatcher** ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)) is the reactive contract on Lasna. It
 groups the pools of one protocol into a *family* across chains, subscribes to their events, and counts them per
-transaction. Three rule kinds cover the three incidents above:
+transaction. Four rule kinds cover the incidents above:
 
 - **CL**: on concentrated-liquidity pools, the same transaction mints, burns and swaps at least twice on each of at
   least N pools (KyberSwap).
 - **Vault**: at least N swaps on one pool inside one transaction (Balancer).
 - **Tripwire**: an event that should never fire in normal use fires (CrossCurve).
+- **Curve**: a pool's value per share, read from its own deposit log, falls by more than 10% between two deposits in
+  one transaction (the Curve pools of 30 Jul 2023).
 
 When a rule fires, the watcher opens an incident and sends one exit callback to every vault registered in that
 family, on every chain, in the same `react()`. A cooldown folds a burst of attack transactions into one incident, and

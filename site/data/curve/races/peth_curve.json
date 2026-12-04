@@ -1,0 +1,326 @@
+[
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "base",
+  "originTx": "0x1af1442d272c0dcc6e530d73abc5353f0e2c742213cf184ff61d36c284ff90dd",
+  "originBlock": 67438328,
+  "originTime": 1796409534,
+  "alarm": {
+   "tx": "0x7d17bb659413a2cad0ff413dcb402357355ed8dc9eb440a3785c6c59c8e18421",
+   "block": 9953762,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x262d76b142c2aab0e5b0c6dae35954636cce0d72f56943d4147f4d1da79a3744",
+    "block": 67438333,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0xbe60dded321def51905789957f351cfce0b721c4582d7aa9f3ce41f1ca72d194",
+    "block": 69557108,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 1,
+  "at": "2026-12-04T18:38:59Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "base",
+  "originTx": "0xde8ae9bb4c894db250966492e9fccc4e866267ed70f52f27ff469e201a705da8",
+  "originBlock": 67438747,
+  "originTime": 1796409618,
+  "alarm": {
+   "tx": "0xfd56f04fa9f2cf3da7f9798fdbd025cefdf8d702553f94cb81f621036dce9b48",
+   "block": 9953840,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x37f3400e6237a09b8eef2d851f88803f7d61ec1b5b24ffdbc3daba3a5e3bb26e",
+    "block": 67438751,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x95885db7e419eb89e547ed3b3eb4e02cfd3d17a3d6e47709913aadc5286a6307",
+    "block": 69557192,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 2,
+  "at": "2026-12-04T18:40:23Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "base",
+  "originTx": "0x9a91ebe6e03770b6ca4bfefab78e6bcf2f15b17be285c60175635efd14952434",
+  "originBlock": 67439163,
+  "originTime": 1796409701,
+  "alarm": {
+   "tx": "0x9482a97ca779583d08e5a38e5cd6b43eeeb23fcf56e3cc6180034a2efa230e1f",
+   "block": 9953917,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x02e5a5627571ba98f77083b1c441856b19071ca7b9cb35efd6903679a312aac7",
+    "block": 67439167,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x03f72159c823885fa93885e95a8658221173bc12e7cd845bf64975c419bfc6b5",
+    "block": 69557275,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 3,
+  "at": "2026-12-04T18:41:46Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xe401290c767e24fb9b13f78046ee887d4b3a33f463f6c70052c97d3ab0a81c45",
+  "originBlock": 69557361,
+  "originTime": 1796409789,
+  "alarm": {
+   "tx": "0xa74550670e7d69071472aa1922791749d63e106fbc237a01085da806715a1e8a",
+   "block": 9954000,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xcddd47153795bfca97a28cd9c6c84cd45304fe66f89a5c7b705e9608e19e883a",
+    "block": 67439610,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x3438099ac529b0306221a190f6d8841b355a844d9d1f904ce03fe838c968f051",
+    "block": 69557363,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 4,
+  "at": "2026-12-04T18:43:14Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xadd23a83ed8b342e35f3a50a260a532e88bcbcf44e2cf7d0cfc636167fcf7ea2",
+  "originBlock": 69557455,
+  "originTime": 1796409883,
+  "alarm": {
+   "tx": "0xda1fbef8e56f16f2b9eedc727ec428724528ecb3e1b50e13d379385e3beee5fb",
+   "block": 9954087,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xa52badb6de373c8a7cf7862f96435ec748794ffca7c86d91860926c82cf53d65",
+    "block": 67440078,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x017ee622a01fbd97db19d01720bc8aaea18f6fd57d7e3e7118b4893348302325",
+    "block": 69557457,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 5,
+  "at": "2026-12-04T18:44:49Z"
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_peth_curve",
+  "family": 1,
+  "on": "unichain",
+  "originTx": "0xe3e4c3083d142a5de1a0ab5e32a9dd590bb68e3001a0b9da0b2ad8ac3fd077eb",
+  "originBlock": 69557540,
+  "originTime": 1796409968,
+  "alarm": {
+   "tx": "0xddb566f30086dc76e110df2a38ddb90e9ad3688f54d902c5b9749f3ea7b9c3f5",
+   "block": 9954166,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x9f327c7706debacf07e12453d9d99196d8624141fd440b76dbb0b3af294a9833",
+    "block": 67440503,
+    "poolsPulled": 2,
+    "seconds": 1
+   },
+   "unichain": {
+    "tx": "0x9cbae3f1765a923507b3527390a44bfb9e076707f14d8b7da0a20e67d7f00e3a",
+    "block": 69557542,
+    "poolsPulled": 2,
+    "seconds": 2
+   }
+  },
+  "complete": true,
+  "realDrain": {
+   "pool": "pETH/ETH",
+   "team": "JPEG'd",
+   "from": "0x6ec21d1868743a44318c3c259a6d4953f9978538",
+   "dropBps": 6214,
+   "nextDrains": [
+    {
+     "pool": "msETH/ETH",
+     "team": "Metronome",
+     "secondsLater": 5976
+    },
+    {
+     "pool": "alETH/ETH",
+     "team": "Alchemix",
+     "secondsLater": 8652
+    },
+    {
+     "pool": "CRV/ETH",
+     "team": "Curve",
+     "secondsLater": 21468
+    }
+   ]
+  },
+  "run": 6,
+  "at": "2026-12-04T18:46:13Z"
+ }
+]

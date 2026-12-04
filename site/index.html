@@ -28,6 +28,7 @@
         <nav class="nav" aria-label="Main">
           <a href="#attacks">Real attacks</a>
           <a href="#copies">Copies</a>
+          <a href="#curve">Curve</a>
           <a href="#live">Live runs</a>
           <a href="#how">How it works</a>
           <a href="app/vault/">Try it</a>
@@ -145,6 +146,33 @@
           <div class="grid copies-block">
             <p class="label label-col reveal">The same code, live today</p>
             <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="copies-live"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ curve -->
+      <section class="section-rule" id="curve">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Curve</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">Four pools, four teams, four wallets, six hours.</h2>
+              <p class="lede reveal" style="--i: 2">
+                On 30 July 2023 a compiler bug let attackers re-enter Curve pools. Pools run by JPEG'd, Metronome,
+                Alchemix and Curve itself were drained one after another, each by a different wallet. ELSEWHERE reads
+                every Curve pool's own deposit log: in a healthy pool the value of a share never falls, and in the
+                attack it fell 42% to 62% inside one transaction.
+              </p>
+            </div>
+          </div>
+          <div class="figures" id="curve-figures"></div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">30 Jul 2023, Ethereum</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="curve-drains"></div></div>
+          </div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">Live: the first drain, from a pool no watcher lists</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="curve-runs"></div></div>
           </div>
         </div>
       </section>
@@ -295,5 +323,6 @@ python3 evidence/race.py pattern --on base</pre>
 
     <script type="module" src="js/home.js"></script>
     <script type="module" src="js/copies.js"></script>
+    <script type="module" src="js/curve.js"></script>
   </body>
 </html>

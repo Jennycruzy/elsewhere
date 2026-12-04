@@ -34,10 +34,11 @@ def own_contracts():
         chain = int(path.stem)
         keys = ["watcher"] if chain == 5318007 else OWN_PER_CHAIN
         out += [(chain, k, dep[k]) for k in keys if k in dep]
-    for path in sorted((ROOT / "deployments" / "copies").glob("*.json")):  # the copies set: its watcher and vaults
-        dep = json.loads(path.read_text())
-        key = "watcher" if int(path.stem) == 5318007 else "vault"
-        out.append((int(path.stem), f"copies {key}", dep[key]))
+    for set_ in ("copies", "curve"):  # the code-watching sets: each one's watcher and vaults
+        for path in sorted((ROOT / "deployments" / set_).glob("*.json")):
+            dep = json.loads(path.read_text())
+            key = "watcher" if int(path.stem) == 5318007 else "vault"
+            out.append((int(path.stem), f"{set_} {key}", dep[key]))
     return out
 
 
@@ -96,6 +97,35 @@ def copies_summary():
             "fullLoopMaxSeconds": loops[-1] if loops else None}
 
 
+def set_runs(set_):
+    runs = []
+    for path in sorted((DATA / set_ / "races").glob("*.json")):
+        if path.stem != "index":
+            runs += json.loads(path.read_text())
+    done = [r for r in runs if r.get("complete")]
+    loops = sorted(max(e["seconds"] for e in r["exits"].values()) for r in done)
+    return runs, done, loops
+
+
+def curve_summary():
+    """Curve pools run by four teams, drained on 30 Jul 2023: the rule on real logs, and the live Curve runs."""
+    inc = load(DATA / "incidents" / "curve-2023-07-30.json")
+    if not inc:
+        return None
+    runs, done, loops = set_runs("curve")
+    caught = [d for d in inc["drains"] if d["ruleFires"]]
+    return {"drains": len(inc["drains"]), "caughtByValuePerShare": len(caught), "wallets": len(inc["wallets"]),
+            "firstToLast": "{} h {} min".format(inc["drains"][-1]["secondsAfterFirst"] // 3600,
+                                                inc["drains"][-1]["secondsAfterFirst"] % 3600 // 60),
+            "smallestAttackDropBps": min(d["dropBps"] for d in caught),
+            "quietTransactions": inc["quiet"]["transactions"], "quietPools": inc["quiet"]["pools"],
+            "quietMultiDeposit": inc["quiet"]["twoOrMoreDeposits"], "quietFires": inc["quiet"]["fires"],
+            "quietWorstDropBps": inc["quiet"]["worstDropBps"],
+            "runs": len(runs), "complete": len(done),
+            "fullLoopMedianSeconds": loops[len(loops) // 2] if loops else None,
+            "fullLoopMaxSeconds": loops[-1] if loops else None}
+
+
 def copies_block(s):
     """The copies live-runs table, from site/data/copies/races/*.json."""
     net = {"base": "Base Sepolia", "unichain": "Unichain Sepolia"}
@@ -121,6 +151,27 @@ def copies_block(s):
     s, n = re.subn(r"<!-- copies:start.*?<!-- copies:end -->", lambda m: block, s, flags=re.S)
     if n != 1:
         raise SystemExit("README.md has no copies block")
+    return s
+
+
+def curve_block(s):
+    """The Curve live-runs table, from site/data/curve/races/*.json."""
+    net = {"base": "Base Sepolia", "unichain": "Unichain Sepolia"}
+    rows = []
+    for r in set_runs("curve")[0]:
+        ex = r["exits"]
+        cell = lambda n: f"[{ex[n]['seconds']} s]({EXPLORER[n]}{ex[n]['tx']})" if n in ex else "none"  # noqa: E731
+        rows.append(f"| pETH/ETH drain (JPEG'd, the first of four) | {net[r['on']]} | [`{r['originTx'][:8]}…`]"
+                    f"({EXPLORER[r['on']]}{r['originTx']}) | " + (f"[{r['alarm']['seconds']} s](https://lasna.reactscan"
+                    f".net/tx/{r['alarm']['tx']})" if r["alarm"] else "none") + f" | {cell('base')} | {cell('unichain')} |")
+    block = ("<!-- curve:start (written by evidence/proof.py from site/data/curve/races/*.json; do not edit by hand) -->\n"
+             "| Real drain played | Played on | Drain tx | Alarm on Lasna | Out on Base Sepolia | Out on Unichain Sepolia |"
+             "\n|---|---|---|---|---|---|\n" + "\n".join(rows)
+             + "\n\nAn alarm at -1 s is a Lasna block stamped a second earlier than the drain's block: the networks'"
+             " clocks are not in step, and the alarm names the drain tx.\n<!-- curve:end -->")
+    s, n = re.subn(r"<!-- curve:start.*?<!-- curve:end -->", lambda m: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no curve block")
     return s
 
 
@@ -161,6 +212,7 @@ def main():
         "tests": tests,
         "attackerGaps": gaps,
         "copies": copies_summary(),
+        "curve": curve_summary(),
     }
     (DATA / "proof.json").write_text(json.dumps(proof, indent=1) + "\n")
     write_readme(proof)
@@ -193,6 +245,20 @@ def write_readme(p):
             rows.append(f"| Live runs on a copy no watcher lists | **{c['complete']} of {c['runs']}** complete; out on "
                         f"both networks in **{c['fullLoopMedianSeconds']} s** at the median, "
                         f"**{c['fullLoopMaxSeconds']} s** at the slowest |")
+    cv = p.get("curve")
+    if cv:
+        rows.append(f"| Curve pools run by four teams, 30 Jul 2023 | **{cv['caughtByValuePerShare']} of "
+                    f"{cv['caughtByValuePerShare']}** drains whose log carries value per share caught (it fell "
+                    f"{cv['smallestAttackDropBps'] / 100:.0f}% or more), the first {cv['firstToLast']} before the last "
+                    f"pool fell; {cv['wallets']} wallets |")
+        rows.append(f"| Curve rule on four ordinary months of 2026 | **{cv['quietFires']}** alarms on "
+                    f"{cv['quietTransactions']:,} transactions across {cv['quietPools']} pools, "
+                    f"{cv['quietMultiDeposit']:,} of them with two or more deposits into one pool; worst ordinary fall "
+                    f"{cv['quietWorstDropBps'] / 100:.2f}% against a 10% line |")
+        if cv["runs"]:
+            rows.append(f"| Live runs of the first Curve drain, from a pool no watcher lists | **{cv['complete']} of "
+                        f"{cv['runs']}** complete; out on both networks in **{cv['fullLoopMedianSeconds']} s** at the "
+                        f"median, **{cv['fullLoopMaxSeconds']} s** at the slowest |")
     if v:
         rows.append(f"| On-chain checks by `evidence/verify.py`, no keys needed | **{v['passed']:,} passed, "
                     f"{v['failed']} failed** ({v['checkedAt'][:10]}) |")
@@ -206,6 +272,7 @@ def write_readme(p):
         raise SystemExit("README.md has no proof block")
     s = loops_block(s, load(DATA / "summary.json"))
     s = copies_block(s)
+    s = curve_block(s)
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)

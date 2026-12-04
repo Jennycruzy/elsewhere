@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T15:17:34Z",
+ "generatedAt": "2026-12-04T18:55:11Z",
  "runs": {
   "total": 70,
   "complete": 70,
@@ -17,25 +17,26 @@
   "unread": 0
  },
  "verify": {
-  "checkedAt": "2026-12-04T15:15:18Z",
-  "passed": 1425,
+  "checkedAt": "2026-12-04T18:53:07Z",
+  "passed": 1526,
   "failed": 0,
   "parts": [
    "deployments",
    "races",
    "controls",
    "incidents",
-   "copies"
+   "copies",
+   "curve"
   ]
  },
  "sourcify": {
-  "verified": 18,
-  "total": 18
+  "verified": 21,
+  "total": 21
  },
  "tests": {
-  "total": 96,
-  "passing": 96,
-  "ranAt": "2026-12-04T15:17:15Z"
+  "total": 111,
+  "passing": 111,
+  "ranAt": "2026-12-04T18:54:55Z"
  },
  "attackerGaps": [
   {
@@ -66,5 +67,21 @@
   "complete": 6,
   "fullLoopMedianSeconds": 3,
   "fullLoopMaxSeconds": 3
+ },
+ "curve": {
+  "drains": 4,
+  "caughtByValuePerShare": 3,
+  "wallets": 4,
+  "firstToLast": "5 h 57 min",
+  "smallestAttackDropBps": 4206,
+  "quietTransactions": 35011,
+  "quietPools": 101,
+  "quietMultiDeposit": 651,
+  "quietFires": 0,
+  "quietWorstDropBps": 1,
+  "runs": 6,
+  "complete": 6,
+  "fullLoopMedianSeconds": 2,
+  "fullLoopMaxSeconds": 2
  }
 }

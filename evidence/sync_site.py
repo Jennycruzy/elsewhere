@@ -31,13 +31,14 @@ names = [n for n in order if (races / f"{n}.json").exists()]
 names += sorted(p.stem for p in races.glob("*.json") if p.stem not in order and p.stem != "index")
 (races / "index.json").write_text(json.dumps(names) + "\n")
 print("races", names)
-# the copies set: its deployment and its race files, kept apart from the main runs
-cout = out / "copies"
-cout.mkdir(parents=True, exist_ok=True)
-for f in sorted((ROOT / "deployments" / "copies").glob("*.json")):
-    shutil.copyfile(f, cout / f.name)
-craces = ROOT / "site" / "data" / "copies" / "races"
-craces.mkdir(parents=True, exist_ok=True)
-cnames = sorted(p.stem for p in craces.glob("*.json") if p.stem != "index")
-(craces / "index.json").write_text(json.dumps(cnames) + "\n")
-print("copies races", cnames)
+# the code-watching sets (copies, curve): each one's deployment and race files, kept apart from the main runs
+for set_ in ("copies", "curve"):
+    cout = out / set_
+    cout.mkdir(parents=True, exist_ok=True)
+    for f in sorted((ROOT / "deployments" / set_).glob("*.json")):
+        shutil.copyfile(f, cout / f.name)
+    craces = ROOT / "site" / "data" / set_ / "races"
+    craces.mkdir(parents=True, exist_ok=True)
+    cnames = sorted(p.stem for p in craces.glob("*.json") if p.stem != "index")
+    (craces / "index.json").write_text(json.dumps(cnames) + "\n")
+    print(set_, "races", cnames)

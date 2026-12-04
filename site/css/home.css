@@ -777,8 +777,13 @@
   color: var(--ink-soft);
 }
 
-#copies-runs .dim {
+#copies-runs .dim,
+#curve-runs .dim {
   display: block;
   font-size: 13px;
   color: var(--ink-faint);
+}
+
+#curve-drains td[data-label="Wallet"] {
+  white-space: nowrap;
 }
