@@ -235,11 +235,18 @@ contract ElsewhereVault is AbstractCallback, ReentrancyGuard {
                         tokenId: p.tokenId, liquidity: part, amount0Min: 0, amount1Min: 0, deadline: block.timestamp
                     })
                 );
-                (a0, a1) = npm.collect(
-                    INonfungiblePositionManager.CollectParams({
-                        tokenId: p.tokenId, recipient: address(this), amount0Max: uint128(d0), amount1Max: uint128(d1)
-                    })
-                );
+                // A share too small to be worth one unit of either token frees nothing, and the position manager
+                // refuses a collect of nothing.
+                if (d0 > 0 || d1 > 0) {
+                    (a0, a1) = npm.collect(
+                        INonfungiblePositionManager.CollectParams({
+                            tokenId: p.tokenId,
+                            recipient: address(this),
+                            amount0Max: uint128(d0),
+                            amount1Max: uint128(d1)
+                        })
+                    );
+                }
             }
         }
         uint256 i0 = p.idle0 * amount / total;

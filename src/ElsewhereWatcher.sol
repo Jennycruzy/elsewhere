@@ -80,6 +80,7 @@ contract ElsewhereWatcher is AbstractReactive {
     uint256 public incidentCount;
 
     mapping(uint256 familyId => Family) internal _families;
+    // slither-disable-next-line uninitialized-state (written with push through a storage pointer)
     mapping(uint256 familyId => VaultRef[]) internal _vaults;
 
     /// @dev keccak(chainId, emitter) => familyId. Emitter is a pool (CL) or a Balancer Vault.

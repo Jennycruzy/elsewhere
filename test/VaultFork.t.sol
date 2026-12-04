@@ -120,6 +120,18 @@ contract VaultForkTest is Test {
         assertEq(vault.positionLiquidity(poolA), 0);
     }
 
+    function test_withdraw_aShareWorthLessThanOneUnit_stillWorks() public {
+        _deposit(alice, poolC, 1e9);
+        uint256 s = _deposit(bob, poolC, 1e9);
+        vm.prank(bob);
+        (uint256 a0, uint256 a1) = vault.withdraw(poolC, 2); // two units of liquidity: no whole token
+        assertEq(a0 + a1, 0);
+        assertEq(vault.shares(poolC, bob), s - 2);
+        vm.prank(bob);
+        vault.withdraw(poolC, s - 2);
+        assertEq(vault.shares(poolC, bob), 0);
+    }
+
     // ------------------------------------------------------------------ the exit
 
     function test_exit_pullsEveryPoolOfTheFamily_andOnlyThatFamily() public {

@@ -67,7 +67,7 @@ the first drain is its signal to leave everywhere else.
 | **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
 | **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for about 20 cents a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
-| **Craft:** readable code, working demo, documentation | Tests and CI on every push, all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
+| **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
 ### How it runs
@@ -363,8 +363,8 @@ with no debt, every vault is registered and armed, and every emitter is watched.
 
 ```bash
 # Foundry 1.5+
-forge test                                      # 60 tests: rules on the real attack logs, gas on the real
-                                                # Reactive system contract, the full loop on a Base Sepolia fork
+forge test                                      # rules on the real attack logs, gas on the real Reactive system
+                                                # contract, the full loop and invariant fuzzing on real forks
 
 python3 evidence/verify.py                      # every deployed address, live run and attack tx in site/data, checked on chain
                                                 # (Python only, no keys; see docs/verify.md)
@@ -389,7 +389,7 @@ Deploying your own copy: `script/DeployWatcher.s.sol` on Lasna, then `script/Dep
 | Path | What is there |
 |---|---|
 | `src/` | the watcher, the vault, and test-network helpers (test token, pattern attacker, replayer) |
-| `test/` | Foundry tests; `test/fixtures/` holds the real attack and ordinary-day logs |
+| `test/` | Foundry tests; `test/invariant/` the stateful fuzz suites ([what they hold](docs/slither.md)); `test/fixtures/` the real attack and ordinary-day logs |
 | `script/` | deploy, configure and replay scripts |
 | `evidence/` | the scripts that produced every number in this README |
 | `site/data/` | their output: incidents, races, latency, cost, health |

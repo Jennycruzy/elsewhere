@@ -49,6 +49,7 @@ contract ElsewhereGuard is AbstractCallback, ReentrancyGuard {
 
     mapping(address pool => PoolListing) public listing;
     mapping(uint256 tokenId => Position) internal _positions;
+    // slither-disable-next-line uninitialized-state (written with push through a storage pointer)
     mapping(uint256 familyId => uint256[]) internal _family;
     address[] public poolList;
 

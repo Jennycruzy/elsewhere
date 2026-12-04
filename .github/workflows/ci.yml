@@ -20,6 +20,23 @@ jobs:
       - name: Test (unit, real-attack fixtures, Base Sepolia fork, Balancer on Base and Arbitrum mainnet forks)
         run: forge test -vv
 
+  slither:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.10.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static analysis (fails on any high-impact finding; the rest are triaged in docs/slither.md)
+        run: |
+          pip install -q slither-analyzer==0.11.6
+          slither . --filter-paths "lib/|test/|script/|src/testnet/" --exclude-dependencies --fail-high
+
   evidence:
     runs-on: ubuntu-24.04
     steps:
