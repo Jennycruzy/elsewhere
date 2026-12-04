@@ -27,6 +27,7 @@
         </a>
         <nav class="nav" aria-label="Main">
           <a href="#attacks">Real attacks</a>
+          <a href="#copies">Copies</a>
           <a href="#live">Live runs</a>
           <a href="#how">How it works</a>
           <a href="app/vault/">Try it</a>
@@ -114,6 +115,37 @@
             </div>
           </div>
           <div class="incidents" id="incidents"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================ copies -->
+      <section class="section-rule band" id="copies">
+        <div class="wrap">
+          <div class="grid section-head">
+            <p class="label label-col reveal">Copies</p>
+            <div class="body-col">
+              <h2 class="display h2 reveal" style="--i: 1">The same code, run by other teams.</h2>
+              <p class="lede reveal" style="--i: 2">
+                The Balancer V2 attack did not stop at Balancer. Teams that run copies of its Vault were drained the
+                same morning, and most of those drains came from other wallets. A list of addresses misses them.
+                ELSEWHERE watches the code: one subscription per chain covers Balancer and every copy of its Vault,
+                listed or not.
+              </p>
+            </div>
+          </div>
+          <div class="figures" id="copies-figures"></div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">3 Nov 2025, after the first Ethereum drain</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="copies-drains"></div></div>
+          </div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">Live: a copy no watcher lists</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="copies-runs"></div></div>
+          </div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">The same code, live today</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="copies-live"></div></div>
+          </div>
         </div>
       </section>
 
@@ -262,5 +294,6 @@ python3 evidence/race.py pattern --on base</pre>
     </footer>
 
     <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/copies.js"></script>
   </body>
 </html>

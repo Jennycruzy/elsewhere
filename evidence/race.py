@@ -8,7 +8,9 @@
   ELSEWHERE_SET=copies python3 evidence/race.py replay --fixture replay_bex_berachain --on base [--runs N]
       The copies set (deployments/copies/): a watcher that watches the Balancer V2 Vault code instead of listed
       addresses. The replayer plays a drain of a copy run by another team (BEX on Berachain, Beets on Sonic) from a
-      stand-in that no watcher lists; rows go to site/data/races/copies-<name>.json.
+      stand-in that no watcher lists; rows go to site/data/copies/races/<name>.json. Runs are spaced past the
+      family's cooldown (RACE_GAP, default 70 s): inside the cooldown a drain joins the open incident, whose vaults
+      have already confirmed their exit, so it raises an Alarm but asks nobody to exit again.
 
 For each run it records the origin tx and its block time, the watcher's Alarm on Reactive Lasna, and every vault's
 Exited for that tx on Base Sepolia and Unichain Sepolia, with block times; "seconds" is exit block time minus origin
@@ -279,13 +281,19 @@ def main():
     if a.kind == "replay" and not a.fixture:
         ap.error("replay needs --fixture")
     name = "pattern" if a.kind == "pattern" else a.fixture.removeprefix("replay_")
-    if SET:
-        name = f"{SET}-{name}"
-    path = ROOT / "site" / "data" / "races" / f"{name}.json"
+    path = ROOT / "site" / "data" / (f"{SET}/races" if SET else "races") / f"{name}.json"
+    gap = int(os.environ.get("RACE_GAP", "70" if SET else "0"))
     path.parent.mkdir(parents=True, exist_ok=True)
     rows = json.loads(path.read_text()) if path.exists() else []
     fails = 0
     for i in range(a.runs):
+        if gap:  # past the cooldown of the last run of this set, on any network or fixture
+            last = max((r["originTime"] for p in path.parent.glob("*.json") if p.stem != "index"
+                        for r in json.loads(p.read_text())), default=0)
+            wait = last + gap - int(time.time())
+            if wait > 0:
+                print(f"waiting {wait} s past the cooldown", flush=True)
+                time.sleep(wait)
         # a watcher or vault in debt silently drops the alarm or the exit, so never fire into one
         if not a.skip_health and subprocess.run(["python3", str(ROOT / "evidence" / "health.py")]).returncode != 0:
             raise SystemExit("health check is not green; fund or fix before racing (or pass --skip-health)")

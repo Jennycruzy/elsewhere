@@ -18,6 +18,10 @@ the first drain is its signal to leave everywhere else.
 
 ### What only ELSEWHERE does
 
+- **It watches the code, not a list of addresses.** One subscription per chain covers Balancer V2 and every copy of
+  its Vault that other teams run, including copies nobody has listed. On 3 Nov 2025 two such copies were drained
+  66 seconds to two hours after Ethereum, mostly by other wallets.
+  [The same code, run by other teams](#the-same-code-run-by-other-teams).
 - **It protects you from other people's hacks.** The trigger is the attacker's own transaction inside a protocol you
   don't control, not anything in your wallet.
 - **It pulls liquidity that is at work in pools, with no permission from the protocol.** No pause role, no
@@ -84,6 +88,42 @@ attack hit 85 to 121), and the KyberSwap shape appears on at most one pool per t
 The full data, with transaction hashes, is in [`site/data/incidents/`](site/data/incidents).
 
 ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minutes to reach the next chain.
+
+## The same code, run by other teams
+
+The Balancer V2 attack of 3 Nov 2025 did not stop at Balancer. Teams that run copies of the same Vault code were
+drained the same morning: BEX on Berachain 66 seconds after the first Ethereum drain, Beets on Sonic 157 seconds after,
+and Beets again two hours later. Most of those drains came from wallets other than the Ethereum attacker, so watching
+the attacker's address would have missed them. Every one of them had the same shape.
+
+| Copy | First drain | After Ethereum | Wallet | Drains |
+|---|---|---|---|---|
+| BEX, Berachain | [`0x4ffc4d…8615`](https://berascan.com/tx/0x4ffc4dc12e8b7c469f999e92525c518543a5e58927620b93a024f8e49c0e8615) | 66 s | `0xd875…4112`, not the Ethereum attacker | 1 |
+| BEX, Berachain | [`0x29970a…4602`](https://berascan.com/tx/0x29970a8aacba2fc2111d187f3efec76071b81cd86e2d33cdeb2ee94aaa9c4602) | 83 s | `0xf2b6…499c`, not the Ethereum attacker | 14 |
+| BEX, Berachain | [`0x107607…9ce4`](https://berascan.com/tx/0x107607ca440d38fe5436592fd3fea73174b1a08c3799672d7bc4ed91ad119ce4) | 134 s | the Ethereum attacker | 2 |
+| Beets, Sonic | [`0xd7996c…f8ad`](https://sonicscan.org/tx/0xd7996c8e187b9bd539a04a4f39de4d8c7c1670c601134329937738b4dfa6f8ad) | 157 s | the Ethereum attacker | 2 |
+| Beets, Sonic | [`0x63dfb0…01a9`](https://sonicscan.org/tx/0x63dfb0ae5f44905727243b63396efb759d8f406d8a77388fec89299fa58101a9) | 1 h 58 min | `0xb8e1…5761`, not the Ethereum attacker | 2 |
+| Beets, Sonic | [`0x920041…0130`](https://sonicscan.org/tx/0x920041a7381f958b3e9636510c6a0be290aae44d190bd006487ab51dc140c130) | 2 h 1 min | `0x458c…6728`, not the Ethereum attacker | 4 |
+
+So the watcher does not list addresses for Balancer V2. `watchCode` subscribes, on each chain, to the Vault's `Swap`
+log from **every contract** (Reactive's subscription takes address 0 for "any contract"). Each contract, poolId and
+transaction is still counted on its own, so two busy copies never add up to an alarm.
+
+- **Checked on the real logs.** `evidence/copies.py` reads every `Swap` log both copies emitted from 07:40 to
+  12:40 UTC that day: 3,489 transactions. The rule fires on exactly the 25 drains above and on nothing else; the
+  busiest ordinary transaction had 11 swaps on one pool. `forge test --match-contract WatcherCopies` replays them all,
+  with a control at 9 swaps that does fire on ordinary trading.
+- **The copies are live today.** 13 of 13 Vault contracts on the networks Reactive mainnet reads carry the same log in
+  their code, checked on chain ([`site/data/copies-live.json`](site/data/copies-live.json)): Balancer on Ethereum,
+  Base, Arbitrum and Avalanche, and copies run by Sobal (Base), Swaap (Ethereum, Arbitrum, Base, BSC), Aequinox
+  (BSC), Embr (Avalanche), Ducata (Arbitrum) and Gaming DEX (HyperEVM). The mainnet configuration watches the code on
+  all seven networks Reactive mainnet reads, so a copy deployed tomorrow is covered too.
+- **Live on the test networks.** A second watcher ([`deployments/copies/`](deployments/copies)) watches the code on
+  Base Sepolia and Unichain Sepolia. The replayer plays the real BEX and Beets drains from stand-ins that no watcher
+  lists by address. The watcher that lists addresses stays silent; the one that watches the code gets both vaults out:
+
+<!-- copies:start (written by evidence/proof.py from site/data/copies/races/*.json; do not edit by hand) -->
+<!-- copies:end -->
 
 ## Live on Reactive Lasna, Base Sepolia and Unichain Sepolia
 

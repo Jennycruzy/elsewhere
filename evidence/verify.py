@@ -2,7 +2,7 @@
 """Check every number this repository shows against the chains themselves. Python 3 only, no keys, no installs.
 
   python3 evidence/verify.py              # everything
-  python3 evidence/verify.py --only races # one part: deployments, races, controls or incidents
+  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents or copies
 
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
@@ -12,6 +12,11 @@ controls     every live near miss (the drain's shape on too few pools): the tx s
              and no Exited on either vault names it in the blocks the run read
 incidents    every real attack tx in site/data/incidents/*.json exists on mainnet, sent by the attacker, in the
              recorded block, at the recorded time, with the recorded number of logs
+copies       copies of the Balancer V2 Vault run by other teams: each real drain in
+             site/data/incidents/copies-2025-11-03.json is on Sonic or Berachain, from the recorded wallet, at the
+             recorded time, with at least 20 Vault Swap logs on one pool; each contract in site/data/copies-live.json
+             carries the Swap log in its code today; and for each copies live run (site/data/races/copies-*.json),
+             the watcher that lists addresses (deployments/5318007.json) raised no Alarm for that drain
 
 Exit code 0 when every check passes. Public RPCs only; set RPC_<CHAIN> (e.g. RPC_ETHEREUM) to use your own.
 """
@@ -36,7 +41,13 @@ RPCS = {
     8453: ("BASE", ["https://mainnet.base.org", "https://base.drpc.org"]),
     42161: ("ARBITRUM", ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"]),
     10: ("OPTIMISM", ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"]),
+    146: ("SONIC", ["https://rpc.soniclabs.com"]),
+    80094: ("BERACHAIN", ["https://rpc.berachain.com"]),
+    43114: ("AVALANCHE", ["https://avalanche-c-chain-rpc.publicnode.com", "https://api.avax.network/ext/bc/C/rpc"]),
+    56: ("BSC", ["https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org"]),
+    999: ("HYPEREVM", ["https://rpc.hyperliquid.xyz/evm"]),
 }
+VAULT_SWAP = "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b"
 NET_IDS = {"base": 84532, "unichain": 1301}
 
 
@@ -132,23 +143,31 @@ def addresses(obj):
 
 
 def verify_deployments(t):
-    for path in sorted((ROOT / "deployments").glob("*.json")):
+    for path in sorted((ROOT / "deployments").glob("*.json")) + sorted((ROOT / "deployments" / "copies").glob("*.json")):
         dep = json.loads(path.read_text())
         chain_id = int(path.stem)
         found = sorted(set(addresses(dep)))
         for a in found:
             code = rpc(chain_id, "eth_getCode", [a, "latest"], want=False) or "0x"
             t.check(len(code) > 2, f"deployments/{path.name}: no code at {a}")
-        print(f"deployments/{path.name}: {len(found)} addresses checked")
+        print(f"{path.relative_to(ROOT)}: {len(found)} addresses checked")
+
+
+def deployed(sub=""):
+    """(watcher, {network: vault}) of the main deployment, or of deployments/<sub>/."""
+    d = ROOT / "deployments" / sub
+    return (json.loads((d / "5318007.json").read_text())["watcher"].lower(),
+            {n: json.loads((d / f"{c}.json").read_text())["vault"].lower() for n, c in NET_IDS.items()})
 
 
 def verify_races(t):
-    watcher = json.loads((ROOT / "deployments" / "5318007.json").read_text())["watcher"].lower()
-    vaults = {n: json.loads((ROOT / "deployments" / f"{c}.json").read_text())["vault"].lower()
-              for n, c in NET_IDS.items()}
-    for path in sorted((ROOT / "site" / "data" / "races").glob("*.json")):
+    main = [(p, "") for p in sorted((ROOT / "site" / "data" / "races").glob("*.json"))]
+    copies = [(p, "copies") for p in sorted((ROOT / "site" / "data" / "copies" / "races").glob("*.json"))]
+    for path, sub in main + copies:
         if path.stem == "index":
             continue
+        # copies runs belong to the copies set (deployments/copies/): its own watcher and vaults
+        watcher, vaults = deployed(sub)
         rows = json.loads(path.read_text())
         before = len(t.failed)
         for row in rows:
@@ -188,7 +207,7 @@ def verify_races(t):
                 if "ms" in ex:
                     ms = block_ms(cid, int(e["blockNumber"], 16)) - block_ms(origin, row["originBlock"])
                     t.check(ms == ex["ms"], f"{tag}: {name} exit ms {ex['ms']} != {ms}")
-        print(f"site/data/races/{path.name}: {len(rows)} runs, {len(t.failed) - before} failures")
+        print(f"{path.relative_to(ROOT)}: {len(rows)} runs, {len(t.failed) - before} failures")
 
 
 def logs_between(chain_id, address, topic0, frm, to, span):
@@ -260,13 +279,62 @@ def verify_incidents(t):
         print(f"site/data/incidents/{path.name}: {len(events)} transactions, {len(t.failed) - before} failures")
 
 
+def verify_copies(t):
+    inc = json.loads((ROOT / "site" / "data" / "incidents" / "copies-2025-11-03.json").read_text())
+    before = len(t.failed)
+    for f in inc["fires"]:
+        tag = f"copies-2025-11-03.json {f['chain']} {f['tx'][:10]}"
+        r = receipt(t, f["chainId"], f["tx"], tag)
+        if r is None:
+            continue
+        t.check(r["from"].lower() == f["from"], f"{tag}: sender differs")
+        t.check(int(r["blockNumber"], 16) == f["block"], f"{tag}: block differs")
+        t.check(block_time(f["chainId"], f["block"]) == f["timestamp"], f"{tag}: time differs")
+        t.check(f["timestamp"] - inc["ethereumAlarm"] == f["secondsAfterEthereumAlarm"], f"{tag}: gap differs")
+        per_pool = {}
+        for lg in r["logs"]:
+            if lg["topics"] and lg["topics"][0] == VAULT_SWAP and lg["address"].lower() == f["vault"].lower():
+                per_pool[lg["topics"][1]] = per_pool.get(lg["topics"][1], 0) + 1
+        top = max(per_pool.values()) if per_pool else 0
+        t.check(top == f["maxSwapsOnOnePool"] and top >= 20, f"{tag}: {top} swaps on one pool, file says "
+                                                             f"{f['maxSwapsOnOnePool']}")
+    t.check(len({f["from"] for f in inc["fires"]} - {inc["ethereumAttacker"].lower()})
+            == len(inc["sendersOtherThanEthereumAttacker"]), "copies: wallet count differs")
+    print(f"site/data/incidents/copies-2025-11-03.json: {len(inc['fires'])} drains, {len(t.failed) - before} failures")
+
+    before = len(t.failed)
+    live = json.loads((ROOT / "site" / "data" / "copies-live.json").read_text())
+    for v in live["vaults"]:
+        code = (rpc(v["chainId"], "eth_getCode", [v["vault"], "latest"], want=False) or "0x").lower()
+        t.check((VAULT_SWAP[2:] in code) == v["hasSwapLog"], f"copies-live.json {v['team']} {v['chain']}: log differs")
+    print(f"site/data/copies-live.json: {len(live['vaults'])} contracts, {len(t.failed) - before} failures")
+
+    # The watcher that lists addresses saw the same drains and stayed silent.
+    listed, _ = deployed()
+    before = len(t.failed)
+    n = 0
+    head = int(rpc(5318007, "eth_blockNumber", []), 16)
+    for path in sorted((ROOT / "site" / "data" / "copies" / "races").glob("*.json")):
+        if path.stem == "index":
+            continue
+        for row in json.loads(path.read_text()):
+            if not row.get("alarm"):
+                continue
+            b = row["alarm"]["block"]
+            got = logs_between(5318007, listed, ALARM, b - 100, min(b + 300, head), 400)
+            hit = [lg for lg in got if word(lg["data"], 0) == int(row["originTx"], 16)]
+            t.check(not hit, f"{path.name} run {row.get('run')}: the address-listed watcher alarmed too")
+            n += 1
+    print(f"copies live runs: the address-listed watcher silent on {n}, {len(t.failed) - before} failures")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents"])
+    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies"])
     a = ap.parse_args()
     t = Tally()
     parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
-             "incidents": verify_incidents}
+             "incidents": verify_incidents, "copies": verify_copies}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)

@@ -34,6 +34,10 @@ def own_contracts():
         chain = int(path.stem)
         keys = ["watcher"] if chain == 5318007 else OWN_PER_CHAIN
         out += [(chain, k, dep[k]) for k in keys if k in dep]
+    for path in sorted((ROOT / "deployments" / "copies").glob("*.json")):  # the copies set: its watcher and vaults
+        dep = json.loads(path.read_text())
+        key = "watcher" if int(path.stem) == 5318007 else "vault"
+        out.append((int(path.stem), f"copies {key}", dep[key]))
     return out
 
 
@@ -70,6 +74,56 @@ def attacker_gaps():
     return gaps
 
 
+def copies_summary():
+    """Copies of the Balancer V2 Vault run by other teams: the real drains of 3 Nov 2025 and the live copies runs."""
+    inc = load(DATA / "incidents" / "copies-2025-11-03.json")
+    live = load(DATA / "copies-live.json")
+    if not inc:
+        return None
+    runs = []
+    for path in sorted((DATA / "copies" / "races").glob("*.json")):
+        if path.stem != "index":
+            runs += json.loads(path.read_text())
+    done = [r for r in runs if r.get("complete")]
+    loops = sorted(max(e["seconds"] for e in r["exits"].values()) for r in done)
+    return {"realTransactions": inc["transactions"], "realDrains": len(inc["fires"]),
+            "realWallets": len(inc["senders"]), "walletsNotTheEthereumAttacker": len(inc["sendersOtherThanEthereumAttacker"]),
+            "busiestOrdinaryTx": max(inc["busiestOrdinaryTx"].values()),
+            "liveContractsWithTheLog": sum(v["hasSwapLog"] for v in live["vaults"]) if live else None,
+            "liveContractsChecked": len(live["vaults"]) if live else None,
+            "runs": len(runs), "complete": len(done),
+            "fullLoopMedianSeconds": loops[len(loops) // 2] if loops else None,
+            "fullLoopMaxSeconds": loops[-1] if loops else None}
+
+
+def copies_block(s):
+    """The copies live-runs table, from site/data/copies/races/*.json."""
+    net = {"base": "Base Sepolia", "unichain": "Unichain Sepolia"}
+    name = {"bex_berachain": "BEX drain (Berachain, 66 s after Ethereum)",
+            "beets_sonic": "Beets copycat drain (Sonic, 2 h after Ethereum)"}
+    rows = []
+    for path in sorted((DATA / "copies" / "races").glob("*.json")):
+        key = path.stem
+        if key == "index":
+            continue
+        for r in json.loads(path.read_text()):
+            ex = r["exits"]
+            cell = lambda n: f"[{ex[n]['seconds']} s]({EXPLORER[n]}{ex[n]['tx']})" if n in ex else "none"  # noqa: E731
+            rows.append(f"| {name.get(key, key)} | {net[r['on']]} | [`{r['originTx'][:8]}…`]({EXPLORER[r['on']]}"
+                        f"{r['originTx']}) | " + (f"[{r['alarm']['seconds']} s](https://lasna.reactscan.net/tx/"
+                        f"{r['alarm']['tx']})" if r["alarm"] else "none") + f" | {cell('base')} | {cell('unichain')} |")
+    block = ("<!-- copies:start (written by evidence/proof.py from site/data/copies/races/*.json; do not edit by hand) -->\n"
+             "| Real drain played | Played on | Drain tx | Alarm on Lasna | Out on Base Sepolia | Out on Unichain Sepolia |"
+             "\n|---|---|---|---|---|---|\n" + "\n".join(rows) + "\n<!-- copies:end -->")
+    s, n = re.subn(r"<!-- copies:start.*?<!-- copies:end -->", lambda m: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no copies block")
+    return s
+
+
+EXPLORER = {"base": "https://base-sepolia.blockscout.com/tx/", "unichain": "https://unichain-sepolia.blockscout.com/tx/"}
+
+
 def fmt_gap(s):
     return f"{s} s" if s < 120 else f"{round(s / 60)} min"
 
@@ -103,6 +157,7 @@ def main():
         "sourcify": {"verified": sum(m in ("match", "exact_match") for m in matches), "total": len(contracts)},
         "tests": tests,
         "attackerGaps": gaps,
+        "copies": copies_summary(),
     }
     (DATA / "proof.json").write_text(json.dumps(proof, indent=1) + "\n")
     write_readme(proof)
@@ -125,6 +180,16 @@ def write_readme(p):
                     f"no alarm, no exit |")
     rows.append(f"| Real attacks replayed from the attacker's own logs | **{len(gaps)}**; the attacker needed "
                 f"**{fmt_gap(gaps[0]['seconds'])} to {fmt_gap(gaps[-1]['seconds'])}** to reach the next chain |")
+    c = p.get("copies")
+    if c:
+        rows.append(f"| Copies of the same code run by other teams, 3 Nov 2025 | **{c['realDrains']} of "
+                    f"{c['realDrains']}** real drains caught by the rule, **0** of the other "
+                    f"{c['realTransactions'] - c['realDrains']:,} transactions; {c['walletsNotTheEthereumAttacker']} "
+                    f"of the {c['realWallets']} drain wallets were not the Ethereum attacker |")
+        if c["runs"]:
+            rows.append(f"| Live runs on a copy no watcher lists | **{c['complete']} of {c['runs']}** complete; out on "
+                        f"both networks in **{c['fullLoopMedianSeconds']} s** at the median, "
+                        f"**{c['fullLoopMaxSeconds']} s** at the slowest |")
     if v:
         rows.append(f"| On-chain checks by `evidence/verify.py`, no keys needed | **{v['passed']:,} passed, "
                     f"{v['failed']} failed** ({v['checkedAt'][:10]}) |")
@@ -137,6 +202,7 @@ def write_readme(p):
     if n != 1:
         raise SystemExit("README.md has no proof block")
     s = loops_block(s, load(DATA / "summary.json"))
+    s = copies_block(s)
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)
