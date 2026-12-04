@@ -72,6 +72,9 @@ contract ElsewhereWatcher is AbstractReactive {
 
     /// @dev keccak(chainId, emitter) => familyId. Emitter is a pool (CL) or a Balancer Vault.
     mapping(bytes32 => uint256) public familyOfEmitter;
+    /// @dev chainId => Vault family that watches every contract on that chain emitting the Balancer V2 Vault `Swap`
+    /// log: Balancer itself and every copy of its code, listed or not (see `watchCode`).
+    mapping(uint256 chainId => uint256 familyId) public codeFamilyOn;
     /// @dev keccak(familyId, chainId, vault) => registered. One vault can hold pools of several families.
     mapping(bytes32 => bool) internal _inFamily;
     /// @dev keccak(chainId, vault) => already subscribed to its Exited events.
@@ -103,6 +106,7 @@ contract ElsewhereWatcher is AbstractReactive {
         uint256 indexed familyId, uint16 minPools, uint16 minSwaps, uint16 minVaultSwaps, uint32 cooldown, uint64 gas
     );
     event EmitterWatched(uint256 indexed familyId, uint256 indexed chainId, address indexed emitter);
+    event CodeWatched(uint256 indexed familyId, uint256 indexed chainId, uint256 topic0);
     event VaultAdded(uint256 indexed familyId, uint256 indexed chainId, address indexed vault);
     event Alarm(
         uint256 indexed incident,
@@ -203,6 +207,19 @@ contract ElsewhereWatcher is AbstractReactive {
         emit EmitterWatched(familyId, chainId, emitter);
     }
 
+    /// @notice Watch the code, not one address: subscribe to the Balancer V2 Vault `Swap` log from every contract on
+    /// `chainId`. Copies of the Vault run by other teams emit the same log, and on 3 Nov 2025 copies on Sonic and
+    /// Berachain were drained by other wallets 66 s to two hours after Ethereum. Each emitter, poolId and transaction
+    /// is still counted on its own, so one busy copy cannot add up with another.
+    function watchCode(uint256 familyId, uint256 chainId) external onlyOwner {
+        Family storage f = _family(familyId);
+        if (f.kind != KIND_VAULT || chainId == 0) revert InvalidParams();
+        if (codeFamilyOn[chainId] != 0) revert AlreadyWatched();
+        codeFamilyOn[chainId] = familyId;
+        SYSTEM.subscribe(chainId, address(0), VAULT_SWAP, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
+        emit CodeWatched(familyId, chainId, VAULT_SWAP);
+    }
+
     /// @notice Register an ELSEWHERE vault that holds this family's liquidity on `chainId`.
     function addVault(uint256 familyId, uint256 chainId, address vault) external onlyOwner {
         _family(familyId);
@@ -279,6 +296,7 @@ contract ElsewhereWatcher is AbstractReactive {
             return;
         }
         uint256 familyId = familyOfEmitter[_key(log.chainId, log.contractAddress)];
+        if (familyId == 0 && t0 == VAULT_SWAP) familyId = codeFamilyOn[log.chainId];
         if (familyId == 0) return;
         Family storage f = _families[familyId];
         if (!f.active) return;

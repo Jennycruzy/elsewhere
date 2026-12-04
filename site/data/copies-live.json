@@ -1,0 +1,110 @@
+{
+ "checkedAt": "2026-12-04 14:37 UTC",
+ "topic0": "0x2170c741c41531aec20e7c107c24eecfdd15e69c9bb0a8dd37b1840b9e0b207b",
+ "vaults": [
+  {
+   "team": "Balancer V2",
+   "chain": "Ethereum",
+   "chainId": 1,
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Balancer V2",
+   "chain": "Base",
+   "chainId": 8453,
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Balancer V2",
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Balancer V2",
+   "chain": "Avalanche",
+   "chainId": 43114,
+   "vault": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Sobal",
+   "chain": "Base",
+   "chainId": 8453,
+   "vault": "0x7122e35ceC2eED4A989D9b0A71998534A203972C",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Swaap V2",
+   "chain": "Ethereum",
+   "chainId": 1,
+   "vault": "0xd315a9c38ec871068fec378e4ce78af528c76293",
+   "codeBytes": 24563,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Swaap V2",
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "vault": "0xd315a9c38ec871068fec378e4ce78af528c76293",
+   "codeBytes": 24563,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Swaap V2",
+   "chain": "Base",
+   "chainId": 8453,
+   "vault": "0x03c01acae3d0173a93d819efdc832c7c4f153b06",
+   "codeBytes": 24563,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Swaap V2",
+   "chain": "BSC",
+   "chainId": 56,
+   "vault": "0x03c01acae3d0173a93d819efdc832c7c4f153b06",
+   "codeBytes": 24563,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Aequinox",
+   "chain": "BSC",
+   "chainId": 56,
+   "vault": "0xee1c8dbfbf958484c6a4571f5fb7b99b74a54aa7",
+   "codeBytes": 24207,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Embr",
+   "chain": "Avalanche",
+   "chainId": 43114,
+   "vault": "0xad68ea482860cd7077a5d0684313dd3a9bc70fbb",
+   "codeBytes": 24512,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Ducata",
+   "chain": "Arbitrum",
+   "chainId": 42161,
+   "vault": "0x25898DEe0634106C2FcBB51B3DB5b14aA1c238a4",
+   "codeBytes": 21354,
+   "hasSwapLog": true
+  },
+  {
+   "team": "Gaming DEX",
+   "chain": "HyperEVM",
+   "chainId": 999,
+   "vault": "0x2c0b37305F77309D0BD04fa75848DA2cBb5C4B90",
+   "codeBytes": 24323,
+   "hasSwapLog": true
+  }
+ ]
+}

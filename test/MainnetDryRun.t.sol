@@ -65,16 +65,16 @@ contract MainnetDryRunTest is Test {
         );
     }
 
-    function test_watcher_watchesBalancerOnThreeChains_andKnowsBothVaults() public {
+    function test_watcher_watchesBalancerCodeOnSevenChains_andKnowsBothVaults() public {
         vm.selectFork(rn);
         assertEq(watcher.familyCount(), 1);
         ElsewhereWatcher.Family memory f = watcher.family(1);
         assertEq(f.kind, watcher.KIND_VAULT());
         assertEq(f.minVaultSwaps, 20);
         assertEq(f.callbackGas, 1_000_000);
-        uint256[3] memory origins = [uint256(1), 8453, 42161];
-        for (uint256 i; i < 3; ++i) {
-            assertEq(watcher.familyOfEmitter(keccak256(abi.encode(origins[i], BAL))), 1);
+        uint256[7] memory origins = [uint256(1), 8453, 42161, 43114, 56, 999, 130];
+        for (uint256 i; i < 7; ++i) {
+            assertEq(watcher.codeFamilyOn(origins[i]), 1);
         }
         assertTrue(watcher.isVault(1, 8453, baseVault));
         assertTrue(watcher.isVault(1, 42161, arbVault));
@@ -139,6 +139,25 @@ contract MainnetDryRunTest is Test {
         assertEq(watcher.incidentCount(), 1);
         assertEq(n, 2);
         assertTrue(toBase && toArb);
+    }
+
+    /// @notice A copy of the Vault run by another team, on a chain where we hold nothing: Embr on Avalanche.
+    function test_drainOnACopyElsewhere_asksBothVaultsToExit() public {
+        vm.selectFork(rn);
+        address embr = 0xad68ea482860cd7077a5D0684313dD3a9BC70fbB;
+        uint256 txHash = uint256(keccak256("a drain on a copy"));
+        for (uint256 i; i < 20; ++i) {
+            IReactive.LogRecord memory r;
+            r.chainId = 43114;
+            r.contractAddress = embr;
+            r.topic0 = watcher.VAULT_SWAP();
+            r.topic1 = uint256(keccak256("a copy's pool"));
+            r.txHash = txHash;
+            r.logIndex = i;
+            vm.prank(SYSTEM);
+            watcher.react(r);
+        }
+        assertEq(watcher.incidentCount(), 1);
     }
 
     function test_nineteenSwaps_isAnOrdinaryTransaction() public {
