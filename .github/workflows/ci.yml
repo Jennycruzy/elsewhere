@@ -17,7 +17,7 @@ jobs:
           version: v1.10.1
       - name: Build
         run: forge build --sizes
-      - name: Test (unit, real-attack fixtures, Base Sepolia fork)
+      - name: Test (unit, real-attack fixtures, Base Sepolia fork, Balancer on Base and Arbitrum mainnet forks)
         run: forge test -vv
 
   evidence:

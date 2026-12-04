@@ -21,6 +21,8 @@ runs = 256
 base_sepolia = "https://sepolia.base.org"
 unichain_sepolia = "https://sepolia.unichain.org"
 lasna = "https://lasna-rpc.rnk.dev/"
+base = "https://base-rpc.publicnode.com"
+arbitrum = "https://arb1.arbitrum.io/rpc"
 
 [fmt]
 bracket_spacing = true
