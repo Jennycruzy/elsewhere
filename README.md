@@ -27,7 +27,7 @@ the first drain is its signal to leave everywhere else.
 $12,076 of their Balancer positions through the real 3 Nov 2025 drain. The same positions held plainly were left
 with half a cent.** [Two depositors, one real attack](#two-depositors-one-real-attack).
 
-**[Site](https://elsewhere-site-ochre.vercel.app/)** · **[Set off a drain](https://elsewhere-site-ochre.vercel.app/app/drain/)** · [Live status](https://elsewhere-site-ochre.vercel.app/app/) ·
+**[Demo video](https://youtu.be/RlKC_P6KBiw)** · **[Site](https://elsewhere-site-ochre.vercel.app/)** · **[Set off a drain](https://elsewhere-site-ochre.vercel.app/app/drain/)** · [Live status](https://elsewhere-site-ochre.vercel.app/app/) ·
 [Try it with your wallet](https://elsewhere-site-ochre.vercel.app/app/vault/) · [Check every number](docs/verify.md)
 
 ### What only ELSEWHERE does
