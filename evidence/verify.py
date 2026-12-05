@@ -2,7 +2,7 @@
 """Check every number this repository shows against the chains themselves. Python 3 only, no keys, no installs.
 
   python3 evidence/verify.py              # everything
-  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents, copies, curve, mainnet or in_reach
+  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents, copies, curve, mainnet, in_reach or twin
 
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
@@ -29,6 +29,10 @@ mainnet      the mainnet deployment in site/data/mainnet-live.json: the watcher'
 in_reach     every block of drains after the first alarm in site/data/in-reach.json: each tx succeeded in that block,
              at the recorded time, and the victims' balances just before and just after the block (CrossCurve: the
              tokens paid to the sender), read again, give the recorded amount of every token taken
+twin         the two-depositor replay in site/data/twin/base.json: each of the 13 Base drains test/TwinBaseFork.t.sol
+             re-executes succeeded on Base in chain order (the first three from the attacker), 88 s after the
+             Ethereum alarm block; each pool's real balances after the drain equal the ones the test asserts, under
+             0.01% of what it held; each side's total is the sum of its pools
 
 Exit code 0 when every check passes. Public RPCs only; set RPC_<CHAIN> (e.g. RPC_ETHEREUM) to use your own.
 """
@@ -51,7 +55,7 @@ RPCS = {
     5318007: ("LASNA", ["https://lasna-rpc.rnk.dev/"]),
     1597: ("REACTIVE", ["https://mainnet-rpc.rnk.dev/"]),
     1: ("ETHEREUM", ["https://ethereum-rpc.publicnode.com", "https://eth.drpc.org", "https://rpc.mevblocker.io"]),
-    8453: ("BASE", ["https://mainnet.base.org", "https://base.drpc.org"]),
+    8453: ("BASE", ["https://mainnet.base.org", "https://base.drpc.org", "https://base-mainnet.public.blastapi.io"]),
     42161: ("ARBITRUM", ["https://arb1.arbitrum.io/rpc", "https://arbitrum-one-rpc.publicnode.com"]),
     10: ("OPTIMISM", ["https://mainnet.optimism.io", "https://optimism-rpc.publicnode.com"]),
     146: ("SONIC", ["https://rpc.soniclabs.com"]),
@@ -493,15 +497,67 @@ def verify_in_reach(t):
     print(f"in reach: {d['drains']} drains in {len(d['rows'])} blocks after the first alarm read again")
 
 
+def verify_twin(t):
+    """The two-depositor replay of the real Base drain: every drain it re-executes is on Base where the test says,
+    the alarm and the drain are at the recorded seconds, the pools held and lost what the test starts and ends from,
+    and the recorded outcome is what the priced amounts add up to. The replay itself is `forge test --match-contract
+    TwinBaseForkTest` (it needs a Base archive RPC)."""
+    import re
+
+    path = ROOT / "site" / "data" / "twin" / "base.json"
+    if not path.exists():
+        return
+    d = json.loads(path.read_text())
+    src = (ROOT / "test" / "TwinBaseFork.t.sol").read_text()
+    drains = re.findall(r"drains\.push\((0x[0-9a-f]{64})\)", src)
+    t.check(len(drains) == d["drainTxs"], "twin: drain count differs from the test")
+    blocks = []
+    for i, tx in enumerate(drains):
+        rec = receipt(t, 8453, tx, "twin")
+        if rec is None:
+            continue
+        t.check(rec["status"] == "0x1", f"twin: drain {tx} did not succeed on Base")
+        blocks.append(int(rec["blockNumber"], 16))
+        if i < 3:
+            t.check(rec["from"].lower() == d["attacker"], f"twin: drain {tx} not sent by the attacker")
+    t.check(blocks == sorted(blocks) and blocks[0] == d["forkBlock"] and blocks[-1] <= d["forkBlock"] + 3,
+            "twin: drains not in chain order in blocks 37683374-37683377")
+    t.check(drains[0] == d["forkedBefore"], "twin: the fork is not at the first drain")
+    t.check(block_time(8453, d["forkBlock"]) - block_time(1, 23717397) == d["secondsAlarmToDrain"],
+            "twin: seconds from the Ethereum alarm to the Base drain differ")
+    # the pools the test ends on: what Base recorded after the last drain, against what they held before
+    after = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(
+        r"_assertBalances\((\d), start\[\d\], \[uint256\((\d+)\), (\d+)\]\)", src)}
+    for i, p in enumerate(d["before"]["pools"]):
+        pid = p["poolId"]
+        call = {"to": "0xBA12222222228d8Ba445958a75a0704d566BF2C8", "data": "0xf94d4668" + pid[2:]}
+        def bal(block):
+            out = rpc(8453, "eth_call", [call, hex(block)])[2:]
+            n = int(out[64 * 3:64 * 4], 16)  # length of the tokens array (offsets: tokens, balances, lastChange)
+            boff = int(out[64:128], 16) // 32
+            return [int(out[64 * (boff + 1 + k):64 * (boff + 2 + k)], 16) for k in range(n)]
+        pre, post = bal(d["forkBlock"] - 1), bal(d["forkBlock"] + 3)
+        want = after[str(i)]
+        t.check(post[:2] == list(want), f"twin: {p['pool']} balances after the drain differ from the test's")
+        t.check(all(post[k] < pre[k] // 10_000 for k in range(2)), f"twin: {p['pool']} not emptied on chain")
+    for side in ("before", "protected", "plain"):
+        tot = sum(p["usd"] for p in d[side]["pools"])
+        t.check(abs(tot - d[side]["usd"]) < 1e-4, f"twin: {side} total is not the sum of its pools")
+    t.check(d["protected"]["usd"] >= 0.999 * d["before"]["usd"], "twin: protected depositor lost money")
+    t.check(d["plain"]["usd"] <= 0.0001 * d["before"]["usd"], "twin: plain depositor kept more than 0.01%")
+    print(f"twin: {len(drains)} Base drains and 3 pools read again; protected ${d['protected']['usd']:,.2f}, "
+          f"plain ${d['plain']['usd']:,.4f} of ${d['before']['usd']:,.2f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve", "mainnet",
-                                        "in_reach"])
+                                        "in_reach", "twin"])
     a = ap.parse_args()
     t = Tally()
     parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
              "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve, "mainnet": verify_mainnet,
-             "in_reach": verify_in_reach}
+             "in_reach": verify_in_reach, "twin": verify_twin}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)

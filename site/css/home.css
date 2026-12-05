@@ -794,3 +794,8 @@
 #curve-drains td[data-label="Wallet"] {
   white-space: nowrap;
 }
+
+/* two depositors, one real attack: a sub-head inside the attacks section */
+.twin-head {
+  margin-top: clamp(48px, 7vw, 96px);
+}

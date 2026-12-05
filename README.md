@@ -3,7 +3,7 @@
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
 [![Sourcify](https://img.shields.io/badge/Sourcify-26%2F26%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![tests](https://img.shields.io/badge/forge%20tests-131%20passing-1f7a4d)](#run-it-yourself)
+[![tests](https://img.shields.io/badge/forge%20tests-133%20passing-1f7a4d)](#run-it-yourself)
 [![coverage](https://img.shields.io/badge/line%20coverage-89%25-1f7a4d)](docs/slither.md#coverage)
 [![Slither](https://img.shields.io/badge/Slither-0%20high-1f7a4d)](docs/slither.md)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
@@ -14,6 +14,10 @@ chain in seconds, before the attacker gets there.**
 The attacker of KyberSwap Elastic went from Base to Ethereum in 62 seconds. The attacker of Balancer V2 went from
 Ethereum to Base in 88. Nobody pulls their liquidity out by hand that fast. ELSEWHERE watches every chain at once, and
 the first drain is its signal to leave everywhere else.
+
+**Replayed on a Base mainnet fork from the attackers' own transactions: a depositor in ELSEWHERE's vault kept all
+$12,076 of their Balancer positions through the real 3 Nov 2025 drain. The same positions held plainly were left
+with half a cent.** [Two depositors, one real attack](#two-depositors-one-real-attack).
 
 **[Site](https://elsewhere.38-49-216-59.sslip.io/)** · **[Set off a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** · [Live status](https://elsewhere.38-49-216-59.sslip.io/app/) ·
 [Try it with your wallet](https://elsewhere.38-49-216-59.sslip.io/app/vault/) · [Check every number](docs/verify.md)
@@ -34,11 +38,52 @@ the first drain is its signal to leave everywhere else.
   from the attacker's own logs and timed against the attacker's real next move.
 - **Every number below is re-checked on chain** by one script, with no keys and nothing to install.
 
+### What the evidence shows
+
+Each finding links to its data and to the check that re-reads it.
+
+1. **Attackers take 62 seconds to 33 minutes to reach the next chain.** Three real attacks were replayed from the
+   attackers' own logs: KyberSwap Elastic (Base, then Ethereum 62 s later), Balancer V2 (Ethereum, then Base
+   88 s later), CrossCurve (Ethereum, then Arbitrum 1,960 s later). [Why minutes matter](#why-minutes-matter)
+2. **$126.2M was taken after the transaction ELSEWHERE's rule first fires on**, in 166 drain transactions measured
+   block by block from the victims' balances. $92.8M of it was on networks Reactive mainnet reads today.
+   [What was still in reach](#what-was-still-in-reach)
+3. **The vault turns that into money kept.** Two identical depositors went through the real Balancer drain on Base,
+   re-executed on a mainnet fork. The protected one kept $12,076.95 and the plain one was left with $0.0049. The
+   replay leaves the pools exactly as drained on chain. [Two depositors, one real attack](#two-depositors-one-real-attack)
+4. **Address lists miss the drains that come later.** On 3 Nov 2025, copies of the Balancer Vault run by other
+   teams were drained 66 s to 2 h after Ethereum, and 4 of the 5 drain wallets were not the Ethereum attacker. Only
+   a code-wide subscription sees them. [The same code, run by other teams](#the-same-code-run-by-other-teams)
+5. **The rules stay quiet on ordinary days.** There were 0 alarms on ordinary mainnet days for each rule, 0 on
+   35,011 ordinary Curve transactions, 50 of 50 live near misses stayed quiet, and Reactive mainnet has read
+   thousands of real Balancer swaps with 0 alarms. [On mainnet now](#on-mainnet-now)
+6. **Reactive is not the slow leg.** Base, Arbitrum and the two testnets reach Reactive within a second, and
+   Ethereum within 6 s. Every one of 188 live loops exited on both networks within 3 s of the drain.
+   [Each leg, measured](#each-leg-measured)
+7. **Invariant fuzzing found a real bug, and it is fixed.** A dust withdrawal reverted because the position manager
+   refuses to collect zero. It is fixed in `src/ElsewhereVault.sol` with a regression test.
+   [docs/slither.md](docs/slither.md)
+
+### Every Reactive Network feature it uses
+
+| Reactive feature | What ELSEWHERE does with it | Where |
+|---|---|---|
+| Reactive **mainnet** and **Lasna** | The same watcher code runs on both. Mainnet watches real Balancer swaps on 7 networks and Lasna runs the live drains | [On mainnet now](#on-mainnet-now), [Live on Lasna](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia) |
+| **Code-wide subscriptions** (`subscribe` with address 0) | One subscription per chain to the Balancer Vault `Swap` log and to Curve's `AddLiquidity` logs, from every contract that emits them. 7 of the 17 code-wide subscriptions on Reactive mainnet are ELSEWHERE's | `watchCode`, `watchCurveCode` in [`ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol) |
+| **Per-address subscriptions** | Uniswap v3 / KyberSwap-style pools (`Mint`, `Burn`, `Swap`) and tripwire events on a named contract | `watch` |
+| **Stateful `react()`** | Counts each log once however often it is delivered, and keeps per-transaction, per-pool counters across separate deliveries. Three rule types come from real exploits: swap count, CL mint/burn/swap shape, and Curve value per share | `react`, `_onPoolLog`, `_onVaultSwap`, `_onCurveAdd` |
+| **Cross-chain callbacks** (`requestCallbackV_1_0`) | One alarm sends an exit to every vault of the protocol family on every chain, the origin chain included | `_alarm` |
+| **Callback authentication** | Vaults and guards accept `exit` only from the chain's Reactive callback proxy, carrying this watcher's ID | `onlyServiceProvider`, `onlyCallbackSender` in the vaults |
+| **Closing the loop on Reactive** | The watcher subscribes to each vault's own `Exited` event, records `ExitConfirmed` per vault, and emits `Contained` when every vault of the family is out | `addVault`, `_onExited` |
+| **Callback funding** | Vaults prepay their callbacks through the proxy's `depositTo`. `armed()` reports debt and reserve, and anyone can call `coverDebt()` | [`ElsewhereBalancerVault.sol`](src/ElsewhereBalancerVault.sol), [`ElsewhereVault.sol`](src/ElsewhereVault.sol) |
+| **`rnk_getFilters`** | The mainnet check reads the watcher's subscriptions from Reactive's own list | `evidence/mainnet_live.py`, `verify.py --only mainnet` |
+
 ### Measured
 
 <!-- proof:start (written by evidence/proof.py from site/data; do not edit by hand) -->
 | What | Measured |
 |---|---|
+| **Two depositors through the real Balancer drain on Base**, replayed on a mainnet fork from the attackers' own 13 transactions | In ELSEWHERE's vault: **all of it**, $12,076.95 out of a position worth $12,076.59. Held plainly: **$0.0049 left** |
 | Live runs: a drain, the alarm on Lasna, both networks out | **188 of 188** complete; out on both networks in **2,000 ms** at the median, 2,800 ms at p90, **3,000 ms** at the slowest |
 | Near misses: the drain's shape on too few pools | **50 of 50** quiet: no alarm, no exit |
 | Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
@@ -47,9 +92,9 @@ the first drain is its signal to leave everywhere else.
 | Curve pools run by four teams, 30 Jul 2023 | **3 of 3** drains whose log carries value per share caught (it fell 42% or more), the first 5 h 57 min before the last pool fell; 4 wallets |
 | Curve rule on four ordinary months of 2026 | **0** alarms on 35,011 transactions across 101 pools, 651 of them with two or more deposits into one pool; worst ordinary fall 0.01% against a 10% line |
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
-| On-chain checks by `evidence/verify.py`, no keys needed | **4,680 passed, 0 failed** (2026-12-05) |
+| On-chain checks by `evidence/verify.py`, no keys needed | **4,711 passed, 0 failed** (2026-12-05) |
 | Contracts verified on Sourcify | **26 of 26** |
-| Foundry tests | **131 of 131** passing |
+| Foundry tests | **133 of 133** passing |
 <!-- proof:end -->
 
 ### Check it yourself in 90 seconds
@@ -68,7 +113,7 @@ the first drain is its signal to leave everywhere else.
 |---|---|
 | **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
-| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
+| **Usefulness:** a problem real users have | [Two depositors, one real attack](#two-depositors-one-real-attack): through the real Base drain, the vault kept $12,076.95 and plain holding kept $0.0049; [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
 | **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
@@ -122,6 +167,29 @@ attack hit 85 to 121), and the KyberSwap shape appears on at most one pool per t
 The full data, with transaction hashes, is in [`site/data/incidents/`](site/data/incidents).
 
 ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minutes to reach the next chain.
+
+### Two depositors, one real attack
+
+Two people hold the same Balancer positions on Base on the morning of 3 Nov 2025. One holds them through ELSEWHERE,
+the other holds them plainly. The attacker arrives on Base 88 seconds after draining Ethereum.
+
+<!-- twin:start (written by evidence/proof.py from site/data/twin/base.json; do not edit by hand) -->
+| Base pool the attacker drained | Each depositor's position before | In ELSEWHERE's vault, after | Held plainly, after |
+|---|---|---|---|
+| rETH/WETH | $11,848.96 | **$11,849.31** | **$0.0020** |
+| weETH/WETH | $208.44 | **$208.44** | **$0.0003** |
+| cbETH/WETH | $19.19 | **$19.19** | **$0.0026** |
+| **All three** | **$12,076.59** | **$12,076.95** | **$0.0049** |
+
+Base mainnet forked at the state just before the attacker's first Base transaction ([`0x29135f91…`](https://basescan.org/tx/0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5), block 37,683,374, 2025-11-03 07:48:15 UTC, 88 s after the rule first fires on Ethereum). Both depositors join the same three pools with the same WETH (1% of each pool's WETH) through Balancer's own `joinPool`. The vault's exit arrives through Base's real Reactive callback proxy. Then all 13 Balancer drains on Base from 07:48:15 to 07:48:21, the attacker's and three copycats', run again from their own transaction hashes (`vm.transact`). Priced at DefiLlama's rate for that second. (The vault's depositor joined first and got slightly more pool tokens for the same WETH, 0.003% in value: hence a few cents above the "before" column, which is the plain depositor's.)
+
+The replay is the real attack: with no depositors added, it leaves all three pools with the balances Base itself recorded after the drain, to 0.01% of each pool ([`test_replay_matchesTheChain`](test/TwinBaseFork.t.sol)). `python3 evidence/verify.py --only twin` re-reads every drain hash, both timestamps and the pools' real balances from public RPCs.
+<!-- twin:end -->
+
+The vault exits at the fork point, a moment before the drain. On the day, the alarm came 88 s earlier and the live
+loop exits in about 2 s, so the real exit would have landed about 85 s before the attacker reached Base. Ordinary
+trading in those 85 s is not replayed. Run it: `forge test --match-contract TwinBaseForkTest -vv` (needs a Base
+archive RPC; `base_archive` in `foundry.toml`), then `python3 evidence/twin.py --no-run` to price it.
 
 ### What was still in reach
 

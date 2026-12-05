@@ -241,6 +241,53 @@ def reach_block(s):
     return s
 
 
+def twin_summary():
+    """The two-depositor replay of the real Base drain, from site/data/twin/base.json."""
+    d = load(DATA / "twin" / "base.json")
+    if not d:
+        return None
+    return {"beforeUsd": d["before"]["usd"], "protectedUsd": d["protected"]["usd"], "plainUsd": d["plain"]["usd"],
+            "secondsAlarmToDrain": d["secondsAlarmToDrain"], "drainTxs": d["drainTxs"],
+            "pools": [p["pool"] for p in d["before"]["pools"]]}
+
+
+def twin_block(s):
+    """Two depositors through the real Base drain, from site/data/twin/base.json."""
+    d = load(DATA / "twin" / "base.json")
+    if not d:
+        return s
+
+    def usd(x):
+        return f"${x:,.2f}" if x >= 0.01 else f"${x:.4f}"
+    rows = []
+    for b, pr, pl in zip(d["before"]["pools"], d["protected"]["pools"], d["plain"]["pools"]):
+        rows.append(f"| {b['pool']} | {usd(b['usd'])} | **{usd(pr['usd'])}** | **{usd(pl['usd'])}** |")
+    rows.append(f"| **All three** | **{usd(d['before']['usd'])}** | **{usd(d['protected']['usd'])}** | "
+                f"**{usd(d['plain']['usd'])}** |")
+    block = ("<!-- twin:start (written by evidence/proof.py from site/data/twin/base.json; do not edit by hand) -->\n"
+             f"| Base pool the attacker drained | Each depositor's position before | In ELSEWHERE's vault, after | "
+             f"Held plainly, after |\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n"
+             f"Base mainnet forked at the state just before the attacker's first Base transaction "
+             f"([`{d['forkedBefore'][:10]}…`](https://basescan.org/tx/{d['forkedBefore']}), block {d['forkBlock']:,}, "
+             f"{d['firstDrainUtc']} UTC, {d['secondsAlarmToDrain']} s after the rule first fires on Ethereum). "
+             f"Both depositors join the same three pools with the same WETH (1% of each pool's WETH) through "
+             f"Balancer's own `joinPool`. The vault's exit arrives through Base's real Reactive callback proxy. Then "
+             f"all {d['drainTxs']} Balancer drains on Base from 07:48:15 to 07:48:21, the attacker's and three "
+             f"copycats', run again from their own transaction hashes (`vm.transact`). Priced at DefiLlama's rate "
+             f"for that second. (The vault's depositor joined first and got slightly more "
+             f"pool tokens for the same WETH, 0.003% in value: hence a few cents above the \"before\" column, which "
+             f"is the plain depositor's.)\n\n"
+             f"The replay is the real attack: with no depositors added, it leaves all three pools with the balances "
+             f"Base itself recorded after the drain, to 0.01% of each pool "
+             f"([`test_replay_matchesTheChain`](test/TwinBaseFork.t.sol)). `python3 evidence/verify.py --only twin` "
+             f"re-reads every drain hash, both timestamps and the pools' real balances from public RPCs.\n"
+             "<!-- twin:end -->")
+    s, n = re.subn(r"<!-- twin:start.*?<!-- twin:end -->", lambda _: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no twin block")
+    return s
+
+
 def mainnet_block(s):
     """The mainnet table, from site/data/mainnet-live.json."""
     m = load(DATA / "mainnet-live.json")
@@ -322,6 +369,7 @@ def main():
         "attackerGaps": gaps,
         "copies": copies_summary(),
         "curve": curve_summary(),
+        "twin": twin_summary(),
     }
     (DATA / "proof.json").write_text(json.dumps(proof, indent=1) + "\n")
     write_readme(proof)
@@ -333,7 +381,14 @@ def write_readme(p):
     s = path.read_text()
     r, nm, v, sf, t = p["runs"], p["nearMiss"], p["verify"], p["sourcify"], p["tests"]
     gaps = sorted(p["attackerGaps"], key=lambda g: g["seconds"])
-    rows = [
+    rows = []
+    tw = p.get("twin")
+    if tw:
+        rows.append(f"| **Two depositors through the real Balancer drain on Base**, replayed on a mainnet fork from "
+                    f"the attackers' own {tw['drainTxs']} transactions | In ELSEWHERE's vault: **all of it**, "
+                    f"${tw['protectedUsd']:,.2f} out of a position worth ${tw['beforeUsd']:,.2f}. Held plainly: "
+                    f"**${tw['plainUsd']:.4f} left** |")
+    rows += [
         f"| Live runs: a drain, the alarm on Lasna, both networks out | **{r['complete']} of {r['total']}** complete; "
         + (f"out on both networks in **{r['medianMs']:,} ms** at the median, {r['p90Ms']:,} ms at p90, "
          f"**{r['maxMs']:,} ms** at the slowest |" if r.get("medianMs") else
@@ -385,6 +440,7 @@ def write_readme(p):
     s = held_block(s)
     s = mainnet_block(s)
     s = reach_block(s)
+    s = twin_block(s)
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)

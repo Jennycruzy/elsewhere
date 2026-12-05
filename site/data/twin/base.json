@@ -1,0 +1,222 @@
+{
+ "measuredAt": "2026-12-05T08:08:13Z",
+ "what": "two depositors with the same Balancer positions on Base through the real 3 Nov 2025 drain, replayed on a Base mainnet fork from the attackers' own transactions; one in ElsewhereBalancerVault, one holding plainly; USD at DefiLlama's price for the drain's second",
+ "test": "test/TwinBaseFork.t.sol",
+ "network": "Base",
+ "forkedBefore": "0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5",
+ "forkBlock": 37683374,
+ "attacker": "0x506d1f9efe24f0d47853adca907eb8d89ae03207",
+ "drainTxs": 13,
+ "firstAlarmUtc": "2025-11-03 07:46:47",
+ "firstDrainUtc": "2025-11-03 07:48:15",
+ "secondsAlarmToDrain": 88,
+ "wethInPerPool": [
+  3.187891682407699,
+  0.056204338040563455,
+  0.005146444364079911
+ ],
+ "prices": {
+  "weETH": 4006.299609095819,
+  "cbETH": 4105.1126526625485,
+  "WETH": 3710.353902291016,
+  "rETH": 4268.160781524447
+ },
+ "before": {
+  "pools": [
+   {
+    "poolId": "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "pool": "rETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.9491887113657709,
+      "usd": 3521.826039
+     },
+     {
+      "token": "0xB6fe221Fe9EeF5aBa221c348bA20A1Bf5e73624c",
+      "symbol": "rETH",
+      "amount": 1.9509892308457304,
+      "usd": 8327.13572
+     }
+    ],
+    "usd": 11848.961759
+   },
+   {
+    "poolId": "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "pool": "weETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x04C0599Ae5A44757c0af6F9eC3b93da8976c150A",
+      "symbol": "weETH",
+      "amount": 0.028135615226894586,
+      "usd": 112.719704
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.025798818909522108,
+      "usd": 95.722748
+     }
+    ],
+    "usd": 208.442452
+   },
+   {
+    "poolId": "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026",
+    "pool": "cbETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x2Ae3F1Ec7F1F5012CFEab0185bfc7aa3cf0DEc22",
+      "symbol": "cbETH",
+      "amount": 0.004464788734162408,
+      "usd": 18.328461
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.00023142389902275,
+      "usd": 0.858665
+     }
+    ],
+    "usd": 19.187126
+   }
+  ],
+  "usd": 12076.591337
+ },
+ "protected": {
+  "pools": [
+   {
+    "poolId": "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "pool": "rETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.9492167715413511,
+      "usd": 3521.930152
+     },
+     {
+      "token": "0xB6fe221Fe9EeF5aBa221c348bA20A1Bf5e73624c",
+      "symbol": "rETH",
+      "amount": 1.951046906521512,
+      "usd": 8327.381889
+     }
+    ],
+    "usd": 11849.312041
+   },
+   {
+    "poolId": "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "pool": "weETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x04C0599Ae5A44757c0af6F9eC3b93da8976c150A",
+      "symbol": "weETH",
+      "amount": 0.02813586277433764,
+      "usd": 112.720696
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.025799045896975677,
+      "usd": 95.723591
+     }
+    ],
+    "usd": 208.444287
+   },
+   {
+    "poolId": "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026",
+    "pool": "cbETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x2Ae3F1Ec7F1F5012CFEab0185bfc7aa3cf0DEc22",
+      "symbol": "cbETH",
+      "amount": 0.004465814551199879,
+      "usd": 18.332672
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 0.00023147707031318,
+      "usd": 0.858862
+     }
+    ],
+    "usd": 19.191534
+   }
+  ],
+  "usd": 12076.947862
+ },
+ "plain": {
+  "pools": [
+   {
+    "poolId": "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "pool": "rETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 2.65744387987e-07,
+      "usd": 0.000986
+     },
+     {
+      "token": "0xB6fe221Fe9EeF5aBa221c348bA20A1Bf5e73624c",
+      "symbol": "rETH",
+      "amount": 2.32142168304e-07,
+      "usd": 0.000991
+     }
+    ],
+    "usd": 0.001977
+   },
+   {
+    "poolId": "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "pool": "weETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x04C0599Ae5A44757c0af6F9eC3b93da8976c150A",
+      "symbol": "weETH",
+      "amount": 2.04725016e-10,
+      "usd": 1e-06
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 9.3599095629e-08,
+      "usd": 0.000347
+     }
+    ],
+    "usd": 0.000348
+   },
+   {
+    "poolId": "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026",
+    "pool": "cbETH/WETH",
+    "exitSucceeded": true,
+    "tokens": [
+     {
+      "token": "0x2Ae3F1Ec7F1F5012CFEab0185bfc7aa3cf0DEc22",
+      "symbol": "cbETH",
+      "amount": 2.5364982069e-08,
+      "usd": 0.000104
+     },
+     {
+      "token": "0x4200000000000000000000000000000000000006",
+      "symbol": "WETH",
+      "amount": 6.76836701907e-07,
+      "usd": 0.002511
+     }
+    ],
+    "usd": 0.002615
+   }
+  ],
+  "usd": 0.00494
+ },
+ "protectedKeptPct": 100.0,
+ "plainKeptPct": 4.1e-05,
+ "replayMatchesChain": "test_replay_matchesTheChain: with no depositors added, the replay leaves every pool with the balances Base recorded after the drain, to 0.01% of the pool"
+}

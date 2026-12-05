@@ -146,6 +146,22 @@
             <p class="label label-col reveal">Still taken after the first alarm, per incident</p>
             <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="reach-table"></div></div>
           </div>
+          <div class="grid section-head twin-head" id="twin">
+            <p class="label label-col reveal">Two depositors, one real attack</p>
+            <div class="body-col">
+              <h3 class="display h3 reveal" style="--i: 1">Same positions, same morning. One kept everything.</h3>
+              <p class="lede reveal" style="--i: 2">
+                Base mainnet, forked at the second before the Balancer attacker arrived, 88 seconds after draining
+                Ethereum. Two depositors hold the same three pools. One holds them through ELSEWHERE, the other plainly.
+                Then the attackers' own transactions run again, byte for byte.
+              </p>
+            </div>
+          </div>
+          <div class="figures" id="twin-figures"></div>
+          <div class="grid copies-block">
+            <p class="label label-col reveal">Per pool, after the drain</p>
+            <div class="body-col runs-wrap reveal" style="--i: 1"><div class="runs" id="twin-table"></div></div>
+          </div>
         </div>
       </section>
 
@@ -380,6 +396,7 @@ python3 evidence/race.py pattern --on base</pre>
     <script type="module" src="js/curve.js"></script>
     <script type="module" src="js/held.js"></script>
     <script type="module" src="js/reach.js"></script>
+    <script type="module" src="js/twin.js"></script>
     <script type="module" src="js/mainnet.js"></script>
   </body>
 </html>

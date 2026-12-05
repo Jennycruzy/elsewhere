@@ -12,7 +12,7 @@ optimizer_runs = 200
 bytecode_hash = "none"
 ignored_warnings_from = ["lib"]
 ignored_error_codes = ["transient-storage"]
-fs_permissions = [{ access = "read", path = "./test/fixtures" }, { access = "read-write", path = "./deployments" }]
+fs_permissions = [{ access = "read", path = "./test/fixtures" }, { access = "read-write", path = "./deployments" }, { access = "read-write", path = "./site/data/twin" }]
 
 [profile.default.fuzz]
 runs = 256
@@ -23,6 +23,7 @@ unichain_sepolia = "https://sepolia.unichain.org"
 lasna = "https://lasna-rpc.rnk.dev/"
 base = "https://base-rpc.publicnode.com"
 arbitrum = "https://arb1.arbitrum.io/rpc"
+base_archive = "https://base-mainnet.public.blastapi.io"
 
 [fmt]
 bracket_spacing = true
