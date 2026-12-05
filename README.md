@@ -6,6 +6,7 @@
 [![tests](https://img.shields.io/badge/forge%20tests-133%20passing-1f7a4d)](#run-it-yourself)
 [![coverage](https://img.shields.io/badge/line%20coverage-89%25-1f7a4d)](docs/slither.md#coverage)
 [![Slither](https://img.shields.io/badge/Slither-0%20high-1f7a4d)](docs/slither.md)
+[![mainnet](https://img.shields.io/badge/LIVE%20ON%20MAINNET-Reactive%20%C2%B7%20Balancer%20on%207%20chains-e0321c)](#on-mainnet-now)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere-site-ochre.vercel.app/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
@@ -14,6 +15,15 @@ chain in seconds, before the attacker gets there.**
 The attacker of KyberSwap Elastic went from Base to Ethereum in 62 seconds. The attacker of Balancer V2 went from
 Ethereum to Base in 88. Nobody pulls their liquidity out by hand that fast. ELSEWHERE watches every chain at once, and
 the first drain is its signal to leave everywhere else.
+
+> **What it means for your money.** You provide liquidity to the same protocol on Base, Arbitrum and Ethereum. It is
+> drained on Base. Within about two seconds ELSEWHERE has pulled your liquidity in that protocol out on Arbitrum and
+> Ethereum, and whatever is still left on Base, before the attacker reaches the next chain. When they arrive, nothing
+> of yours is there.
+
+**Live on Reactive mainnet now.** The watcher reads every Balancer V2 swap on Ethereum, Base, Arbitrum, Avalanche,
+BSC, HyperEVM and Unichain, with 0 false alarms, and vaults on Base and Arbitrum mainnet hold real Balancer
+positions, armed to leave. [On mainnet now](#on-mainnet-now).
 
 **Replayed on a Base mainnet fork from the attackers' own transactions: a depositor in ELSEWHERE's vault kept all
 $12,076 of their Balancer positions through the real 3 Nov 2025 drain. The same positions held plainly were left
