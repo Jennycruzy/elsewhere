@@ -156,7 +156,7 @@ itself, on real chains:
 | Exit: the Arbitrum vault leaves its Balancer pool | Arbitrum | [`0x063204…9551d31e`](https://arbiscan.io/tx/0x0632041e49b6f60009fc2441dd73f39074dd48f91b80a83dfd211b0e9551d31e) | same second |
 | Both exits confirmed, incident `Contained` | Reactive mainnet | [`0xd5f1ef…8515b`](https://reactscan.net/tx/0xd5f1ef163720da6fba1ec6fd1f3f0c8b66b8783561ed8c00eff49b183da8515b), [`0x5f75f5…9573`](https://reactscan.net/tx/0x5f75f50c65f5be4bbdb38f4429bf467394a564dce998fa3a925480505c4e9573) | 2 Reactive blocks after the alarm |
 
-This is the one alarm the mainnet watcher has raised, and we raised it on purpose. Data:
+This is the one alarm the mainnet watcher has raised, and we raised it on purpose. A vault's pool stays out after an exit, so the Base position then moved into a fresh vault, [`0x2ccc4704…4d22`](https://basescan.org/address/0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22), now armed and added to the watcher ([`script/mainnet/RearmBalancerVault.s.sol`](script/mainnet/RearmBalancerVault.s.sol), [`deployments/mainnet/8453-rearm.json`](deployments/mainnet/8453-rearm.json)). The Arbitrum vault holds its exited tokens. Data:
 [`site/data/mainnet-loop.json`](site/data/mainnet-loop.json).
 
 <!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
