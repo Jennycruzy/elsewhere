@@ -10,7 +10,7 @@ import { IBalancerVault } from "../../src/interfaces/IBalancerV2.sol";
 /// withdraws the exited tokens from OLD_VAULT, joins them back into the same Balancer pool, deploys a new
 /// ElsewhereBalancerVault for the same watcher, lists the pool, prepays callbacks and deposits the pool tokens.
 /// The new vault still has to be added to the watcher on Reactive (`addVault(1, chainId, vault)`).
-/// Env: PRIVATE_KEY, OLD_VAULT, CALLBACK_FUNDING (wei), OUT (file name under deployments/mainnet).
+/// Env: PRIVATE_KEY, OLD_VAULT, CALLBACK_FUNDING (wei), OUT (path under deployments/mainnet, e.g. rearm/8453.json).
 contract RearmBalancerVault is Script {
     IBalancerVault constant BAL = IBalancerVault(0xBA12222222228d8Ba445958a75a0704d566BF2C8);
     uint256 constant FAMILY = 1;

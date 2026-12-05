@@ -156,21 +156,21 @@ itself, on real chains:
 | Exit: the Arbitrum vault leaves its Balancer pool | Arbitrum | [`0x063204…9551d31e`](https://arbiscan.io/tx/0x0632041e49b6f60009fc2441dd73f39074dd48f91b80a83dfd211b0e9551d31e) | same second |
 | Both exits confirmed, incident `Contained` | Reactive mainnet | [`0xd5f1ef…8515b`](https://reactscan.net/tx/0xd5f1ef163720da6fba1ec6fd1f3f0c8b66b8783561ed8c00eff49b183da8515b), [`0x5f75f5…9573`](https://reactscan.net/tx/0x5f75f50c65f5be4bbdb38f4429bf467394a564dce998fa3a925480505c4e9573) | 2 Reactive blocks after the alarm |
 
-This is the one alarm the mainnet watcher has raised, and we raised it on purpose. A vault's pool stays out after an exit, so the Base position then moved into a fresh vault, [`0x2ccc4704…4d22`](https://basescan.org/address/0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22), now armed and added to the watcher ([`script/mainnet/RearmBalancerVault.s.sol`](script/mainnet/RearmBalancerVault.s.sol), [`deployments/mainnet/8453-rearm.json`](deployments/mainnet/8453-rearm.json)). The Arbitrum vault holds its exited tokens. Data:
+This is the one alarm the mainnet watcher has raised, and we raised it on purpose. A vault's pool stays out after an exit, so the Base position then moved into a fresh vault, [`0x2ccc4704…4d22`](https://basescan.org/address/0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22), now armed and added to the watcher ([`script/mainnet/RearmBalancerVault.s.sol`](script/mainnet/RearmBalancerVault.s.sol), [`deployments/mainnet/rearm/8453.json`](deployments/mainnet/rearm/8453.json)). The Arbitrum vault holds its exited tokens. Data:
 [`site/data/mainnet-loop.json`](site/data/mainnet-loop.json).
 
 <!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
-Read from the chains at 2026-12-05 11:01:12 UTC, 13.7 hours after it started watching:
+Read from the chains at 2026-12-05 19:59:20 UTC, 22.7 hours after it started watching:
 
-- **5,075 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
+- **8,783 real Balancer swaps read, 0 false alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121). Its one alarm is our own [test transaction](#a-real-loop-on-mainnet).
 - **7 of the 17 code-wide subscriptions on all of Reactive mainnet are this watcher's**, one per network, in Reactive's own subscription list. No other contract there reads the Balancer Vault's swaps.
-- **158.86 REACT a day** (about $0.27) to watch seven networks, measured from the watcher's own prepaid balance; 11.0 days prepaid.
+- **164.78 REACT a day** (about $0.27) to watch seven networks, measured from the watcher's own prepaid balance; 10.2 days prepaid.
 
 | Contract | Network | Address | Now |
 |---|---|---|---|
-| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,749.4 REACT prepaid, no debt |
-| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.0003 WETH + 14.86 OLAS in Balancer; 0 exits |
-| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.3e-06 WBTC + 0.00014 WETH + 0.19 USDC in Balancer; 0 exits |
+| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,684.4 REACT prepaid, no debt |
+| ElsewhereBalancerVault | Base | [`0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22`](https://basescan.org/address/0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22) | armed; holds 0.0003 WETH + 14.44 OLAS in Balancer; 0 exits |
+| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | left its pool in the [mainnet loop](#a-real-loop-on-mainnet); tokens held in the vault |
 <!-- mainnet:end -->
 
 `python3 evidence/mainnet_live.py` reads all of it again from the chains: the watcher's subscriptions from Reactive's

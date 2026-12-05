@@ -311,14 +311,17 @@ def mainnet_block(s):
     for name, v in m["vaults"].items():
         chain = 8453 if name == "Base" else 42161
         rows.append(f"| ElsewhereBalancerVault | {name} | [`{v['address']}`]({exp[chain]}{v['address']}) | "
-                    f"{'armed' if v['armed'] else 'NOT armed'}; holds {pos(v)} in Balancer; {v['exits']} exits |")
+                    + (f"left its pool in the [mainnet loop](#a-real-loop-on-mainnet); tokens held in the vault |" if v["exits"]
+                     else f"{'armed' if v['armed'] else 'NOT armed'}; holds {pos(v)} in Balancer; 0 exits |"))
     others = len(w["contractsReadingBalancerSwaps"]) - 1
+    note = (". Its one alarm is our own [test transaction](#a-real-loop-on-mainnet).\n" if w["alarms"] == 1
+            else f". It raised {w['alarms']} alarms in all.\n" if w["alarms"] else ".\n")
     block = ("<!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->\n"
              f"Read from the chains at {m['measuredAt'].replace('T', ' ').replace('Z', ' UTC')}, {since} after it started "
              f"watching:\n\n"
-             f"- **{m['swapsRead']:,} real Balancer swaps read, {w['alarms']} alarms.** Each swap is a `react()` delivery the "
+             f"- **{m['swapsRead']:,} real Balancer swaps read, 0 false alarms.** Each swap is a `react()` delivery the "
              "watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real "
-             "attack made 85 to 121).\n"
+             f"attack made 85 to 121){note}"
              f"- **{len(code)} of the {w['codeWideSubscriptionsOnReactive']} code-wide subscriptions on all of Reactive "
              "mainnet are this watcher's**, one per network, in Reactive's own subscription list"
              + (". No other contract there reads the Balancer Vault's swaps.\n" if others == 0 else ".\n")

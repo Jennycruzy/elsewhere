@@ -1,7 +1,7 @@
 {
- "measuredAt": "2026-12-05T11:01:12Z",
+ "measuredAt": "2026-12-05T19:59:20Z",
  "watchingSince": "2026-12-04T21:19:36Z",
- "hoursWatching": 13.69,
+ "hoursWatching": 22.66,
  "watcher": {
   "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
   "chainId": 1597,
@@ -50,6 +50,11 @@
     "chainId": 42161,
     "contract": "0x168cc99cfeed09619843d8ad7d100bb1a3556a8e",
     "topic0": "0x4ff94b654c8e442c1e10506fd57b6f0b98974ddb5473704be01fb8c0d55e3cc3"
+   },
+   {
+    "chainId": 8453,
+    "contract": "0x2ccc4704372ac64204b4aaac77ab85dd27fc4d22",
+    "topic0": "0x4ff94b654c8e442c1e10506fd57b6f0b98974ddb5473704be01fb8c0d55e3cc3"
    }
   ],
   "codeWideSubscriptionsOnReactive": 17,
@@ -58,66 +63,66 @@
    "0x168cc99cfeed09619843d8ad7d100bb1a3556a8e"
   ],
   "prepaidREACT": 1840.0,
-  "reserveREACT": 1749.3608,
+  "reserveREACT": 1684.4037,
   "debtREACT": 0.0,
-  "spentREACT": 90.6392,
-  "reactPerDay": 158.86,
-  "daysLeft": 11.0,
-  "alarms": 0
+  "spentREACT": 155.5963,
+  "reactPerDay": 164.78,
+  "daysLeft": 10.2,
+  "alarms": 1
  },
- "reactUsd": 0.00167559,
+ "reactUsd": 0.00161343,
  "read": {
   "Ethereum": {
    "fromBlock": 26559440,
-   "toBlock": 26563539,
-   "swaps": 990
+   "toBlock": 26566223,
+   "swaps": 1753
   },
   "Base": {
    "fromBlock": 66144002,
-   "toBlock": 66390499,
-   "swaps": 863
+   "toBlock": 66551943,
+   "swaps": 1638
   },
   "Arbitrum": {
    "fromBlock": 530227605,
-   "toBlock": 530421974,
-   "swaps": 2887
+   "toBlock": 530551070,
+   "swaps": 4848
   },
   "Avalanche": {
    "fromBlock": 102224065,
-   "toBlock": 102281593,
-   "swaps": 94
+   "toBlock": 102320378,
+   "swaps": 150
   },
   "BSC": {
    "fromBlock": 137449886,
-   "toBlock": 137559402,
-   "swaps": 227
+   "toBlock": 137631153,
+   "swaps": 362
   },
   "HyperEVM": {
    "fromBlock": 53031474,
-   "toBlock": 53081558,
-   "swaps": 14
+   "toBlock": 53114414,
+   "swaps": 32
   }
  },
- "swapsRead": 5075,
+ "swapsRead": 8783,
  "vaults": {
   "Base": {
-   "address": "0x91Ef92488fe91dAD65661E04575ed073AE805258",
+   "address": "0x2ccc4704372ac64204B4AAac77AB85DD27Fc4d22",
    "armed": true,
-   "callbackReserveETH": 0.0003,
+   "callbackReserveETH": 3e-05,
    "debtETH": 0.0,
    "poolId": "0x2da6e67c45af2aaa539294d9fa27ea50ce4e2c5f0002000000000000000001a3",
    "pool": "0x2da6e67C45aF2aaA539294D9FA27ea50CE4e2C5f",
-   "poolTokens": 0.12762019163806268,
+   "poolTokens": 0.12634343467445483,
    "share": [
     {
      "token": "0x4200000000000000000000000000000000000006",
      "symbol": "WETH",
-     "amount": 0.0002977528055767604
+     "amount": 0.0003004909094138015
     },
     {
      "token": "0x54330d28ca3357f294334bdc454a032e7f353416",
      "symbol": "OLAS",
-     "amount": 14.85677157615464
+     "amount": 14.43659579711066
     }
    ],
    "exits": 0
@@ -125,29 +130,29 @@
   "Arbitrum": {
    "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
    "armed": true,
-   "callbackReserveETH": 0.0002,
+   "callbackReserveETH": 0.000186695669455,
    "debtETH": 0.0,
    "poolId": "0x64541216bafffeec8ea535bb71fbc927831d0595000100000000000000000002",
    "pool": "0x64541216bAFFFEec8ea535BB71Fbc927831d0595",
-   "poolTokens": 0.0011995618967939,
+   "poolTokens": 0.0,
    "share": [
     {
      "token": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
      "symbol": "WBTC",
-     "amount": 4.3173102469854985e-06
+     "amount": 0.0
     },
     {
      "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
      "symbol": "WETH",
-     "amount": 0.0001352521607347389
+     "amount": 0.0
     },
     {
      "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
      "symbol": "USDC",
-     "amount": 0.18859116600357276
+     "amount": 0.0
     }
    ],
-   "exits": 0
+   "exits": 1
   }
  }
 }
