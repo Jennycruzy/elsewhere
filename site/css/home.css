@@ -544,6 +544,13 @@
   color: var(--ink-soft);
 }
 
+.figure .big small.under {
+  display: block;
+  margin: 8px 0 0;
+  white-space: normal;
+  font-size: 0.3em;
+}
+
 .figure p.prose {
   font-size: 15px;
 }

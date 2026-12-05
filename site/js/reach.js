@@ -17,14 +17,19 @@ const d = await loadJSON("data/in-reach.json").catch(() => null);
 if (d) {
   const nets = [...new Set(d.rows.map((r) => r.chain))];
   const last = Math.max(...d.rows.map((r) => r.secondsAfterFirstAlarm));
+  const late = d.rows.filter((r) => r.secondsAfterFirstAlarm > 60).reduce((a, r) => a + r.usd, 0);
   const figures = [
     {
-      big: `${usd(d.usd)}<small>taken after the first alarm</small>`,
-      text: `In ${d.drains} drain transactions after the one ELSEWHERE's rule fires on, across ${nets.length} networks, up to ${(last / 3600).toFixed(1)} hours later. Measured transaction by transaction from the victims' own balances just before and just after, priced at that minute. A token with no price counts as nothing, so this is a floor.`,
+      big: `${usd(d.usd)}<small class="under">taken after the first alarm</small>`,
+      text: `In ${d.drains} drain transactions after the one ELSEWHERE's rule fires on, across ${nets.length} networks, up to ${(last / 3600).toFixed(1)} hours later. Measured block by block from the victims' own balances just before and just after, priced at that minute. A token with no price counts as nothing, so this is a floor.`,
     },
     {
-      big: `${usd(d.usdOnNetworksReactiveServes)}<small>on networks Reactive mainnet reads</small>`,
-      text: "Of that, the part taken on Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM or Unichain: networks where the watcher on Reactive mainnet sees the first drain and the exit can land.",
+      big: `${usd(late)}<small class="under">a minute or more after it</small>`,
+      text: "Every live exit has landed within 3 seconds of its drain. All but a sliver of what was taken left the victims after the moment ELSEWHERE would already have been out.",
+    },
+    {
+      big: `${usd(d.usdOnNetworksReactiveServes)}<small class="under">on networks Reactive mainnet reads</small>`,
+      text: "The part taken on Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM or Unichain: networks where the watcher on Reactive mainnet sees the first drain and the exit can land.",
     },
   ];
   const box = $("#reach-figures");
@@ -39,7 +44,8 @@ if (d) {
     .map(([k, v]) => {
       const rs = d.rows.filter((r) => r.incident === k);
       const ns = [...new Set(rs.map((r) => r.chain))].join(", ");
-      return `<tr><td class="what">${NAME[k] || k}</td><td data-label="Drains after the alarm">${rs.length} on ${ns}</td><td data-label="Taken">${usd(v)}</td></tr>`;
+      const n = rs.reduce((a, r) => a + r.txs.length, 0);
+      return `<tr><td class="what">${NAME[k] || k}</td><td data-label="Drains after the alarm">${n} on ${ns}</td><td data-label="Taken">${usd(v)}</td></tr>`;
     });
   $("#reach-table").innerHTML = `<table><thead><tr><th>Incident</th><th>Drains after the alarm</th><th>Taken</th></tr></thead><tbody>${rows.join("")}</tbody></table>
     <p class="mono near-note">Read from the chains at ${d.measuredAt.replace("T", " ").replace("Z", " UTC")} by <code>evidence/in_reach.py</code>.</p>`;
