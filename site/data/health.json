@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-05T07:40:19Z",
+  "checkedAt": "2026-12-05T11:01:13Z",
   "watcher": {
     "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
-    "reserveREACT": 10.1160145,
+    "reserveREACT": 9.5929811,
     "debtREACT": 0.0,
     "paused": false,
     "families": 4,
-    "drainCyclesLeft": 30,
+    "drainCyclesLeft": 28,
     "familyChecks": [
       {
         "family": 1,
@@ -38,7 +38,7 @@
     "base": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.018665285993889957,
+      "reserveETH": 0.018656194223289957,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [
@@ -95,7 +95,7 @@
     "unichain": {
       "address": "0x2589cD065Ff855EA88ceFB516Ff36e174fBdd43f",
       "armed": true,
-      "reserveETH": 0.011675028969,
+      "reserveETH": 0.01167312990975,
       "debtETH": 0.0,
       "minReserveETH": 0.001,
       "poolsOut": [

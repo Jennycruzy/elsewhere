@@ -1,7 +1,7 @@
 {
- "measuredAt": "2026-12-05T07:30:55Z",
+ "measuredAt": "2026-12-05T11:01:12Z",
  "watchingSince": "2026-12-04T21:19:36Z",
- "hoursWatching": 10.19,
+ "hoursWatching": 13.69,
  "watcher": {
   "address": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E",
   "chainId": 1597,
@@ -58,47 +58,47 @@
    "0x168cc99cfeed09619843d8ad7d100bb1a3556a8e"
   ],
   "prepaidREACT": 1840.0,
-  "reserveREACT": 1771.5455,
+  "reserveREACT": 1749.3608,
   "debtREACT": 0.0,
-  "spentREACT": 68.4545,
-  "reactPerDay": 161.25,
+  "spentREACT": 90.6392,
+  "reactPerDay": 158.86,
   "daysLeft": 11.0,
   "alarms": 0
  },
- "reactUsd": 0.00175443,
+ "reactUsd": 0.00167559,
  "read": {
   "Ethereum": {
    "fromBlock": 26559440,
-   "toBlock": 26562489,
-   "swaps": 668
+   "toBlock": 26563539,
+   "swaps": 990
   },
   "Base": {
    "fromBlock": 66144002,
-   "toBlock": 66327412,
-   "swaps": 704
+   "toBlock": 66390499,
+   "swaps": 863
   },
   "Arbitrum": {
    "fromBlock": 530227605,
-   "toBlock": 530372982,
-   "swaps": 2187
+   "toBlock": 530421974,
+   "swaps": 2887
   },
   "Avalanche": {
    "fromBlock": 102224065,
-   "toBlock": 102267151,
-   "swaps": 88
+   "toBlock": 102281593,
+   "swaps": 94
   },
   "BSC": {
    "fromBlock": 137449886,
-   "toBlock": 137531376,
-   "swaps": 173
+   "toBlock": 137559402,
+   "swaps": 227
   },
   "HyperEVM": {
    "fromBlock": 53031474,
-   "toBlock": 53068786,
-   "swaps": 8
+   "toBlock": 53081558,
+   "swaps": 14
   }
  },
- "swapsRead": 3828,
+ "swapsRead": 5075,
  "vaults": {
   "Base": {
    "address": "0x91Ef92488fe91dAD65661E04575ed073AE805258",
@@ -112,12 +112,12 @@
     {
      "token": "0x4200000000000000000000000000000000000006",
      "symbol": "WETH",
-     "amount": 0.0002960961890732097
+     "amount": 0.0002977528055767604
     },
     {
      "token": "0x54330d28ca3357f294334bdc454a032e7f353416",
      "symbol": "OLAS",
-     "amount": 14.938390736481393
+     "amount": 14.85677157615464
     }
    ],
    "exits": 0
@@ -134,17 +134,17 @@
     {
      "token": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
      "symbol": "WBTC",
-     "amount": 4.254736647373205e-06
+     "amount": 4.3173102469854985e-06
     },
     {
      "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
      "symbol": "WETH",
-     "amount": 0.0001353442574916266
+     "amount": 0.0001352521607347389
     },
     {
      "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
      "symbol": "USDC",
-     "amount": 0.1911489417427475
+     "amount": 0.18859116600357276
     }
    ],
    "exits": 0
