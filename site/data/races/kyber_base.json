@@ -340,5 +340,869 @@
   "run": 9,
   "at": "2026-12-03T19:45:26Z",
   "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0xd832a3ceab3f1a2a8f34c293ac5fba632f9eeddb0ab289aaa6e5b3e114acb122",
+  "originBlock": 67529582,
+  "originTime": 1796427785,
+  "alarm": {
+   "tx": "0x7f62751e522e5abaebea9b312998699d603b1b319d32b16f9c20b449f3057393",
+   "block": 9970548,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x4ea68a8846122a8806dd27fe81c6c7bbe4ea6c7d64173c8d6108b4ad06f2217c",
+    "block": 67529585,
+    "poolsPulled": 2,
+    "seconds": 0,
+    "ms": 600
+   },
+   "unichain": {
+    "tx": "0xd9b2d70f796d9017fe826d1c21d8a817b068f4ab2acbc5ec5043d8f19d7b452a",
+    "block": 69575359,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1800
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x6084f1826f7d2a8f0673dcf215d05e7c4b8ad83c191eed1e3bf0c00d5805f9ce",
+    "block": 67529586,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x67f9249a0b5e8122f04fa8509b8391a28fd5cc60e349f55a8ec07788bb21a0e5",
+    "block": 69575359,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 10,
+  "at": "2026-12-04T23:43:12Z",
+  "fullLoopMs": 1800
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0xb0dbe39dd3ee96e7b2f3d21aff70307a2b71381042f0f21922f14e6ad5f2aa6f",
+  "originBlock": 67530792,
+  "originTime": 1796428027,
+  "alarm": {
+   "tx": "0x12038013f1c7800ed11ba5bafab35d7aae931ff250b9047ffab3ee7fda5490f7",
+   "block": 9970769,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x6489f6cec46b793e807a27b0f85f80a1b8786164261a4b02d5177153d8b37f1b",
+    "block": 67530796,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 800
+   },
+   "unichain": {
+    "tx": "0x2eff4f60d9538637cc86dd1c34eaa2d7e061597b0599f01f527245ebb437d102",
+    "block": 69575601,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1800
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x6d841f20b968065e614d412317120f5fd21b598c70419efe38fec59b13babd04",
+    "block": 67530798,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x99940c5dbbea0a5f9cb3fca80dbe59883628a11c265f45d2d0405d7014497fec",
+    "block": 69575601,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 11,
+  "at": "2026-12-04T23:47:14Z",
+  "fullLoopMs": 1800
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0xb6f25c42b78509f3a0d4853ff7c133e5e67d1908b1ed06978b4c04e60cab34d6",
+  "originBlock": 67531141,
+  "originTime": 1796428097,
+  "alarm": {
+   "tx": "0x5200fd29e5cdc079345ff6671d7277ca75a09c203e3142163a702d039a1f1c42",
+   "block": 9970833,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x06da4fc4a5afc822466188395a7653e921ff03b5464f41669d615ca111b8b779",
+    "block": 67531147,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1200
+   },
+   "unichain": {
+    "tx": "0xe3e460daea3446c75cd8767b61e0ca1b1246246e526c4e3d57dd98fd479eb46b",
+    "block": 69575671,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xacf190b72c0af6236da0d339848e7987c70b267c046ae171194b92490daed497",
+    "block": 67531148,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x29f0defd3cc56b6f68768abf0c9cad36c7687e367ee830320f5068d423b2f31d",
+    "block": 69575671,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 12,
+  "at": "2026-12-04T23:48:24Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0x1ef5e065cf13833955c8df9eb5eb3ca599ab65ffa290c57ff7d9377f5b8fc3bc",
+  "originBlock": 67531582,
+  "originTime": 1796428185,
+  "alarm": {
+   "tx": "0xf2243b6dd2903acd0572c1475d7cf863ef282b926070758eb8d9a5eeb5a44999",
+   "block": 9970916,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xec63009d3aebdc80dd35339b0d66d1c2312ad19d10c8ef360fd43c2be15b622e",
+    "block": 67531589,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1400
+   },
+   "unichain": {
+    "tx": "0x4d9f9b494aa9e1217623cc1bd9cd768583c0b3932e33c0d30de2fe4827ccb5bc",
+    "block": 69575759,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1800
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0x34d398203a8e1fa65fec97f6af60a9205b141294d0e165d4857bb5f8cbbf7efa",
+    "block": 67531590,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x11eeb4ddba60d4b4322aa0cbe30e8a9e76fb58d1a80dd07f0d6cc633618a1c82",
+    "block": 69575760,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 13,
+  "at": "2026-12-04T23:49:53Z",
+  "fullLoopMs": 1800
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0xc4173185f4409e82814c6c04b4744b3c1e6b783db0ce44c79ab8d0b040a81078",
+  "originBlock": 67531860,
+  "originTime": 1796428240,
+  "alarm": {
+   "tx": "0x423fd2adf743f82fe863c936681a449de9ba18f0f62ebe5fd4c3c967372a5184",
+   "block": 9970966,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x4f8c561cc41efc535940b888d557533738cd1d275de90ae8ae4d3e85932116f5",
+    "block": 67531865,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1000
+   },
+   "unichain": {
+    "tx": "0xcc796fe16cb67664c2fda9d0a2aa004aa01d48be4e9f6f7d192af96a15205cfb",
+    "block": 69575815,
+    "poolsPulled": 2,
+    "seconds": 3,
+    "ms": 2200
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xe870e8967179a453435420916ffe2d1a2f8b5a7e381a1ab16d09f290d63195a7",
+    "block": 67531866,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x6e68c924d06a77a6984662786e0b38ebf61d632f2e0b4ce5c979647160129324",
+    "block": 69575815,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 14,
+  "at": "2026-12-04T23:50:47Z",
+  "fullLoopMs": 2200
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0x391b95b0302a6ba0b19d1e1743eac325e03b261c2f658d3ce8f53f1fb6912a21",
+  "originBlock": 67532112,
+  "originTime": 1796428291,
+  "alarm": {
+   "tx": "0xfc8b2714ea46e47be0cd9468fc4e422ad3f7eb0357b0a2d7b2eccaa0307426dd",
+   "block": 9971014,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xc0bd13f577c775703dfd7945d9b8a5185e131ccbbc8972826afe8c0478cd2a7f",
+    "block": 67532120,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1600
+   },
+   "unichain": {
+    "tx": "0x615d9b014f152a8e500a818b7714648f28500eb016bcf9842cb1cbdf257c2645",
+    "block": 69575865,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1800
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xcd3f40121d21c510541b69ae1c8768b476d030fac41aba91eda1a41c2ccbf213",
+    "block": 67532121,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0xba2ac0528aef4b886a9af30d43c0cd1410e707b386d782eb8552f8da311e2fda",
+    "block": 69575866,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 15,
+  "at": "2026-12-04T23:51:38Z",
+  "fullLoopMs": 1800
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0x9d9fb168ad43b44781eea5a96cf57d479c4b2000e29fc4ab05d6c4e8236f1f95",
+  "originBlock": 67532389,
+  "originTime": 1796428346,
+  "alarm": {
+   "tx": "0x1c153befd89ae01520b7d38d6d146bced71ab1bed4cd4065056ebf664334765e",
+   "block": 9971066,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x9ab906a29666480552a526c7d9f6de48542b14688e4e9ed0cc0d9944e702e13f",
+    "block": 67532393,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 800
+   },
+   "unichain": {
+    "tx": "0xbb5d526fe87c4b58db649776d0c788e47f776a8ddcd48bd9ff8bddbd9795ceb8",
+    "block": 69575920,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1400
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xcd59d59ed70fcdf18c2732ddbc6ccc8cfcfd2eb455c3962a92c7f428a7fdab5d",
+    "block": 67532394,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x57094070f5774eb42c95395ff2d318913bd5eec36b555c17e0840a89d2d721d3",
+    "block": 69575920,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 16,
+  "at": "2026-12-04T23:52:33Z",
+  "fullLoopMs": 1400
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0x29129e7c48f802c75c18a4b7a2e72bd90f79e48fd5732191060160cc825406f9",
+  "originBlock": 67532638,
+  "originTime": 1796428396,
+  "alarm": {
+   "tx": "0x7dba30965a5c31abfa29f29aedb91218c7b81354137f97102a2a830da58d0ea4",
+   "block": 9971113,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x1f998eaa66ef69a54a1a4e7246e2ce156e08aa9897da07705a46438ba5d0d1d2",
+    "block": 67532644,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1200
+   },
+   "unichain": {
+    "tx": "0xba63472ad857e17ab959c1cfd4d1ffdef86586631fc47f8f7ab15ca61fb4b61d",
+    "block": 69575970,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1600
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xb035112ec69ca0255c1292a35567f48e02e9b78c61d02fa882193395107d75a8",
+    "block": 67532645,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x8aade3ca30723bd805f7605f641e41d5d315664140c10976c41a854cc184315c",
+    "block": 69575971,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 17,
+  "at": "2026-12-04T23:53:23Z",
+  "fullLoopMs": 1600
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0x3580731f58886c923b0efcbb0116bf91fbfe54c09835f43a92e1a299503ef777",
+  "originBlock": 67533999,
+  "originTime": 1796428668,
+  "alarm": {
+   "tx": "0x5b2a4ad93228967c0fa94d51b92a5b3796dc4b42edece5268327da5599d508f1",
+   "block": 9971365,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x674d70d6a69cdd6777f5a8a33cf20bc9597a1343cab99255bf16013ad6226641",
+    "block": 67534006,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 1400
+   },
+   "unichain": {
+    "tx": "0xe39365bbde1aac28e655b6a87bd5cd1c375e7afab9b885658e6d2495f9404308",
+    "block": 69576243,
+    "poolsPulled": 2,
+    "seconds": 3,
+    "ms": 2400
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xba8c6f097146b88c6293c0cb36085bf96ef974795d8e3bafe6ffb80f5d163b1f",
+    "block": 67534007,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x460e00fe15f8b25252b77bdc244fdd62e368e6bd7b75b096485626598ed8ce56",
+    "block": 69576243,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 18,
+  "at": "2026-12-04T23:57:56Z",
+  "fullLoopMs": 2400
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "base",
+  "originTx": "0xef96c8828c9361e3b17c09ccc1d153e736bbb9781a44020911a73e8d0d0845c6",
+  "originBlock": 67534286,
+  "originTime": 1796428726,
+  "alarm": {
+   "tx": "0xc8511d21b10c5adfac3d765906ab6bce532e17831ce6c3b4a8f760398ca567ab",
+   "block": 9971418,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x59bd667e317258b3f58f3535ceaf04fd40b5dd35034ab20620e9d367940cafb6",
+    "block": 67534290,
+    "poolsPulled": 2,
+    "seconds": 0,
+    "ms": 800
+   },
+   "unichain": {
+    "tx": "0xa48f697d8bb1ca05f376c0ce75ededdf87f7870f05e30c0575bc74b9e896cb90",
+    "block": 69576300,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xc74bba5cb79d08c247f881fc46f4c94aa7567fd8bbe6adadb3451b3230d690f4",
+    "block": 67534291,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x6bb24f913fb39371446f786aa17f43133f7c4d179bf0236643f3b05ad78fef4f",
+    "block": 69576300,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 19,
+  "at": "2026-12-04T23:58:53Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0xfdbc7cc0ef9f26d40200a4b5a7c6cdbae6f90140bf577d6b58ddc4d2b1963d3f",
+  "originBlock": 69576389,
+  "originTime": 1796428817,
+  "alarm": {
+   "tx": "0xf2913b189f93a20874aba1e33562e5f45153e03b5430131e30ee68c28f87786c",
+   "block": 9971505,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0xf330adc01f793dc73bafff43e94606fa96c8e92f155976b1004618c904a644b6",
+    "block": 67534750,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1800
+   },
+   "unichain": {
+    "tx": "0x9dd3f65b7b5d82931bc3bf226141bff59a47344b1a22879ba5adb09aa0c3ff6e",
+    "block": 69576392,
+    "poolsPulled": 2,
+    "seconds": 3,
+    "ms": 3000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xb7e3b9af7e414805382a0666ef8f81791dfbe734e1b63c16d43f31ade2c17fec",
+    "block": 67534751,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x96cbc1c3bbdd9a84e95185857c17c270e1bd5bd4fb5b1c352f110f1cbec821c6",
+    "block": 69576392,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 20,
+  "at": "2026-12-05T00:00:25Z",
+  "fullLoopMs": 3000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x040d65f8fc6d7af3f13e40b6540511a90e1f7391d1bb247a7ca1119bf2a3162e",
+  "originBlock": 69576444,
+  "originTime": 1796428872,
+  "alarm": {
+   "tx": "0x1f97590fd18f2633d7065c491a5eea9f9e8cffa4a07c4dcf5ee675f2ef9ac7bc",
+   "block": 9971556,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xfc577b0bed4bcf396a2fd4ff6ed74817c0e69a4f524c547ac640084b9fe71b91",
+    "block": 67535024,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1600
+   },
+   "unichain": {
+    "tx": "0x5072ba7abc9c26e6c000e7702b2e720918c3ef3ea4268604bd5a1aaaa1420c45",
+    "block": 69576446,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xab1cd3ab9e1e35960567d359e0b0b14ef5f4b0e84e8b2c14b8eefaf2a484f8e2",
+    "block": 67535025,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x18ebbedca5228d1c96c3443e96d1374c3efcdc0f508f82c3985fcc73749c0936",
+    "block": 69576447,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 21,
+  "at": "2026-12-05T00:01:18Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x50a90e42158758f44ac960aacb9e51e51ad5edbce18e80cbbb727ae5be2bf6a3",
+  "originBlock": 69576531,
+  "originTime": 1796428959,
+  "alarm": {
+   "tx": "0x4606ecb6b8306ff1f272745c5981d54b7448b0add02a09a0c79a23ff53362d13",
+   "block": 9971634,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x0aded51e8b065285ff1eca71c817f1ee0a493331a94dec956298f2077149b04d",
+    "block": 67535459,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1600
+   },
+   "unichain": {
+    "tx": "0xae2cf47662f15b8d576e17ca4362fc56f6875a84a982b61ddd2816ab4bf30070",
+    "block": 69576533,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xf7f004bbd975cc828c4731dba28466a36398cc0a1b4922777111720b823740a2",
+    "block": 67535460,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x824631575e7c78c6231e93fec4f5259b99b7de2dc703d997132b07649a2b9705",
+    "block": 69576534,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 22,
+  "at": "2026-12-05T00:02:46Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x9c613abe237b945a4083e9f53b943edc2be15d2d33da31c1956ff9d63a090b40",
+  "originBlock": 69576620,
+  "originTime": 1796429048,
+  "alarm": {
+   "tx": "0x517aca71fbae85637779957b8344c0dd2f7883b5f7bf2757bc83d0125f5692f6",
+   "block": 9971715,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0x740abe7fe592b4cfd4087d731d7333c3f696893e4dda63bde185bd492dc80029",
+    "block": 67535901,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1000
+   },
+   "unichain": {
+    "tx": "0x32e5d91ef9c9c4bc20808216561e57ad57c819d95100f9eb854300d56f6b79a6",
+    "block": 69576622,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xf35d28a0c34b99dc24ced291b017d9c7066dc3a773bd82ac7cd31bd74cb1c622",
+    "block": 67535902,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0x075fdbb0f55414182b43d51b5360bec4a9f86cfb480df60eec9becbbde1fa15c",
+    "block": 69576622,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 23,
+  "at": "2026-12-05T00:04:14Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x3e5ef248e0ff1609d2cd683edf23586c0600113804a0abc619cb52928784d8c1",
+  "originBlock": 69576674,
+  "originTime": 1796429102,
+  "alarm": {
+   "tx": "0xd6074b7dc0168bd643458025bae91946a24696bdf83bf48b3f03b7b4b0fe193c",
+   "block": 9971765,
+   "seconds": -1
+  },
+  "exits": {
+   "base": {
+    "tx": "0xb322e666960f8dab9b1581f6908620b2a4454efe16f0ef3cf1302fa1cb5d8ea5",
+    "block": 67536171,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1000
+   },
+   "unichain": {
+    "tx": "0xeda81b3ed989509567f9c21febe8606a2a75101cc0501fefc5a90b1ff8e40b8f",
+    "block": 69576676,
+    "poolsPulled": 2,
+    "seconds": 2,
+    "ms": 2000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xd3dd6e18740bca9afe7a024f5671ae8af3a798c8def59a9dada253f101a922cf",
+    "block": 67536172,
+    "positionsPulled": 0,
+    "seconds": 1,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0xbb6e7fe288b45480030c312d2b3fa1d455415c6ec5a67b7fbc26a60a5a43dc18",
+    "block": 69576676,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 24,
+  "at": "2026-12-05T00:05:09Z",
+  "fullLoopMs": 2000
+ },
+ {
+  "kind": "replay",
+  "fixture": "replay_kyber_base",
+  "family": 2,
+  "on": "unichain",
+  "originTx": "0x256ecb062dfc55f9c2dbcc9300b03994514afb7bd2602f7f2da88a0559a7628e",
+  "originBlock": 69576767,
+  "originTime": 1796429195,
+  "alarm": {
+   "tx": "0x9082fc54d6a312d84e9641293b604eb90342ff7ad2fafd8ac077e76480042bf8",
+   "block": 9971851,
+   "seconds": 0
+  },
+  "exits": {
+   "base": {
+    "tx": "0x1e03aa7619a4ebf541a9b11e221c52e62130abe9cd37d6a4a3b02eb96b8d956b",
+    "block": 67536640,
+    "poolsPulled": 2,
+    "seconds": 1,
+    "ms": 1800
+   },
+   "unichain": {
+    "tx": "0x460fd18b1c9b02b96333ab514fd2e368503f4e1923f21863ccda078cf4234ed7",
+    "block": 69576770,
+    "poolsPulled": 2,
+    "seconds": 3,
+    "ms": 3000
+   }
+  },
+  "guard": {
+   "base": {
+    "tx": "0xbbd8a1ad09b88fd514238b6d99c12dcace5e550c2ad54676cf5e364253fa757f",
+    "block": 67536642,
+    "positionsPulled": 0,
+    "seconds": 2,
+    "pulls": []
+   },
+   "unichain": {
+    "tx": "0xa78bce56c7e34d9485e2f7087f536eea0a694c554edbb31fab64d72805ac0e0b",
+    "block": 69576770,
+    "positionsPulled": 0,
+    "seconds": 3,
+    "pulls": []
+   }
+  },
+  "complete": true,
+  "attackerNextChain": {
+   "chain": "Ethereum",
+   "seconds": 62
+  },
+  "run": 25,
+  "at": "2026-12-05T00:06:43Z",
+  "fullLoopMs": 3000
  }
 ]

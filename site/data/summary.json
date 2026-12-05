@@ -1,16 +1,16 @@
 {
- "runs": 70,
- "complete": 70,
+ "runs": 188,
+ "complete": 188,
  "fullLoop": {
-  "n": 70,
-  "min": 2,
+  "n": 188,
+  "min": 1,
   "median": 2.0,
   "p90": 3,
   "max": 3
  },
  "fullLoopMs": {
-  "n": 70,
-  "min": 1200,
+  "n": 188,
+  "min": 1000,
   "median": 2000.0,
   "p90": 2800,
   "max": 3000
@@ -20,54 +20,54 @@
    "race": "balancer_eth",
    "name": "Balancer V2 replay",
    "on": "base",
-   "runs": 5,
-   "complete": 5,
+   "runs": 15,
+   "complete": 15,
    "fullLoop": {
-    "n": 5,
+    "n": 15,
     "min": 2,
-    "median": 2,
+    "median": 3,
     "p90": 3,
     "max": 3
    },
    "alarm": {
-    "n": 5,
+    "n": 15,
     "min": -1,
     "median": -1,
-    "p90": -1,
+    "p90": 0,
     "max": 0
    },
    "exitSameChain": {
-    "n": 5,
+    "n": 15,
     "min": 1,
     "median": 1,
     "p90": 2,
     "max": 2
    },
    "exitOtherChain": {
-    "n": 5,
+    "n": 15,
     "min": 2,
-    "median": 2,
+    "median": 3,
     "p90": 3,
     "max": 3
    },
    "fullLoopMs": {
-    "n": 5,
+    "n": 15,
     "min": 1200,
-    "median": 1800,
+    "median": 2400,
     "p90": 2600,
     "max": 3000
    },
    "exitSameChainMs": {
-    "n": 5,
+    "n": 15,
     "min": 800,
     "median": 1600,
     "p90": 1600,
     "max": 2000
    },
    "exitOtherChainMs": {
-    "n": 5,
+    "n": 15,
     "min": 1200,
-    "median": 1800,
+    "median": 2400,
     "p90": 2600,
     "max": 3000
    }
@@ -75,342 +75,6 @@
   {
    "race": "balancer_eth",
    "name": "Balancer V2 replay",
-   "on": "unichain",
-   "runs": 5,
-   "complete": 5,
-   "fullLoop": {
-    "n": 5,
-    "min": 2,
-    "median": 2,
-    "p90": 2,
-    "max": 3
-   },
-   "alarm": {
-    "n": 5,
-    "min": -1,
-    "median": -1,
-    "p90": -1,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 5,
-    "min": 2,
-    "median": 2,
-    "p90": 2,
-    "max": 3
-   },
-   "exitOtherChain": {
-    "n": 5,
-    "min": 1,
-    "median": 1,
-    "p90": 1,
-    "max": 2
-   },
-   "fullLoopMs": {
-    "n": 5,
-    "min": 2000,
-    "median": 2000,
-    "p90": 2000,
-    "max": 3000
-   },
-   "exitSameChainMs": {
-    "n": 5,
-    "min": 2000,
-    "median": 2000,
-    "p90": 2000,
-    "max": 3000
-   },
-   "exitOtherChainMs": {
-    "n": 5,
-    "min": 1600,
-    "median": 1600,
-    "p90": 1800,
-    "max": 2200
-   }
-  },
-  {
-   "race": "crosscurve_eth",
-   "name": "CrossCurve replay",
-   "on": "base",
-   "runs": 6,
-   "complete": 6,
-   "fullLoop": {
-    "n": 6,
-    "min": 2,
-    "median": 2.5,
-    "p90": 3,
-    "max": 3
-   },
-   "alarm": {
-    "n": 6,
-    "min": -1,
-    "median": 0.0,
-    "p90": 0,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 6,
-    "min": 1,
-    "median": 1.0,
-    "p90": 2,
-    "max": 2
-   },
-   "exitOtherChain": {
-    "n": 6,
-    "min": 2,
-    "median": 2.5,
-    "p90": 3,
-    "max": 3
-   },
-   "fullLoopMs": {
-    "n": 6,
-    "min": 1200,
-    "median": 2100.0,
-    "p90": 2600,
-    "max": 2800
-   },
-   "exitSameChainMs": {
-    "n": 6,
-    "min": 1000,
-    "median": 1400.0,
-    "p90": 1600,
-    "max": 1800
-   },
-   "exitOtherChainMs": {
-    "n": 6,
-    "min": 1200,
-    "median": 2100.0,
-    "p90": 2600,
-    "max": 2800
-   }
-  },
-  {
-   "race": "crosscurve_eth",
-   "name": "CrossCurve replay",
-   "on": "unichain",
-   "runs": 4,
-   "complete": 4,
-   "fullLoop": {
-    "n": 4,
-    "min": 2,
-    "median": 2.0,
-    "p90": 2,
-    "max": 2
-   },
-   "alarm": {
-    "n": 4,
-    "min": -1,
-    "median": -1.0,
-    "p90": -1,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 4,
-    "min": 2,
-    "median": 2.0,
-    "p90": 2,
-    "max": 2
-   },
-   "exitOtherChain": {
-    "n": 4,
-    "min": 1,
-    "median": 1.0,
-    "p90": 1,
-    "max": 1
-   },
-   "fullLoopMs": {
-    "n": 4,
-    "min": 2000,
-    "median": 2000.0,
-    "p90": 2000,
-    "max": 2000
-   },
-   "exitSameChainMs": {
-    "n": 4,
-    "min": 2000,
-    "median": 2000.0,
-    "p90": 2000,
-    "max": 2000
-   },
-   "exitOtherChainMs": {
-    "n": 4,
-    "min": 1000,
-    "median": 1300.0,
-    "p90": 1400,
-    "max": 1800
-   }
-  },
-  {
-   "race": "kyber_base",
-   "name": "KyberSwap Elastic replay",
-   "on": "base",
-   "runs": 5,
-   "complete": 5,
-   "fullLoop": {
-    "n": 5,
-    "min": 2,
-    "median": 2,
-    "p90": 3,
-    "max": 3
-   },
-   "alarm": {
-    "n": 5,
-    "min": -1,
-    "median": -1,
-    "p90": 0,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 5,
-    "min": 1,
-    "median": 1,
-    "p90": 2,
-    "max": 2
-   },
-   "exitOtherChain": {
-    "n": 5,
-    "min": 2,
-    "median": 2,
-    "p90": 3,
-    "max": 3
-   },
-   "fullLoopMs": {
-    "n": 5,
-    "min": 1600,
-    "median": 1800,
-    "p90": 2200,
-    "max": 2400
-   },
-   "exitSameChainMs": {
-    "n": 5,
-    "min": 800,
-    "median": 800,
-    "p90": 1400,
-    "max": 1600
-   },
-   "exitOtherChainMs": {
-    "n": 5,
-    "min": 1600,
-    "median": 1800,
-    "p90": 2200,
-    "max": 2400
-   }
-  },
-  {
-   "race": "kyber_base",
-   "name": "KyberSwap Elastic replay",
-   "on": "unichain",
-   "runs": 4,
-   "complete": 4,
-   "fullLoop": {
-    "n": 4,
-    "min": 2,
-    "median": 2.0,
-    "p90": 2,
-    "max": 2
-   },
-   "alarm": {
-    "n": 4,
-    "min": -1,
-    "median": -1.0,
-    "p90": -1,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 4,
-    "min": 2,
-    "median": 2.0,
-    "p90": 2,
-    "max": 2
-   },
-   "exitOtherChain": {
-    "n": 4,
-    "min": 1,
-    "median": 1.0,
-    "p90": 1,
-    "max": 1
-   },
-   "fullLoopMs": {
-    "n": 4,
-    "min": 2000,
-    "median": 2000.0,
-    "p90": 2000,
-    "max": 2000
-   },
-   "exitSameChainMs": {
-    "n": 4,
-    "min": 2000,
-    "median": 2000.0,
-    "p90": 2000,
-    "max": 2000
-   },
-   "exitOtherChainMs": {
-    "n": 4,
-    "min": 1200,
-    "median": 1500.0,
-    "p90": 1600,
-    "max": 1600
-   }
-  },
-  {
-   "race": "pattern",
-   "name": "Drain pattern (KyberSwap shape)",
-   "on": "base",
-   "runs": 26,
-   "complete": 26,
-   "fullLoop": {
-    "n": 26,
-    "min": 2,
-    "median": 2.0,
-    "p90": 3,
-    "max": 3
-   },
-   "alarm": {
-    "n": 26,
-    "min": -1,
-    "median": -1.0,
-    "p90": 0,
-    "max": 0
-   },
-   "exitSameChain": {
-    "n": 26,
-    "min": 1,
-    "median": 1.0,
-    "p90": 2,
-    "max": 2
-   },
-   "exitOtherChain": {
-    "n": 26,
-    "min": 2,
-    "median": 2.0,
-    "p90": 3,
-    "max": 3
-   },
-   "fullLoopMs": {
-    "n": 26,
-    "min": 1200,
-    "median": 1900.0,
-    "p90": 2400,
-    "max": 2800
-   },
-   "exitSameChainMs": {
-    "n": 26,
-    "min": 800,
-    "median": 1400.0,
-    "p90": 1800,
-    "max": 1800
-   },
-   "exitOtherChainMs": {
-    "n": 26,
-    "min": 1200,
-    "median": 1900.0,
-    "p90": 2400,
-    "max": 2800
-   }
-  },
-  {
-   "race": "pattern",
-   "name": "Drain pattern (KyberSwap shape)",
    "on": "unichain",
    "runs": 15,
    "complete": 15,
@@ -439,7 +103,7 @@
     "n": 15,
     "min": 1,
     "median": 1,
-    "p90": 2,
+    "p90": 1,
     "max": 2
    },
    "fullLoopMs": {
@@ -460,7 +124,343 @@
     "n": 15,
     "min": 1000,
     "median": 1600,
+    "p90": 1800,
+    "max": 2200
+   }
+  },
+  {
+   "race": "crosscurve_eth",
+   "name": "CrossCurve replay",
+   "on": "base",
+   "runs": 16,
+   "complete": 16,
+   "fullLoop": {
+    "n": 16,
+    "min": 1,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 16,
+    "min": -2,
+    "median": -1.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 16,
+    "min": 0,
+    "median": 1.0,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 16,
+    "min": 1,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "fullLoopMs": {
+    "n": 16,
+    "min": 1000,
+    "median": 1700.0,
+    "p90": 2600,
+    "max": 2800
+   },
+   "exitSameChainMs": {
+    "n": 16,
+    "min": 600,
+    "median": 1000.0,
+    "p90": 1600,
+    "max": 1800
+   },
+   "exitOtherChainMs": {
+    "n": 16,
+    "min": 1000,
+    "median": 1700.0,
+    "p90": 2600,
+    "max": 2800
+   }
+  },
+  {
+   "race": "crosscurve_eth",
+   "name": "CrossCurve replay",
+   "on": "unichain",
+   "runs": 12,
+   "complete": 12,
+   "fullLoop": {
+    "n": 12,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 3
+   },
+   "alarm": {
+    "n": 12,
+    "min": -1,
+    "median": -1.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 12,
+    "min": 2,
+    "median": 2.0,
+    "p90": 2,
+    "max": 3
+   },
+   "exitOtherChain": {
+    "n": 12,
+    "min": 0,
+    "median": 1.0,
+    "p90": 1,
+    "max": 2
+   },
+   "fullLoopMs": {
+    "n": 12,
+    "min": 2000,
+    "median": 2000.0,
     "p90": 2000,
+    "max": 3000
+   },
+   "exitSameChainMs": {
+    "n": 12,
+    "min": 2000,
+    "median": 2000.0,
+    "p90": 2000,
+    "max": 3000
+   },
+   "exitOtherChainMs": {
+    "n": 12,
+    "min": 800,
+    "median": 1400.0,
+    "p90": 1800,
+    "max": 2000
+   }
+  },
+  {
+   "race": "kyber_base",
+   "name": "KyberSwap Elastic replay",
+   "on": "base",
+   "runs": 15,
+   "complete": 15,
+   "fullLoop": {
+    "n": 15,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 15,
+    "min": -1,
+    "median": -1,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 15,
+    "min": 0,
+    "median": 1,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 15,
+    "min": 2,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "fullLoopMs": {
+    "n": 15,
+    "min": 1400,
+    "median": 1800,
+    "p90": 2200,
+    "max": 2400
+   },
+   "exitSameChainMs": {
+    "n": 15,
+    "min": 600,
+    "median": 1000,
+    "p90": 1400,
+    "max": 1600
+   },
+   "exitOtherChainMs": {
+    "n": 15,
+    "min": 1400,
+    "median": 1800,
+    "p90": 2200,
+    "max": 2400
+   }
+  },
+  {
+   "race": "kyber_base",
+   "name": "KyberSwap Elastic replay",
+   "on": "unichain",
+   "runs": 10,
+   "complete": 10,
+   "fullLoop": {
+    "n": 10,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 10,
+    "min": -1,
+    "median": -1.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 10,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "exitOtherChain": {
+    "n": 10,
+    "min": 1,
+    "median": 1.0,
+    "p90": 1,
+    "max": 1
+   },
+   "fullLoopMs": {
+    "n": 10,
+    "min": 2000,
+    "median": 2000.0,
+    "p90": 3000,
+    "max": 3000
+   },
+   "exitSameChainMs": {
+    "n": 10,
+    "min": 2000,
+    "median": 2000.0,
+    "p90": 3000,
+    "max": 3000
+   },
+   "exitOtherChainMs": {
+    "n": 10,
+    "min": 1000,
+    "median": 1600.0,
+    "p90": 1800,
+    "max": 1800
+   }
+  },
+  {
+   "race": "pattern",
+   "name": "Drain pattern (KyberSwap shape)",
+   "on": "base",
+   "runs": 63,
+   "complete": 63,
+   "fullLoop": {
+    "n": 63,
+    "min": 1,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 63,
+    "min": -1,
+    "median": -1,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 63,
+    "min": 0,
+    "median": 1,
+    "p90": 2,
+    "max": 2
+   },
+   "exitOtherChain": {
+    "n": 63,
+    "min": 1,
+    "median": 2,
+    "p90": 3,
+    "max": 3
+   },
+   "fullLoopMs": {
+    "n": 63,
+    "min": 1000,
+    "median": 1800,
+    "p90": 2400,
+    "max": 2800
+   },
+   "exitSameChainMs": {
+    "n": 63,
+    "min": 600,
+    "median": 1200,
+    "p90": 1600,
+    "max": 1800
+   },
+   "exitOtherChainMs": {
+    "n": 63,
+    "min": 1000,
+    "median": 1800,
+    "p90": 2400,
+    "max": 2800
+   }
+  },
+  {
+   "race": "pattern",
+   "name": "Drain pattern (KyberSwap shape)",
+   "on": "unichain",
+   "runs": 42,
+   "complete": 42,
+   "fullLoop": {
+    "n": 42,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "alarm": {
+    "n": 42,
+    "min": -1,
+    "median": -1.0,
+    "p90": 0,
+    "max": 0
+   },
+   "exitSameChain": {
+    "n": 42,
+    "min": 2,
+    "median": 2.0,
+    "p90": 3,
+    "max": 3
+   },
+   "exitOtherChain": {
+    "n": 42,
+    "min": 0,
+    "median": 1.0,
+    "p90": 1,
+    "max": 2
+   },
+   "fullLoopMs": {
+    "n": 42,
+    "min": 2000,
+    "median": 2000.0,
+    "p90": 3000,
+    "max": 3000
+   },
+   "exitSameChainMs": {
+    "n": 42,
+    "min": 2000,
+    "median": 2000.0,
+    "p90": 3000,
+    "max": 3000
+   },
+   "exitOtherChainMs": {
+    "n": 42,
+    "min": 800,
+    "median": 1500.0,
+    "p90": 1800,
     "max": 2200
    }
   }

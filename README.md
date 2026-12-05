@@ -3,7 +3,7 @@
 [![track](https://img.shields.io/badge/Reactive%20Omni%20Buildathon-Every%20Second%20Counts-e0321c)](#for-the-judges)
 [![CI](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml/badge.svg)](https://github.com/Jennycruzy/elsewhere/actions/workflows/ci.yml)
 [![Sourcify](https://img.shields.io/badge/Sourcify-26%2F26%20verified-1f7a4d)](#live-on-reactive-lasna-base-sepolia-and-unichain-sepolia)
-[![tests](https://img.shields.io/badge/forge%20tests-126%20passing-1f7a4d)](#run-it-yourself)
+[![tests](https://img.shields.io/badge/forge%20tests-131%20passing-1f7a4d)](#run-it-yourself)
 [![coverage](https://img.shields.io/badge/line%20coverage-89%25-1f7a4d)](docs/slither.md#coverage)
 [![Slither](https://img.shields.io/badge/Slither-0%20high-1f7a4d)](docs/slither.md)
 [![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
@@ -39,7 +39,7 @@ the first drain is its signal to leave everywhere else.
 <!-- proof:start (written by evidence/proof.py from site/data; do not edit by hand) -->
 | What | Measured |
 |---|---|
-| Live runs: a drain, the alarm on Lasna, both networks out | **70 of 70** complete; out on both networks in **2,000 ms** at the median, 2,800 ms at p90, **3,000 ms** at the slowest |
+| Live runs: a drain, the alarm on Lasna, both networks out | **188 of 188** complete; out on both networks in **2,000 ms** at the median, 2,800 ms at p90, **3,000 ms** at the slowest |
 | Near misses: the drain's shape on too few pools | **50 of 50** quiet: no alarm, no exit |
 | Real attacks replayed from the attacker's own logs | **3**; the attacker needed **62 s to 33 min** to reach the next chain |
 | Copies of the same code run by other teams, 3 Nov 2025 | **25 of 25** real drains caught by the rule, **0** of the other 3,464 transactions; 4 of the 5 drain wallets were not the Ethereum attacker |
@@ -49,7 +49,7 @@ the first drain is its signal to leave everywhere else.
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
 | On-chain checks by `evidence/verify.py`, no keys needed | **1,850 passed, 0 failed** (2026-12-04) |
 | Contracts verified on Sourcify | **26 of 26** |
-| Foundry tests | **126 of 126** passing |
+| Foundry tests | **131 of 131** passing |
 <!-- proof:end -->
 
 ### Check it yourself in 90 seconds
@@ -298,18 +298,18 @@ tokens, test attacker, replayer and public drain on both networks.
 
 Each run: a drain on one network → the watcher's alarm on Lasna → both vaults exit every pool of that protocol.
 <!-- loops:start (written by evidence/proof.py from site/data/summary.json; do not edit by hand) -->
-**70 live runs, 70 complete: out on both networks in 2,000 ms at the median, 2,800 ms at p90, 3,000 ms at the slowest.**
+**188 live runs, 188 complete: out on both networks in 2,000 ms at the median, 2,800 ms at p90, 3,000 ms at the slowest.**
 
 | Drain | Fired on | Complete | Exit on the same network, median | Exit on the other network, median | Full loop, median | p90 | Slowest |
 |---|---|---|---|---|---|---|---|
-| Drain pattern (KyberSwap shape) | Base Sepolia | 26 of 26 | 1,400 ms | 1,900 ms | **1,900 ms** | 2,400 ms | 2,800 ms |
-| Drain pattern (KyberSwap shape) | Unichain Sepolia | 15 of 15 | 2,000 ms | 1,600 ms | **2,000 ms** | 3,000 ms | 3,000 ms |
-| KyberSwap Elastic replay | Base Sepolia | 5 of 5 | 800 ms | 1,800 ms | **1,800 ms** | 2,200 ms | 2,400 ms |
-| KyberSwap Elastic replay | Unichain Sepolia | 4 of 4 | 2,000 ms | 1,500 ms | **2,000 ms** | 2,000 ms | 2,000 ms |
-| Balancer V2 replay | Base Sepolia | 5 of 5 | 1,600 ms | 1,800 ms | **1,800 ms** | 2,600 ms | 3,000 ms |
-| Balancer V2 replay | Unichain Sepolia | 5 of 5 | 2,000 ms | 1,600 ms | **2,000 ms** | 2,000 ms | 3,000 ms |
-| CrossCurve replay | Base Sepolia | 6 of 6 | 1,400 ms | 2,100 ms | **2,100 ms** | 2,600 ms | 2,800 ms |
-| CrossCurve replay | Unichain Sepolia | 4 of 4 | 2,000 ms | 1,300 ms | **2,000 ms** | 2,000 ms | 2,000 ms |
+| Drain pattern (KyberSwap shape) | Base Sepolia | 63 of 63 | 1,200 ms | 1,800 ms | **1,800 ms** | 2,400 ms | 2,800 ms |
+| Drain pattern (KyberSwap shape) | Unichain Sepolia | 42 of 42 | 2,000 ms | 1,500 ms | **2,000 ms** | 3,000 ms | 3,000 ms |
+| KyberSwap Elastic replay | Base Sepolia | 15 of 15 | 1,000 ms | 1,800 ms | **1,800 ms** | 2,200 ms | 2,400 ms |
+| KyberSwap Elastic replay | Unichain Sepolia | 10 of 10 | 2,000 ms | 1,600 ms | **2,000 ms** | 3,000 ms | 3,000 ms |
+| Balancer V2 replay | Base Sepolia | 15 of 15 | 1,600 ms | 2,400 ms | **2,400 ms** | 2,600 ms | 3,000 ms |
+| Balancer V2 replay | Unichain Sepolia | 15 of 15 | 2,000 ms | 1,600 ms | **2,000 ms** | 3,000 ms | 3,000 ms |
+| CrossCurve replay | Base Sepolia | 16 of 16 | 1,000 ms | 1,700 ms | **1,700 ms** | 2,600 ms | 2,800 ms |
+| CrossCurve replay | Unichain Sepolia | 12 of 12 | 2,000 ms | 1,400 ms | **2,000 ms** | 2,000 ms | 3,000 ms |
 
 Times are block slot times: Base Sepolia makes exactly five blocks a second and Unichain Sepolia one, so a block's time is its timestamp plus 200 ms for each earlier block in the same second ([`evidence/add_ms.py`](evidence/add_ms.py); `--grid` shows the grid holding). The full loop is the later of the two exits, so it covers every leg: the drain, Reactive Lasna, the watcher's rule, both callbacks and both vaults.
 <!-- loops:end -->
