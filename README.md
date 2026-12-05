@@ -6,7 +6,7 @@
 [![tests](https://img.shields.io/badge/forge%20tests-133%20passing-1f7a4d)](#run-it-yourself)
 [![coverage](https://img.shields.io/badge/line%20coverage-89%25-1f7a4d)](docs/slither.md#coverage)
 [![Slither](https://img.shields.io/badge/Slither-0%20high-1f7a4d)](docs/slither.md)
-[![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere.38-49-216-59.sslip.io/app/)
+[![live](https://img.shields.io/badge/live-Lasna%20%C2%B7%20Base%20Sepolia%20%C2%B7%20Unichain%20Sepolia-141413)](https://elsewhere-site-ochre.vercel.app/app/)
 
 **When a DeFi protocol is hacked on one chain, ELSEWHERE pulls your liquidity out of that protocol on every other
 chain in seconds, before the attacker gets there.**
@@ -19,8 +19,8 @@ the first drain is its signal to leave everywhere else.
 $12,076 of their Balancer positions through the real 3 Nov 2025 drain. The same positions held plainly were left
 with half a cent.** [Two depositors, one real attack](#two-depositors-one-real-attack).
 
-**[Site](https://elsewhere.38-49-216-59.sslip.io/)** · **[Set off a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** · [Live status](https://elsewhere.38-49-216-59.sslip.io/app/) ·
-[Try it with your wallet](https://elsewhere.38-49-216-59.sslip.io/app/vault/) · [Check every number](docs/verify.md)
+**[Site](https://elsewhere-site-ochre.vercel.app/)** · **[Set off a drain](https://elsewhere-site-ochre.vercel.app/app/drain/)** · [Live status](https://elsewhere-site-ochre.vercel.app/app/) ·
+[Try it with your wallet](https://elsewhere-site-ochre.vercel.app/app/vault/) · [Check every number](docs/verify.md)
 
 ### What only ELSEWHERE does
 
@@ -99,7 +99,7 @@ Each finding links to its data and to the check that re-reads it.
 
 ### Check it yourself in 90 seconds
 
-1. Open **[Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/)** and press **Fire it for me**: no wallet needed. The page shows the
+1. Open **[Run a drain](https://elsewhere-site-ochre.vercel.app/app/drain/)** and press **Fire it for me**: no wallet needed. The page shows the
    drain, the watcher's alarm on Reactive Lasna and the exit on both networks, each with its hash and its second.
    (Or fire it from your own wallet, or follow the most recent drain anyone fired.)
 2. Open any row of [Full loop, both directions](#full-loop-both-directions) in the explorers: three networks, one
@@ -111,10 +111,10 @@ Each finding links to its data and to the check that re-reads it.
 
 | Judged on | Where to see it |
 |---|---|
-| **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
+| **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere-site-ochre.vercel.app/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere-site-ochre.vercel.app/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
 | **Usefulness:** a problem real users have | [Two depositors, one real attack](#two-depositors-one-real-attack): through the real Base drain, the vault kept $12,076.95 and plain holding kept $0.0049; [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
-| **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
+| **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere-site-ochre.vercel.app/) and its [status page](https://elsewhere-site-ochre.vercel.app/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
 ### How it runs
