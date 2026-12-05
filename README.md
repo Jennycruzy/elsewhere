@@ -121,7 +121,7 @@ Each finding links to its data and to the check that re-reads it.
 |---|---|
 | **Execution:** reactive transactions and the callbacks they trigger | [A real loop on mainnet](#a-real-loop-on-mainnet): one Base transaction, an alarm on Reactive mainnet and real exits on Base and Arbitrum about a second later, all hashes listed. [Live on Reactive mainnet](#on-mainnet-now) reading every Balancer swap on seven networks. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere-site-ochre.vercel.app/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere-site-ochre.vercel.app/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
-| **Usefulness:** a problem real users have | [Two depositors, one real attack](#two-depositors-one-real-attack): through the real Base drain, the vault kept $12,076.95 and plain holding kept $0.0049; [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
+| **Usefulness:** a problem real users have | [Two depositors, one real attack](#two-depositors-one-real-attack): through the real Base drain, the vault kept $12,076.95 and plain holding kept $0.0049; [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; 51 DeFi protocols drained on two or more chains since 2023, about one a month ([DefiLlama count](#why-minutes-matter)); ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
 | **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere-site-ochre.vercel.app/) and its [status page](https://elsewhere-site-ochre.vercel.app/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
@@ -193,6 +193,11 @@ attack hit 85 to 121), and the KyberSwap shape appears on at most one pool per t
 The full data, with transaction hashes, is in [`site/data/incidents/`](site/data/incidents).
 
 ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minutes to reach the next chain.
+
+**It is not rare.** DefiLlama's public hacks list has **51 DeFi protocols drained on two or more chains** since the
+start of 2023, about one a month, for **$434.8M** in all (14 in 2023, 12 in 2024, 10 in 2025, 15 in 2026 so far;
+bridges left out). `python3 evidence/hack_frequency.py` counts them again into
+[`site/data/hack-frequency.json`](site/data/hack-frequency.json).
 
 ### Won't a big withdrawal set it off?
 

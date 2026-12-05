@@ -1,0 +1,529 @@
+{
+ "source": "https://api.llama.fi/hacks",
+ "rule": "DeFi protocol hacks (bridges excluded) that DefiLlama lists on two or more chains, 2023 onward",
+ "listUpTo": "2026-12-04",
+ "total": {
+  "hacks": 51,
+  "usd": 434785194
+ },
+ "byYear": {
+  "2024": {
+   "hacks": 12,
+   "usd": 144259000
+  },
+  "2023": {
+   "hacks": 14,
+   "usd": 68248865
+  },
+  "2026": {
+   "hacks": 15,
+   "usd": 63697329
+  },
+  "2025": {
+   "hacks": 10,
+   "usd": 158580000
+  }
+ },
+ "hacks": [
+  {
+   "date": "2023-01-11",
+   "name": "Roe Finance",
+   "chains": [
+    "Ethereum",
+    "Polygon"
+   ],
+   "usd": 80000
+  },
+  {
+   "date": "2023-02-10",
+   "name": "dForce Lending",
+   "chains": [
+    "Arbitrum",
+    "Optimism"
+   ],
+   "usd": 3650000
+  },
+  {
+   "date": "2023-02-20",
+   "name": "Dexible V2",
+   "chains": [
+    "Ethereum",
+    "Arbitrum"
+   ],
+   "usd": 2047635
+  },
+  {
+   "date": "2023-03-18",
+   "name": "Zircon Gamma",
+   "chains": [
+    "BSC",
+    "Moonriver"
+   ],
+   "usd": 350000
+  },
+  {
+   "date": "2023-04-10",
+   "name": "SushiSwap",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Optimism",
+    "BSC"
+   ],
+   "usd": 3300000
+  },
+  {
+   "date": "2023-04-23",
+   "name": "FilDA",
+   "chains": [
+    "Elastos",
+    "REI Network"
+   ],
+   "usd": 700000
+  },
+  {
+   "date": "2023-05-05",
+   "name": "DEUS Finance",
+   "chains": [
+    "Arbitrum",
+    "BSC",
+    "Ethereum"
+   ],
+   "usd": 6500000
+  },
+  {
+   "date": "2023-06-15",
+   "name": "Hashflow",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Avalanche",
+    "BSC",
+    "Polygon"
+   ],
+   "usd": 605000
+  },
+  {
+   "date": "2023-07-10",
+   "name": "Arcadia V1",
+   "chains": [
+    "Ethereum",
+    "Optimism"
+   ],
+   "usd": 455000
+  },
+  {
+   "date": "2023-07-11",
+   "name": "Libertify",
+   "chains": [
+    "Ethereum",
+    "Polygon"
+   ],
+   "usd": 230
+  },
+  {
+   "date": "2023-07-30",
+   "name": "Kannagi",
+   "chains": [
+    "zkSync Era",
+    "Ethereum"
+   ],
+   "usd": 2130000
+  },
+  {
+   "date": "2023-11-22",
+   "name": "KyberSwap Elastic",
+   "chains": [
+    "Ethereum",
+    "Base",
+    "Polygon",
+    "Optimism",
+    "Arbitrum"
+   ],
+   "usd": 48000000
+  },
+  {
+   "date": "2023-12-20",
+   "name": "Transit Finance",
+   "chains": [
+    "BSC",
+    "Ethereum"
+   ],
+   "usd": 110000
+  },
+  {
+   "date": "2023-12-30",
+   "name": "Locus Finance",
+   "chains": [
+    "Ethereum",
+    "Arbitrum"
+   ],
+   "usd": 321000
+  },
+  {
+   "date": "2024-02-18",
+   "name": "FixedFloat",
+   "chains": [
+    "Ethereum",
+    "Bitcoin"
+   ],
+   "usd": 26100000
+  },
+  {
+   "date": "2024-02-28",
+   "name": "Seneca",
+   "chains": [
+    "Ethereum",
+    "Arbitrum"
+   ],
+   "usd": 6400000
+  },
+  {
+   "date": "2024-04-19",
+   "name": "Hedgey",
+   "chains": [
+    "Arbitrum",
+    "Ethereum"
+   ],
+   "usd": 44700000
+  },
+  {
+   "date": "2024-04-23",
+   "name": "Magpie Protocol",
+   "chains": [
+    "Ethereum",
+    "Polygon",
+    "BSC",
+    "Blast",
+    "Avalanche",
+    "Arbitrum",
+    "Optimism",
+    "Base",
+    "zkSync Era",
+    "Polygon zkEVM"
+   ],
+   "usd": 129000
+  },
+  {
+   "date": "2024-04-30",
+   "name": "Pike V1",
+   "chains": [
+    "Ethereum",
+    "Optimism",
+    "Arbitrum"
+   ],
+   "usd": 1600000
+  },
+  {
+   "date": "2024-05-05",
+   "name": "GeniusAI",
+   "chains": [
+    "Fantom",
+    "Ethereum"
+   ],
+   "usd": 1270000
+  },
+  {
+   "date": "2024-06-02",
+   "name": "Velocore V2",
+   "chains": [
+    "Linea",
+    "zkSync Era"
+   ],
+   "usd": 6800000
+  },
+  {
+   "date": "2024-09-16",
+   "name": "WXETA",
+   "chains": [
+    "Ethereum",
+    "BSC"
+   ],
+   "usd": 110000
+  },
+  {
+   "date": "2024-10-16",
+   "name": "Radiant V2",
+   "chains": [
+    "BSC",
+    "Arbitrum"
+   ],
+   "usd": 50000000
+  },
+  {
+   "date": "2024-11-11",
+   "name": "DeltaPrime",
+   "chains": [
+    "Arbitrum",
+    "Avalanche"
+   ],
+   "usd": 4800000
+  },
+  {
+   "date": "2024-12-01",
+   "name": "Clipper",
+   "chains": [
+    "Optimism",
+    "Base"
+   ],
+   "usd": 450000
+  },
+  {
+   "date": "2024-12-17",
+   "name": "GemPad",
+   "chains": [
+    "Ethereum",
+    "Base",
+    "BSC"
+   ],
+   "usd": 1900000
+  },
+  {
+   "date": "2025-04-01",
+   "name": "Zapper",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Optimism",
+    "Polygon",
+    "Base"
+   ],
+   "usd": null
+  },
+  {
+   "date": "2025-04-14",
+   "name": "KiloEx",
+   "chains": [
+    "BSC",
+    "Base",
+    "Taiko"
+   ],
+   "usd": 7500000
+  },
+  {
+   "date": "2025-05-09",
+   "name": "LND",
+   "chains": [
+    "Sonic",
+    "Hyperliquid L1"
+   ],
+   "usd": 1180000
+  },
+  {
+   "date": "2025-08-25",
+   "name": "Panoptic V1.1",
+   "chains": [
+    "Base",
+    "Unichain",
+    "Ethereum"
+   ],
+   "usd": 0
+  },
+  {
+   "date": "2025-09-02",
+   "name": "Bunni V2",
+   "chains": [
+    "Ethereum",
+    "Unichain"
+   ],
+   "usd": 8400000
+  },
+  {
+   "date": "2025-09-22",
+   "name": "UXLINK",
+   "chains": [
+    "Ethereum",
+    "Arbitrum"
+   ],
+   "usd": 11300000
+  },
+  {
+   "date": "2025-11-03",
+   "name": "Balancer V2",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Base",
+    "Polygon",
+    "Sonic",
+    "Optimism"
+   ],
+   "usd": 128000000
+  },
+  {
+   "date": "2025-11-04",
+   "name": "Moonwell Lending",
+   "chains": [
+    "Base",
+    "Optimism"
+   ],
+   "usd": 1000000
+  },
+  {
+   "date": "2025-11-11",
+   "name": "Polymarket",
+   "chains": [
+    "Polygon",
+    "Ethereum"
+   ],
+   "usd": 500000
+  },
+  {
+   "date": "2025-11-21",
+   "name": "Aerodrome V1",
+   "chains": [
+    "Ethereum",
+    "Optimism"
+   ],
+   "usd": 700000
+  },
+  {
+   "date": "2026-01-25",
+   "name": "Aperture LM",
+   "chains": [
+    "Ethereum",
+    "Base",
+    "BSC"
+   ],
+   "usd": 3670000
+  },
+  {
+   "date": "2026-01-25",
+   "name": "Matcha",
+   "chains": [
+    "Base",
+    "Ethereum"
+   ],
+   "usd": 13430000
+  },
+  {
+   "date": "2026-02-28",
+   "name": "Wise Lending V2",
+   "chains": [
+    "Arbitrum",
+    "Ethereum"
+   ],
+   "usd": 66000
+  },
+  {
+   "date": "2026-03-02",
+   "name": "FOOM Cash",
+   "chains": [
+    "Ethereum",
+    "Base"
+   ],
+   "usd": 2260000
+  },
+  {
+   "date": "2026-03-12",
+   "name": "Stake DAO Yield",
+   "chains": [
+    "Arbitrum",
+    "Base"
+   ],
+   "usd": 176000
+  },
+  {
+   "date": "2026-04-07",
+   "name": "SquidMulticall",
+   "chains": [
+    "Arbitrum",
+    "BNB Chain",
+    "Avalanche",
+    "Optimism",
+    "Base"
+   ],
+   "usd": 517000
+  },
+  {
+   "date": "2026-04-25",
+   "name": "Purrlend",
+   "chains": [
+    "MegaETH",
+    "Hyperliquid L1"
+   ],
+   "usd": 1500000
+  },
+  {
+   "date": "2026-04-30",
+   "name": "Wasabi Perps",
+   "chains": [
+    "Ethereum",
+    "Base",
+    "Berachain",
+    "Blast"
+   ],
+   "usd": 5500000
+  },
+  {
+   "date": "2026-05-04",
+   "name": "SquidRouterModule",
+   "chains": [
+    "Ethereum",
+    "Base"
+   ],
+   "usd": 3200000
+  },
+  {
+   "date": "2026-06-08",
+   "name": "Humanity",
+   "chains": [
+    "Ethereum",
+    "BSC"
+   ],
+   "usd": 32000000
+  },
+  {
+   "date": "2026-10-14",
+   "name": "UNCX Network V2",
+   "chains": [
+    "Ethereum",
+    "Base",
+    "BSC",
+    "Robinhood Chain"
+   ],
+   "usd": 86000
+  },
+  {
+   "date": "2026-10-21",
+   "name": "Swell",
+   "chains": [
+    "Ethereum",
+    "Arbitrum",
+    "Base",
+    "Hyperliquid L1"
+   ],
+   "usd": null
+  },
+  {
+   "date": "2026-11-08",
+   "name": "ACryptoS",
+   "chains": [
+    "Arbitrum",
+    "BSC",
+    "Polygon",
+    "Base",
+    "Optimism"
+   ],
+   "usd": 665429
+  },
+  {
+   "date": "2026-11-19",
+   "name": "CALC",
+   "chains": [
+    "Ethereum",
+    "Hyperliquid L1"
+   ],
+   "usd": 26900
+  },
+  {
+   "date": "2026-11-19",
+   "name": "The Moats",
+   "chains": [
+    "Avalanche",
+    "Robinhood Chain"
+   ],
+   "usd": 600000
+  }
+ ]
+}
