@@ -68,7 +68,7 @@ the first drain is its signal to leave everywhere else.
 |---|---|
 | **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere.38-49-216-59.sslip.io/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere.38-49-216-59.sslip.io/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
-| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for about 20 cents a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
+| **Usefulness:** a problem real users have | [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
 | **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere.38-49-216-59.sslip.io/) and its [status page](https://elsewhere.38-49-216-59.sslip.io/app/) reading the contracts from your browser |
 | **Every Second Counts:** latency across the full loop | Every run is timed from the drain's block to the last exit's block, both directions, on both networks: [Full loop, both directions](#full-loop-both-directions) |
 
@@ -122,6 +122,24 @@ attack hit 85 to 121), and the KyberSwap shape appears on at most one pool per t
 The full data, with transaction hashes, is in [`site/data/incidents/`](site/data/incidents).
 
 ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minutes to reach the next chain.
+
+### What was still in reach
+
+The first drain is the signal. Everything below was taken after a watcher reading that drain could already have known.
+
+<!-- reach:start (written by evidence/proof.py from site/data/in-reach.json; do not edit by hand) -->
+**$126.2M was taken in 166 drain transactions after the one the rule fires on**, $92.8M of it on networks Reactive mainnet reads today. Measured block by block from the victims' own balances just before and just after, priced at that minute; a token with no price counts as nothing, so these are floors.
+
+| Incident | Drains after the first alarm | When | Taken |
+|---|---|---|---|
+| Balancer V2 and its copies, 3 Nov 2025 | 147 on Ethereum, Berachain, Polygon, Base, Sonic, Arbitrum, Optimism | up to 4.8 h later | **$55.8M** |
+| Curve pools of four teams, 30 Jul 2023 | 3 on Ethereum | up to 6.0 h later | **$38.8M** |
+| KyberSwap Elastic, 22 Nov 2023 | 15 on Ethereum, Arbitrum, Optimism, Polygon | up to 36 min later | **$30.7M** |
+| CrossCurve, 1 Feb 2026 | 1 on Arbitrum | up to 32 min later | **$799k** |
+<!-- reach:end -->
+
+`python3 evidence/in_reach.py` finds every later drain with the watcher's own rules, on every network the same code
+ran on, and measures it; `python3 evidence/verify.py --only in_reach` reads each one again from its chain.
 
 ## The same code, run by other teams
 

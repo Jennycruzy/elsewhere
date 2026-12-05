@@ -1,0 +1,5879 @@
+{
+ "measuredAt": "2026-12-05T00:27:02Z",
+ "what": "value that left the victims in the drain transactions after the one the watcher's rule first fires on, measured block by block from the victims' balances (CrossCurve: tokens paid to the sender), priced at the block's time (DefiLlama historical prices); a token with no price counts as nothing",
+ "drains": 166,
+ "blocks": 146,
+ "usd": 126162233.0,
+ "usdOnNetworksReactiveServes": 92821089.3,
+ "byIncident": {
+  "balancer-2025-11-03": 55842734.34,
+  "crosscurve-2026-02-01": 799327.37,
+  "curve-2023-07-30": 38771854.29,
+  "kyber-2023-11-22": 30748317.0
+ },
+ "rows": [
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x1dc60f917e4d841f281e827cf82f93c7355e08f5855e9ae5b0a1764b38ed4b87"
+   ],
+   "block": 23717398,
+   "timestamp": 1762156019,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:46:59",
+   "secondsAfterFirstAlarm": 12,
+   "victims": [
+    "0xdacf5fa19b1f720111609043ac67a9818262850c000000000000000000000635",
+    "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2"
+   ],
+   "label": null,
+   "usd": 1046957.86,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 268.5370711414401,
+     "usd": 997222.95
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 10.956795326731383,
+     "usd": 49734.9
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xe1d5f36f0aa6f6a07865ac4feaae5bda839f489372eb3ece7d53fb10100a1eb1"
+   ],
+   "block": 23717399,
+   "timestamp": 1762156031,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:47:11",
+   "secondsAfterFirstAlarm": 24,
+   "victims": [
+    "0xdacf5fa19b1f720111609043ac67a9818262850c000000000000000000000635",
+    "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2"
+   ],
+   "label": null,
+   "usd": 18151.76,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.7707993536635543,
+     "usd": 2862.39
+    },
+    {
+     "token": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+     "symbol": "osETH",
+     "amount": 3.847535698152216,
+     "usd": 15104.79
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.0406625536299844,
+     "usd": 184.57
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x78ef0d388ab399dca877af4eb1eca244375456c1c75f07229e1f1c26abf4c596"
+   ],
+   "block": 23717401,
+   "timestamp": 1762156055,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:47:35",
+   "secondsAfterFirstAlarm": 48,
+   "victims": [
+    "0xdacf5fa19b1f720111609043ac67a9818262850c000000000000000000000635",
+    "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2"
+   ],
+   "label": null,
+   "usd": 398.59,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.04840222728640876,
+     "usd": 179.74
+    },
+    {
+     "token": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+     "symbol": "osETH",
+     "amount": 0.05561495767300109,
+     "usd": 218.34
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.000112263737972387,
+     "usd": 0.51
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x4ffc4dc12e8b7c469f999e92525c518543a5e58927620b93a024f8e49c0e8615"
+   ],
+   "block": 12623718,
+   "timestamp": 1762156073,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:47:53",
+   "secondsAfterFirstAlarm": 66,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x1e1ff653525875bf0f4d41d897fe46f0fa3c2dc70000000000000000000001be",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 12853210.63,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 97873.60266322397,
+     "usd": 169419.31
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 111985.48995932023,
+     "usd": 199420.5
+    },
+    {
+     "token": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+     "symbol": "sUSDe",
+     "amount": 5719262.373329619,
+     "usd": 6876203.06
+    },
+    {
+     "token": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+     "symbol": "USDe",
+     "amount": 2151961.823215407,
+     "usd": 2148812.98
+    },
+    {
+     "token": "0xfcbd14dc51f0a4d49d5e53c2e0950e0bc26d0dce",
+     "symbol": "HONEY",
+     "amount": 3206609.1923011467,
+     "usd": 3201093.86
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 2.6593916499901695,
+     "usd": 9879.39
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 66.18038960520194,
+     "usd": 248381.54
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x29970a8aacba2fc2111d187f3efec76071b81cd86e2d33cdeb2ee94aaa9c4602",
+    "0xdf342e1013d611c6a5633473f9db2e2608f0300fdcc5cabf868c3b88054644a5"
+   ],
+   "block": 12623727,
+   "timestamp": 1762156090,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:10",
+   "secondsAfterFirstAlarm": 83,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 55294.6,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 11932.624699787726,
+     "usd": 20655.39
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 11831.379852272803,
+     "usd": 21068.98
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 1.4828328877598809,
+     "usd": 5508.58
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 2.1479977903466443,
+     "usd": 8061.65
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x7c22aec178ce8a17f295e5f31db699797943fd69f9c2d2542256b953933e0db0"
+   ],
+   "block": 78525619,
+   "timestamp": 1762156091,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:11",
+   "secondsAfterFirstAlarm": 84,
+   "victims": [
+    "0xcd78a20c597e367a4e478a2411ceb790604d7c8f000000000000000000000c22",
+    "0x951d84e358dd8ad6b3ae6220981bcfc4baf95c84000000000000000000000d62",
+    "0x8159462d255c1d24915cb51ec361f700174cd99400000000000000000000075d"
+   ],
+   "label": null,
+   "usd": 3491147.05,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 7977707.716900348,
+     "usd": 1457378.4
+    },
+    {
+     "token": "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+     "symbol": "MaticX",
+     "amount": 6827761.938399543,
+     "usd": 1457773.03
+    },
+    {
+     "token": "0xf33687811f3ad0cd6b48dd4b39f9f977bd7165a2",
+     "symbol": "TruMATIC",
+     "amount": 2865691.3619688065,
+     "usd": 575995.61
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "raw": "67072233665108250489365",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x167993d4cc39771923a6cd11d2d6e73a1b68c7464ea3c76ba41fbd32df7a96da"
+   ],
+   "block": 78525620,
+   "timestamp": 1762156093,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:13",
+   "secondsAfterFirstAlarm": 86,
+   "victims": [
+    "0xcd78a20c597e367a4e478a2411ceb790604d7c8f000000000000000000000c22",
+    "0x951d84e358dd8ad6b3ae6220981bcfc4baf95c84000000000000000000000d62"
+   ],
+   "label": null,
+   "usd": 233159.38,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 515456.4826879737,
+     "usd": 94164.29
+    },
+    {
+     "token": "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+     "symbol": "MaticX",
+     "amount": 261520.7998421765,
+     "usd": 55836.45
+    },
+    {
+     "token": "0xf33687811f3ad0cd6b48dd4b39f9f977bd7165a2",
+     "symbol": "TruMATIC",
+     "amount": 413730.6090355246,
+     "usd": 83158.65
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5",
+    "0x8c6c50e7c08933a82866ca6e2b750e125628b322ff4f4d666712998c8bf99c27",
+    "0x438eb9e7cdb8c0e38e4a712f45b6af46593bc200ece890df02ffabf27ba80019",
+    "0xc02e6cc0a25a64fb17bb42205c566353e870ed1bb670a78bf90be709d281d32d"
+   ],
+   "block": 37683374,
+   "timestamp": 1762156095,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:15",
+   "secondsAfterFirstAlarm": 88,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026"
+   ],
+   "label": null,
+   "usd": 3958267.22,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 307.7333017909889,
+     "usd": 1141799.46
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 644.3268832514353,
+     "usd": 2750090.73
+    },
+    {
+     "token": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+     "symbol": "weETH",
+     "amount": 6.1923381875659205,
+     "usd": 24808.36
+    },
+    {
+     "token": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+     "symbol": "cbETH",
+     "amount": 10.126072115690004,
+     "usd": 41568.67
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x33af2570e4a8ac7d7b2f651504f435c527f95497dc5c03a4dec30d28e7a33c73"
+   ],
+   "block": 78525621,
+   "timestamp": 1762156095,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:15",
+   "secondsAfterFirstAlarm": 88,
+   "victims": [
+    "0x8159462d255c1d24915cb51ec361f700174cd99400000000000000000000075d"
+   ],
+   "label": null,
+   "usd": 1596.34,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 8738.384740929636,
+     "usd": 1596.34
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "raw": "5179141945725784282958",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0xe9245fb124c3a6ff6a0e39c6d0db02b74b3a3d805f6bf016f4b9ac56cbfb73ae",
+    "0x927c9e6d9fc26b2ee13b88f553701a4e7514f8220d34e6517c634ddd135cd874",
+    "0xd61f26bd435b31f781165a522fc78a040f864eafc74e07f86314ca265d96287d"
+   ],
+   "block": 37683375,
+   "timestamp": 1762156097,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:17",
+   "secondsAfterFirstAlarm": 90,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026"
+   ],
+   "label": null,
+   "usd": 159591.46,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 16.462041861372168,
+     "usd": 61080.0
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 23.02384363338009,
+     "usd": 98269.47
+    },
+    {
+     "token": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+     "symbol": "weETH",
+     "amount": 0.05899008511098927,
+     "usd": 236.33
+    },
+    {
+     "token": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+     "symbol": "cbETH",
+     "amount": 0.00137854718394748,
+     "usd": 5.66
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0x903335260e7da6d3dd46d0aa6c9c796f582134b79ca637d3597e8c692709191f",
+    "0x21a1e9663ac0049a2fa198cc65cfa1c3f1de438801510cb5d6e601d23984d0c8",
+    "0x545b8c9b6154ca76b42303b5241c71948c6b0aff9a94f9b68f8b5a353459fd11"
+   ],
+   "block": 37683376,
+   "timestamp": 1762156099,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:19",
+   "secondsAfterFirstAlarm": 92,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118",
+    "0xfb4c2e6e6e27b5b4a07a36360c89ede29bb3c9b6000000000000000000000026"
+   ],
+   "label": null,
+   "usd": 6674.02,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 0.6869115182924993,
+     "usd": 2548.68
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 0.9658017506757495,
+     "usd": 4122.2
+    },
+    {
+     "token": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+     "symbol": "weETH",
+     "amount": 0.000781547659781506,
+     "usd": 3.13
+    },
+    {
+     "token": "0x2ae3f1ec7f1f5012cfeab0185bfc7aa3cf0dec22",
+     "symbol": "cbETH",
+     "amount": 5.87002491354e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0x9cb7f6b06578f120d4d3b957aa14db07919224b65a96e44785b7e07d408daaee",
+    "0xcd533b04c63236335a1157d9e260d2fe45da84fcb0aef2accb5e6c334534f04e",
+    "0x5ee0ac40b58ac0ae2f4404a0afb6edce8a814b9dda829c06388209fe2369d649"
+   ],
+   "block": 37683377,
+   "timestamp": 1762156101,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:21",
+   "secondsAfterFirstAlarm": 94,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118"
+   ],
+   "label": null,
+   "usd": 311.65,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 0.04189381892183919,
+     "usd": 155.44
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 0.03659772636469186,
+     "usd": 156.2
+    },
+    {
+     "token": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+     "symbol": "weETH",
+     "amount": 4.3421463554e-08,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0xf2dd4e875ff0cea554194db05ebbbb6b8e71a3377aaa4be13c50d0c3af80be61"
+   ],
+   "block": 78525624,
+   "timestamp": 1762156101,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:21",
+   "secondsAfterFirstAlarm": 94,
+   "victims": [
+    "0x8159462d255c1d24915cb51ec361f700174cd99400000000000000000000075d"
+   ],
+   "label": null,
+   "usd": 216.51,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 1185.2000749496917,
+     "usd": 216.51
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "raw": "702640869464262902857",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0xcba2f515e89ab593ea7641ee48c24f8d89054878cdcec0a09922bf8bf51a552a",
+    "0xa16fee22378fdaa7fda2ab443da68f7a2ee596ccb60e6244143da759d7b43ec8"
+   ],
+   "block": 12623749,
+   "timestamp": 1762156135,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:48:55",
+   "secondsAfterFirstAlarm": 128,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 5769.68,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 1460.6699497849165,
+     "usd": 2528.42
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 1424.3043015883563,
+     "usd": 2536.36
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 0.010483521164724084,
+     "usd": 38.95
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 0.17744196822863476,
+     "usd": 665.96
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x107607ca440d38fe5436592fd3fea73174b1a08c3799672d7bc4ed91ad119ce4"
+   ],
+   "block": 12623752,
+   "timestamp": 1762156141,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:49:01",
+   "secondsAfterFirstAlarm": 134,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6"
+   ],
+   "label": null,
+   "usd": 631.21,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 189.51869608087338,
+     "usd": 328.06
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 170.23962374562856,
+     "usd": 303.16
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x7905bf92c23e771645fa3bf2980d91fffbf6c962e298d80c970314bf5d93479a"
+   ],
+   "block": 12623753,
+   "timestamp": 1762156143,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:49:03",
+   "secondsAfterFirstAlarm": 136,
+   "victims": [
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 38.05,
+   "tokens": [
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 0.001168174389585882,
+     "usd": 4.34
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 0.00898090164620195,
+     "usd": 33.71
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0xeb4252a424ff3424e398ceba2378a895ae9c9a0876987afd6cc6fda8d861ffb1",
+    "0xc2d2b185798af63f1e5fad17c0f874cc72835a35728cc27104c91f54e3c0b8fe"
+   ],
+   "block": 12623756,
+   "timestamp": 1762156149,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:49:09",
+   "secondsAfterFirstAlarm": 142,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 82.04,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 24.84721852131795,
+     "usd": 43.01
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 20.756474725800334,
+     "usd": 36.96
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 3.3031248610612e-05,
+     "usd": 0.12
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 0.000517890046243823,
+     "usd": 1.94
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xd7996c8e187b9bd539a04a4f39de4d8c7c1670c601134329937738b4dfa6f8ad"
+   ],
+   "block": 53333602,
+   "timestamp": 1762156164,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:49:24",
+   "secondsAfterFirstAlarm": 157,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 3414930.34,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 3843733.587680848,
+     "usd": 505477.54
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 21365710.981371816,
+     "usd": 2909452.8
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xe4dfc8b8b54eb7e101d59cd9f87f389186b2e8f6e188557ae9dfdbea2b12e703"
+   ],
+   "block": 396293430,
+   "timestamp": 1762156215,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:15",
+   "secondsAfterFirstAlarm": 208,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 2377274.91,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 192.76688218208704,
+     "usd": 715203.44
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 389.4116350544971,
+     "usd": 1662071.47
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x3fceab4be46463cd92b74895da57b8eff3424ec9714cd0639cf353acde047f07"
+   ],
+   "block": 396293451,
+   "timestamp": 1762156221,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:21",
+   "secondsAfterFirstAlarm": 214,
+   "victims": [
+    "0xf13758d6edd1937dcb3f4fe75889b579d400299a000000000000000000000595",
+    "0x90e6cb5249f5e1572afbf8a96d8a1ca6acffd73900000000000000000000055c"
+   ],
+   "label": null,
+   "usd": 2213837.06,
+   "tokens": [
+    {
+     "token": "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+     "symbol": "weETH",
+     "amount": 224.6104442388917,
+     "usd": 900994.96
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 236.3989236570728,
+     "usd": 877086.99
+    },
+    {
+     "token": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+     "symbol": "rsETH",
+     "amount": 110.85404135514175,
+     "usd": 435755.12
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x7da32ebc615d0f29a24cacf9d18254bea3a2c730084c690ee40238b1d8b55773"
+   ],
+   "block": 396293464,
+   "timestamp": 1762156224,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:24",
+   "secondsAfterFirstAlarm": 217,
+   "victims": [
+    "0x4a2f6ae7f3e5d715689530873ec35593dc28951b000000000000000000000481"
+   ],
+   "label": null,
+   "usd": 1891449.24,
+   "tokens": [
+    {
+     "token": "0x1debd73e752beaf79865fd6446b0c970eae7732f",
+     "symbol": "cbeth",
+     "amount": 379.3345296449162,
+     "usd": 1557210.98
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 36.35770467975065,
+     "usd": 164480.0
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 39.77316417380825,
+     "usd": 169758.26
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xdb9e9aa89d96ee650e9c65ab0b9917718258cedd7bc4bb39d9a3da5973579af5"
+   ],
+   "block": 396293477,
+   "timestamp": 1762156227,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:27",
+   "secondsAfterFirstAlarm": 220,
+   "victims": [
+    "0xfb5e6d0c1dfed2ba000fbc040ab8df3615ac329c000000000000000000000159",
+    "0xb3047330c1cb5eb1a3670fabfb99bdc106d631eb0000000000000000000005e4"
+   ],
+   "label": null,
+   "usd": 1248879.42,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 13.274948067050314,
+     "usd": 60074.88
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 13.812339198050427,
+     "usd": 51246.52
+    },
+    {
+     "token": "0x7788a3538c5fc7f9c7c8a74eac4c898fc8d87d92",
+     "symbol": "sUSDX",
+     "amount": 545166.5001780955,
+     "usd": 606726.27
+    },
+    {
+     "token": "0xf3527ef8de265eaa3716fb312c12847bfba66cef",
+     "symbol": "USDX",
+     "amount": 531710.8977757922,
+     "usd": 530831.74
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x578560e2b89b58498f76e16f1d015376c75adea2fb6ce24641ce3a4911c580d4"
+   ],
+   "block": 396293490,
+   "timestamp": 1762156230,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:30",
+   "secondsAfterFirstAlarm": 223,
+   "victims": [
+    "0xc2598280bfea1fe18dfcabd21c7165c40c6859d30000000000000000000004f3",
+    "0x9791d590788598535278552eecd4b211bfc790cb000000000000000000000498"
+   ],
+   "label": null,
+   "usd": 125242.84,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 19.337231203006496,
+     "usd": 87509.34
+    },
+    {
+     "token": "0x95ab45875cffdba1e5f451b950bc2e42c0053f39",
+     "symbol": "sfrxeth",
+     "amount": 5.039240939613888,
+     "usd": 21056.29
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 4.494964427872474,
+     "usd": 16677.21
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xf585f64d581afb866382f5085a69adbc9aece8916f0f77e8e5c32af36cc8dfea"
+   ],
+   "block": 396293503,
+   "timestamp": 1762156234,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:34",
+   "secondsAfterFirstAlarm": 227,
+   "victims": [
+    "0x3fd4954a851ead144c2ff72b1f5a38ea5976bd54000000000000000000000480",
+    "0xb61371ab661b1acec81c699854d2f911070c059e000000000000000000000516"
+   ],
+   "label": null,
+   "usd": 55175.66,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 5.242697602765589,
+     "usd": 23725.47
+    },
+    {
+     "token": "0xe05a08226c49b636acf99c40da8dc6af83ce5bb3",
+     "symbol": "ankrETH",
+     "amount": 1.8702946950294834,
+     "usd": 8381.56
+    },
+    {
+     "token": "0x2416092f143378750bb29b79ed961ab195cceea5",
+     "symbol": "ezETH",
+     "amount": 5.835044078033703,
+     "usd": 23068.63
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xaf814bff5f7ff293c046373a9d74b7eb74f5733a8766f7d39bdc9c6bbc5fb00e"
+   ],
+   "block": 396293516,
+   "timestamp": 1762156237,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:37",
+   "secondsAfterFirstAlarm": 230,
+   "victims": [
+    "0x7b54c44fbe6db6d97fd22b8756f89c0af16202cc00000000000000000000053c"
+   ],
+   "label": null,
+   "usd": 38813.08,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 3.3955028149745945,
+     "usd": 15366.12
+    },
+    {
+     "token": "0xed65c5085a18fa160af0313e60dcc7905e944dc7",
+     "symbol": "ETHx",
+     "amount": 5.876502013591819,
+     "usd": 23446.96
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x0c654716c1c22eabd1a3dab4cd42560e2fea209f61f6422d6366efc48ec58cba"
+   ],
+   "block": 396293530,
+   "timestamp": 1762156241,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:41",
+   "secondsAfterFirstAlarm": 234,
+   "victims": [
+    "0x2d6ced12420a9af5a83765a8c48be2afcd1a8feb000000000000000000000500"
+   ],
+   "label": null,
+   "usd": 47944.7,
+   "tokens": [
+    {
+     "token": "0x1debd73e752beaf79865fd6446b0c970eae7732f",
+     "symbol": "cbeth",
+     "amount": 9.986875438936982,
+     "usd": 40997.25
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.9715429059163446,
+     "usd": 4396.65
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.5976342381542926,
+     "usd": 2550.8
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xfe3d66d50b4f837994d0a06220e3b14f7652e79c12bc92362f6a760b630c6999"
+   ],
+   "block": 396293578,
+   "timestamp": 1762156253,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:53",
+   "secondsAfterFirstAlarm": 246,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 57986.0,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 4.766733255180807,
+     "usd": 17685.53
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 9.442116814936968,
+     "usd": 40300.47
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x0b2521afe1ef7a21d08cef81ca0c8238c098f348bbe0e0e5aafc7c8a4091c44d"
+   ],
+   "block": 396293585,
+   "timestamp": 1762156254,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:54",
+   "secondsAfterFirstAlarm": 247,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 1442.72,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.14955784642933231,
+     "usd": 554.89
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.20801282331657558,
+     "usd": 887.83
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x1b88421485f1a48a96f1ccab23f28f5ca9685b7e999d181163a3e343a345b3d3"
+   ],
+   "block": 396293589,
+   "timestamp": 1762156255,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:55",
+   "secondsAfterFirstAlarm": 248,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 38.48,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.00498195012815894,
+     "usd": 18.48
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.004683853970081026,
+     "usd": 19.99
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x38021cd82aeaf3f90c751891c57fe92625023c740894e344dd89ebbce80fdcd5"
+   ],
+   "block": 396293590,
+   "timestamp": 1762156256,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:50:56",
+   "secondsAfterFirstAlarm": 249,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 1.05,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.000135604058409651,
+     "usd": 0.5
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.000127449485623663,
+     "usd": 0.54
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x3c9d2d16404a79feed9876a79f168af334726ad3ee1371f581d50ebebfe6b8c6",
+    "0xbc21983ea3422d31cd18625a907349f543f255a22abe2bc6eb5ffcb7ec7ced96"
+   ],
+   "block": 143278745,
+   "timestamp": 1762156267,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:07",
+   "secondsAfterFirstAlarm": 260,
+   "victims": [
+    "0x5f8893506ddc4c271837187d14a9c87964a074dc000000000000000000000106",
+    "0x73a7fe27fe9545d53924e529acf11f3073841b9e000000000000000000000133"
+   ],
+   "label": null,
+   "usd": 1474764.5,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 34.71734596548053,
+     "usd": 156998.56
+    },
+    {
+     "token": "0x484c2d6e3cdd945a8b2df735e079178c1036578c",
+     "symbol": "sfrxETH",
+     "amount": 253.43427406949428,
+     "usd": 1058966.19
+    },
+    {
+     "token": "0x9bcef72be871e61ed4fbbc7630889bee758eb81d",
+     "symbol": "rETH",
+     "amount": 56.759840793593824,
+     "usd": 242260.13
+    },
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 1.5299791637802476,
+     "usd": 5651.4
+    },
+    {
+     "token": "0x87eee96d50fb761ad85b1c982d28a042169d61b1",
+     "symbol": "wrsETH",
+     "amount": 2.778120527391782,
+     "usd": 10888.23
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x415addacb6a9d3a5a3aef0be2589befe1a675eb677016425ded281bddd10bf69"
+   ],
+   "block": 143278746,
+   "timestamp": 1762156269,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:09",
+   "secondsAfterFirstAlarm": 262,
+   "victims": [
+    "0xcb7d357c84b101e3d559ff4845cef63d7d0753ef000000000000000000000150"
+   ],
+   "label": null,
+   "usd": 23572.75,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 2.3295908905676277,
+     "usd": 10534.86
+    },
+    {
+     "token": "0x87eee96d50fb761ad85b1c982d28a042169d61b1",
+     "symbol": "wrsETH",
+     "amount": 3.326603970564036,
+     "usd": 13037.89
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x54b35e8985373045fb51e4a73af920ac0df9f3845f174ca72cbd82249246bdf0"
+   ],
+   "block": 143278747,
+   "timestamp": 1762156271,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:11",
+   "secondsAfterFirstAlarm": 264,
+   "victims": [
+    "0xcb7d357c84b101e3d559ff4845cef63d7d0753ef000000000000000000000150",
+    "0x73a7fe27fe9545d53924e529acf11f3073841b9e000000000000000000000133"
+   ],
+   "label": null,
+   "usd": 2441.93,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 0.022895761737857373,
+     "usd": 103.54
+    },
+    {
+     "token": "0x87eee96d50fb761ad85b1c982d28a042169d61b1",
+     "symbol": "wrsETH",
+     "amount": 0.34618716956821816,
+     "usd": 1356.8
+    },
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 0.2657420733713996,
+     "usd": 981.59
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x962e95dfa66936d96c25e75cf7aba023e0486b3d63f477664899dbbf54d7aa86"
+   ],
+   "block": 396293762,
+   "timestamp": 1762156297,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:37",
+   "secondsAfterFirstAlarm": 290,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 0.03,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 3.892243242635e-06,
+     "usd": 0.01
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 3.656029858565e-06,
+     "usd": 0.02
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x176286a4accf3581a33372a35ad80572e08d140dcd91e55626e2448198810c1a"
+   ],
+   "block": 396293765,
+   "timestamp": 1762156298,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:38",
+   "secondsAfterFirstAlarm": 291,
+   "victims": [
+    "0xf13758d6edd1937dcb3f4fe75889b579d400299a000000000000000000000595",
+    "0x90e6cb5249f5e1572afbf8a96d8a1ca6acffd73900000000000000000000055c"
+   ],
+   "label": null,
+   "usd": 27580.1,
+   "tokens": [
+    {
+     "token": "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+     "symbol": "weETH",
+     "amount": 2.8345225831879555,
+     "usd": 11370.31
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 3.03521853166361,
+     "usd": 11275.1
+    },
+    {
+     "token": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+     "symbol": "rsETH",
+     "amount": 1.2553595127083599,
+     "usd": 4934.68
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xa9d8a1bca27cdae8296c656f62d3193655442cbdd94ad74cf1922e3128bc3ab9"
+   ],
+   "block": 396293771,
+   "timestamp": 1762156299,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:39",
+   "secondsAfterFirstAlarm": 292,
+   "victims": [
+    "0xfb5e6d0c1dfed2ba000fbc040ab8df3615ac329c000000000000000000000159",
+    "0xb3047330c1cb5eb1a3670fabfb99bdc106d631eb0000000000000000000005e4"
+   ],
+   "label": null,
+   "usd": 16891.29,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.08671637318794678,
+     "usd": 392.43
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.08821434240047747,
+     "usd": 327.7
+    },
+    {
+     "token": "0x7788a3538c5fc7f9c7c8a74eac4c898fc8d87d92",
+     "symbol": "sUSDX",
+     "amount": 7290.8111250272805,
+     "usd": 8114.08
+    },
+    {
+     "token": "0xf3527ef8de265eaa3716fb312c12847bfba66cef",
+     "symbol": "USDX",
+     "amount": 8070.426452274446,
+     "usd": 8057.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xcecfa457185075fe7e179918aa66ae00442199e765d8edb92f198a02c16f1e47"
+   ],
+   "block": 396293775,
+   "timestamp": 1762156300,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:40",
+   "secondsAfterFirstAlarm": 293,
+   "victims": [
+    "0xc2598280bfea1fe18dfcabd21c7165c40c6859d30000000000000000000004f3",
+    "0x9791d590788598535278552eecd4b211bfc790cb000000000000000000000498"
+   ],
+   "label": null,
+   "usd": 1655.51,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.25998745173623017,
+     "usd": 1176.56
+    },
+    {
+     "token": "0x95ab45875cffdba1e5f451b950bc2e42c0053f39",
+     "symbol": "sfrxeth",
+     "amount": 0.06391376068094959,
+     "usd": 267.06
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.05704156096641137,
+     "usd": 211.9
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc4f36e828fc5fe444c6726e0499b83aae1af747d5d039c214baaf3268846f29d"
+   ],
+   "block": 396293779,
+   "timestamp": 1762156301,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:41",
+   "secondsAfterFirstAlarm": 294,
+   "victims": [
+    "0x3fd4954a851ead144c2ff72b1f5a38ea5976bd54000000000000000000000480",
+    "0xb61371ab661b1acec81c699854d2f911070c059e000000000000000000000516"
+   ],
+   "label": null,
+   "usd": 662.86,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.07802947536316139,
+     "usd": 353.12
+    },
+    {
+     "token": "0xe05a08226c49b636acf99c40da8dc6af83ce5bb3",
+     "symbol": "ankrETH",
+     "amount": 0.01365158567450333,
+     "usd": 61.18
+    },
+    {
+     "token": "0x2416092f143378750bb29b79ed961ab195cceea5",
+     "symbol": "ezETH",
+     "amount": 0.06287341869181752,
+     "usd": 248.57
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x86d72ebe7a4e4096da0800c0e275c76ff6c3afc120160ec187216b66647a4e4b"
+   ],
+   "block": 396293785,
+   "timestamp": 1762156303,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:51:43",
+   "secondsAfterFirstAlarm": 296,
+   "victims": [
+    "0x7b54c44fbe6db6d97fd22b8756f89c0af16202cc00000000000000000000053c"
+   ],
+   "label": null,
+   "usd": 393.3,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.025823057603202536,
+     "usd": 116.86
+    },
+    {
+     "token": "0xed65c5085a18fa160af0313e60dcc7905e944dc7",
+     "symbol": "ETHx",
+     "amount": 0.06928307896689159,
+     "usd": 276.44
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x2ae386d49f969e7d1a02f9802e7ce60f823e3735721936b2fad2064d667b5647"
+   ],
+   "block": 396293862,
+   "timestamp": 1762156322,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:02",
+   "secondsAfterFirstAlarm": 315,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 0.0,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 1.14461695308e-07,
+     "usd": 0.0
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 1.07664203333e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc305dd202358a2495d50c56116b0a8968049b40cdc99289ce2450fbe9ad67062"
+   ],
+   "block": 396293863,
+   "timestamp": 1762156322,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:02",
+   "secondsAfterFirstAlarm": 315,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 0.0,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 3.521672828e-09,
+     "usd": 0.0
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 3.319771121e-09,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xb343f8c401979bfd3fe43a8c3c1b0d647032e0d4c0ed207dfcae1d87478ce273"
+   ],
+   "block": 396293864,
+   "timestamp": 1762156323,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:03",
+   "secondsAfterFirstAlarm": 316,
+   "victims": [
+    "0xf13758d6edd1937dcb3f4fe75889b579d400299a000000000000000000000595",
+    "0x90e6cb5249f5e1572afbf8a96d8a1ca6acffd73900000000000000000000055c"
+   ],
+   "label": null,
+   "usd": 343.91,
+   "tokens": [
+    {
+     "token": "0x35751007a407ca6feffe80b3cb397736d2cf4dbe",
+     "symbol": "weETH",
+     "amount": 0.0277582729670288,
+     "usd": 111.35
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.048580301909340144,
+     "usd": 180.46
+    },
+    {
+     "token": "0x4186bfc76e2e237523cbc30fd220fe055156b41f",
+     "symbol": "rsETH",
+     "amount": 0.013254110735887552,
+     "usd": 52.1
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x5a5576e073eed88c3353528be6741f4dabfbe15377ab75b05bc79f0565a05942"
+   ],
+   "block": 396293865,
+   "timestamp": 1762156323,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:03",
+   "secondsAfterFirstAlarm": 316,
+   "victims": [
+    "0xfb5e6d0c1dfed2ba000fbc040ab8df3615ac329c000000000000000000000159",
+    "0xb3047330c1cb5eb1a3670fabfb99bdc106d631eb0000000000000000000005e4"
+   ],
+   "label": null,
+   "usd": 239.68,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.000211919044467217,
+     "usd": 0.96
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.000996999701915569,
+     "usd": 3.7
+    },
+    {
+     "token": "0x7788a3538c5fc7f9c7c8a74eac4c898fc8d87d92",
+     "symbol": "sUSDX",
+     "amount": 105.9494820015075,
+     "usd": 117.91
+    },
+    {
+     "token": "0xf3527ef8de265eaa3716fb312c12847bfba66cef",
+     "symbol": "USDX",
+     "amount": 117.29641072476467,
+     "usd": 117.1
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc3aeade89e938ae2b012fe2354c895c017d7275f8cdab36218ba037a33d1fff3"
+   ],
+   "block": 396293866,
+   "timestamp": 1762156323,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:03",
+   "secondsAfterFirstAlarm": 316,
+   "victims": [
+    "0xc2598280bfea1fe18dfcabd21c7165c40c6859d30000000000000000000004f3",
+    "0x9791d590788598535278552eecd4b211bfc790cb000000000000000000000498"
+   ],
+   "label": null,
+   "usd": 22.0,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.001640371890360464,
+     "usd": 7.42
+    },
+    {
+     "token": "0x95ab45875cffdba1e5f451b950bc2e42c0053f39",
+     "symbol": "sfrxeth",
+     "amount": 0.00044737548413454,
+     "usd": 1.87
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.003419656864133115,
+     "usd": 12.7
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xe83cc6ecd37ffe84f83f929b0eaba172af4a250bdaa4c951c0a120caefeb4218"
+   ],
+   "block": 396293867,
+   "timestamp": 1762156323,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:03",
+   "secondsAfterFirstAlarm": 316,
+   "victims": [
+    "0x3fd4954a851ead144c2ff72b1f5a38ea5976bd54000000000000000000000480",
+    "0xb61371ab661b1acec81c699854d2f911070c059e000000000000000000000516"
+   ],
+   "label": null,
+   "usd": 7.97,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.000720368352065794,
+     "usd": 3.26
+    },
+    {
+     "token": "0xe05a08226c49b636acf99c40da8dc6af83ce5bb3",
+     "symbol": "ankrETH",
+     "amount": 0.000177174932078702,
+     "usd": 0.79
+    },
+    {
+     "token": "0x2416092f143378750bb29b79ed961ab195cceea5",
+     "symbol": "ezETH",
+     "amount": 0.000991167586418567,
+     "usd": 3.92
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xbb43c61c06a64b0a78408b73efbd6bea3b180fad0f5fbac29e04c280086967b2"
+   ],
+   "block": 396293868,
+   "timestamp": 1762156324,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:52:04",
+   "secondsAfterFirstAlarm": 317,
+   "victims": [
+    "0x7b54c44fbe6db6d97fd22b8756f89c0af16202cc00000000000000000000053c"
+   ],
+   "label": null,
+   "usd": 3.99,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 8.0253394620948e-05,
+     "usd": 0.36
+    },
+    {
+     "token": "0xed65c5085a18fa160af0313e60dcc7905e944dc7",
+     "symbol": "ETHx",
+     "amount": 0.000909289134400911,
+     "usd": 3.63
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xec04ee95f8b8569fa3c1f97f7cc7896a5bbb8584b322552ea5e39b38116acc8a"
+   ],
+   "block": 53334362,
+   "timestamp": 1762156514,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:55:14",
+   "secondsAfterFirstAlarm": 507,
+   "victims": [
+    "0xd2efc016650695c56b514d6a2133ad85afb86d8a00000000000000000000009e"
+   ],
+   "label": null,
+   "usd": 24367.53,
+   "tokens": [
+    {
+     "token": "0x9f0df7799f6fdad409300080cff680f5a23df4b1",
+     "symbol": "wOS",
+     "amount": 62180.844854195675,
+     "usd": 8623.55
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 115616.69506198722,
+     "usd": 15743.98
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x48e5994a82d9a24a90f3039ae9870065f968d3760da8de2569295a6fb2152813",
+    "0xe52c5f3e13effc7ee3115701d93f773b995e4d89c276b6eb9319157f0e2f4dc8"
+   ],
+   "block": 143279010,
+   "timestamp": 1762156797,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:59:57",
+   "secondsAfterFirstAlarm": 790,
+   "victims": [
+    "0xa71021492a3966eec735ed1b505afa097c7cfe6f00000000000000000000010d",
+    "0x2bb4712247d5f451063b5e4f6948abdfb925d93d000000000000000000000136"
+   ],
+   "label": null,
+   "usd": 76038.48,
+   "tokens": [
+    {
+     "token": "0x484c2d6e3cdd945a8b2df735e079178c1036578c",
+     "symbol": "sfrxETH",
+     "amount": 1.2639424903068566,
+     "usd": 5291.14
+    },
+    {
+     "token": "0x6806411765af15bddd26f8f544a34cc40cb9838b",
+     "symbol": "frxETH",
+     "amount": 10.741685473466115,
+     "usd": 39469.54
+    },
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 3.7638076668969846,
+     "usd": 16976.99
+    },
+    {
+     "token": "0x5a7facb970d094b6c7ff1df0ea68d99e6e73cbff",
+     "symbol": "weETH",
+     "amount": 3.561837726162471,
+     "usd": 14300.81
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x1c17f120a9bf6e3bdc9116f348a8b79a472bc16fc67c789da4168d78da38ff61"
+   ],
+   "block": 143279011,
+   "timestamp": 1762156799,
+   "kind": "balancer",
+   "utc": "2025-11-03 07:59:59",
+   "secondsAfterFirstAlarm": 792,
+   "victims": [
+    "0xcb7d357c84b101e3d559ff4845cef63d7d0753ef000000000000000000000150"
+   ],
+   "label": null,
+   "usd": 2.29,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 0.000248347861881664,
+     "usd": 1.12
+    },
+    {
+     "token": "0x87eee96d50fb761ad85b1c982d28a042169d61b1",
+     "symbol": "wrsETH",
+     "amount": 0.000298535978995564,
+     "usd": 1.17
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0xf56b66382eec17e370821c3efdd8ca867ad15bc3b006ab6c335db89506f8634d"
+   ],
+   "block": 143279013,
+   "timestamp": 1762156803,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:00:03",
+   "secondsAfterFirstAlarm": 796,
+   "victims": [
+    "0xa71021492a3966eec735ed1b505afa097c7cfe6f00000000000000000000010d"
+   ],
+   "label": null,
+   "usd": 537.48,
+   "tokens": [
+    {
+     "token": "0x484c2d6e3cdd945a8b2df735e079178c1036578c",
+     "symbol": "sfrxETH",
+     "amount": 0.021245835704944652,
+     "usd": 88.94
+    },
+    {
+     "token": "0x6806411765af15bddd26f8f544a34cc40cb9838b",
+     "symbol": "frxETH",
+     "amount": 0.12207163377860104,
+     "usd": 448.54
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x74921e1cb82194f89af311dcd6a498c491af1df9d356f6646982a2928d2c51d6"
+   ],
+   "block": 143279014,
+   "timestamp": 1762156805,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:00:05",
+   "secondsAfterFirstAlarm": 798,
+   "victims": [
+    "0x2bb4712247d5f451063b5e4f6948abdfb925d93d000000000000000000000136"
+   ],
+   "label": null,
+   "usd": 340.3,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "symbol": "wstETH",
+     "amount": 0.040113742758025824,
+     "usd": 180.94
+    },
+    {
+     "token": "0x5a7facb970d094b6c7ff1df0ea68d99e6e73cbff",
+     "symbol": "weETH",
+     "amount": 0.03969106314297121,
+     "usd": 159.36
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x4f9396ca107be74851305784ba386842fd80e4fcdb7342ffa4ed8a096ab09a7b",
+    "0x1dca3f88f670ef716f02a17412ae4f8c1f7ebd58930d1c8f45e9c8af94c3e70a"
+   ],
+   "block": 12624347,
+   "timestamp": 1762157331,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:08:51",
+   "secondsAfterFirstAlarm": 1324,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 51.17,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 12.003980414347692,
+     "usd": 20.78
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 17.000682519429503,
+     "usd": 30.27
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 1.3291745816722e-05,
+     "usd": 0.05
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 1.7457966085757e-05,
+     "usd": 0.07
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x2186a65024fe6532e94744e8c019883d3b93e9cda455d62a3174b9e6c928c863"
+   ],
+   "block": 23717522,
+   "timestamp": 1762157519,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:11:59",
+   "secondsAfterFirstAlarm": 1512,
+   "victims": [
+    "0xb91159aa527d4769cb9faf3e4adb760c7e8c8ea700000000000000000000067c",
+    "0x63e0d47a6964ad1565345da9bfa66659f4983f02000000000000000000000681"
+   ],
+   "label": null,
+   "usd": 481727.68,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 38.60893179819873,
+     "usd": 174751.82
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 26.181917795111957,
+     "usd": 104464.58
+    },
+    {
+     "token": "0xd9a442856c234a39a81a089c06451ebaa4306a72",
+     "symbol": "pufETH",
+     "amount": 51.748065840160834,
+     "usd": 202511.28
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x75a9104e8f3e0bdb91b5634e8f6c428581cf01864b139c4f53bdd2f364959ccf",
+    "0x207f5b979b721bda4da63bad2dd666af6c369774d5d4ba1a09b5fc8aa054fe9e"
+   ],
+   "block": 12624478,
+   "timestamp": 1762157593,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:13:13",
+   "secondsAfterFirstAlarm": 1586,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 20.21,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 5.795340547128685,
+     "usd": 10.03
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 5.710363259369234,
+     "usd": 10.17
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 7.47472415077e-07,
+     "usd": 0.0
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 9.80105744701e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x5ba13ea24f65aeb6756030e7abc4fff6f970b01153522a0dd41447837ce5f332",
+    "0xc30ebd616118decca18ee960edd4624e6887b2921f5db37a7c9fc74dd36da423"
+   ],
+   "block": 12624898,
+   "timestamp": 1762158434,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:27:14",
+   "secondsAfterFirstAlarm": 2427,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 38.68,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 9.144119254157307,
+     "usd": 15.83
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 12.831459038271452,
+     "usd": 22.85
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 4.2299107106e-08,
+     "usd": 0.0
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 5.5420389268e-08,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xf9267c1ad9c5eb8f8cd50c1698c2611f3a4d39b1e01a47b263d7f7a6e1aa4a1f"
+   ],
+   "block": 23717605,
+   "timestamp": 1762158515,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:28:35",
+   "secondsAfterFirstAlarm": 2508,
+   "victims": [
+    "0xb91159aa527d4769cb9faf3e4adb760c7e8c8ea700000000000000000000067c",
+    "0x63e0d47a6964ad1565345da9bfa66659f4983f02000000000000000000000681"
+   ],
+   "label": null,
+   "usd": 4923.9,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.35346366186038947,
+     "usd": 1593.51
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 0.3176208459714719,
+     "usd": 1267.29
+    },
+    {
+     "token": "0xd9a442856c234a39a81a089c06451ebaa4306a72",
+     "symbol": "pufETH",
+     "amount": 0.5271883799855517,
+     "usd": 2063.1
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x53bb4cdeae8c1e57a87cffedcad2074b55ed95ace86dcaaf696b8dfffb32d0c1"
+   ],
+   "block": 23717606,
+   "timestamp": 1762158527,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:28:47",
+   "secondsAfterFirstAlarm": 2520,
+   "victims": [
+    "0xdd59f89b5b07b7844d72996fc9d83d81acc8219600000000000000000000059e"
+   ],
+   "label": null,
+   "usd": 119528.74,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 12.255997959138131,
+     "usd": 45358.81
+    },
+    {
+     "token": "0xf1376bcef0f78459c0ed0ba5ddce976f1ddf51f4",
+     "symbol": "uniETH",
+     "amount": 18.09026223369912,
+     "usd": 74169.93
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xacd180e279a821b16fb85d9f97526d86420215cced4180944f04e34abfc5a306"
+   ],
+   "block": 23717607,
+   "timestamp": 1762158539,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:28:59",
+   "secondsAfterFirstAlarm": 2532,
+   "victims": [
+    "0xb819feef8f0fcdc268afe14162983a69f6bf179e000000000000000000000689",
+    "0xb54e6aadbf1ac1a3ef2a56e358706f0f8e320a0300000000000000000000059f"
+   ],
+   "label": null,
+   "usd": 29921.13,
+   "tokens": [
+    {
+     "token": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+     "symbol": "sUSDe",
+     "amount": 10168.435870141859,
+     "usd": 12240.71
+    },
+    {
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "amount": 5370.414986,
+     "usd": 5369.27
+    },
+    {
+     "token": "0x4bc3263eb5bb2ef7ad9ab6fb68be80e43b43801f",
+     "raw": "3951676035075656325",
+     "usd": null
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 3.326487162237928,
+     "usd": 12311.16
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x0861b2a70d67d0f8c81030e9ef1bc645e9799b2535df401a425465ea5efae457"
+   ],
+   "block": 23717609,
+   "timestamp": 1762158563,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:29:23",
+   "secondsAfterFirstAlarm": 2556,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 26216.44,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.8274514889160296,
+     "usd": 3062.35
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 5.676312123018972,
+     "usd": 23154.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x8e260bf89637eb61a7ee298ed6b21aa15f623486431c418df7dc3f6577c8f32a"
+   ],
+   "block": 23717627,
+   "timestamp": 1762158779,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:32:59",
+   "secondsAfterFirstAlarm": 2772,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 4935289.47,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 697.3314068748342,
+     "usd": 2959473.9
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 494.2155931334256,
+     "usd": 1975815.57
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x00b08e5e77da0179c3aae423beea1ecdbd4e27f9072ef002344a766681f020d2"
+   ],
+   "block": 23717629,
+   "timestamp": 1762158803,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:33:23",
+   "secondsAfterFirstAlarm": 2796,
+   "victims": [
+    "0x596192bb6e41802428ac943d2f1476c1af25cc0e000000000000000000000659",
+    "0xdfe6e7e18f6cc65fa13c8d8966013d4fda74b6ba000000000000000000000558"
+   ],
+   "label": null,
+   "usd": 5059784.91,
+   "tokens": [
+    {
+     "token": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+     "symbol": "ezETH",
+     "amount": 752.2348704364108,
+     "usd": 2963541.2
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 435.11670649959285,
+     "usd": 1610332.18
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 14.968306072723204,
+     "usd": 67502.79
+    },
+    {
+     "token": "0xe95a203b1a91a908f9b9ce46459d101078c2c3cb",
+     "symbol": "ankrETH",
+     "amount": 93.27426994597313,
+     "usd": 418408.74
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xa4ee77dbc66c106e5a552859f91b2a04cb8d26a94903644919acb53f540847b4"
+   ],
+   "block": 23717631,
+   "timestamp": 1762158827,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:33:47",
+   "secondsAfterFirstAlarm": 2820,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 52871.48,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 6.225119272163926,
+     "usd": 26419.4
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 6.61652287665074,
+     "usd": 26452.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x3e173ab0ba9183efa8a42caa783bdb5ec75daffcc8505cc1302009d11daf1ccf"
+   ],
+   "block": 23717632,
+   "timestamp": 1762158839,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:33:59",
+   "secondsAfterFirstAlarm": 2832,
+   "victims": [
+    "0x848a5564158d84b8a8fb68ab5d004fae11619a5400000000000000000000066a"
+   ],
+   "label": null,
+   "usd": 523782.28,
+   "tokens": [
+    {
+     "token": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+     "symbol": "ezETH",
+     "amount": 31.662310067848065,
+     "usd": 124738.38
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 28.11845045258936,
+     "usd": 112414.24
+    },
+    {
+     "token": "0xfae103dc9cf190ed75350761e95403b7b8afa6c0",
+     "symbol": "rswETH",
+     "amount": 73.9994825834742,
+     "usd": 286629.66
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xb8a978185e834620f5572aaa9b3858630abfcdbe09459c512f54b3a26ef643d4"
+   ],
+   "block": 23717633,
+   "timestamp": 1762158851,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:34:11",
+   "secondsAfterFirstAlarm": 2844,
+   "victims": [
+    "0x5aee1e99fe86960377de9f88689616916d5dcabe000000000000000000000467"
+   ],
+   "label": null,
+   "usd": 6049.23,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.622741081309482,
+     "usd": 2808.38
+    },
+    {
+     "token": "0xac3e018457b222d93114458476f3e3416abbe38f",
+     "raw": "4973650444817377070",
+     "usd": null
+    },
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 0.7636292495762435,
+     "usd": 3240.84
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x14fb45dd869208edffcb221add152a20292283be172ddb6ccfd2d73e3710b6f4"
+   ],
+   "block": 23717662,
+   "timestamp": 1762159199,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:39:59",
+   "secondsAfterFirstAlarm": 3192,
+   "victims": [
+    "0xb54e6aadbf1ac1a3ef2a56e358706f0f8e320a0300000000000000000000059f",
+    "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2"
+   ],
+   "label": null,
+   "usd": 134.4,
+   "tokens": [
+    {
+     "token": "0x4bc3263eb5bb2ef7ad9ab6fb68be80e43b43801f",
+     "raw": "38424746528125687",
+     "usd": null
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.03633581829686736,
+     "usd": 134.4
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 5.26708399666e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Berachain",
+   "reactiveServes": false,
+   "txs": [
+    "0x9b4df1fd3debbde7b29145a016078e29056a122cb657df6e99a847adc54452c7",
+    "0x2b3d49213650f5be309985a7383592640fe97efda24db21a0230964418d8d777"
+   ],
+   "block": 12625282,
+   "timestamp": 1762159201,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:40:01",
+   "secondsAfterFirstAlarm": 3194,
+   "victims": [
+    "0x62c030b29a6fef1b32677499e4a1f1852a8808c00000000000000000000000c6",
+    "0x258d8933b625566fbe057874121783a2808adafa0000000000000000000000c1"
+   ],
+   "label": null,
+   "usd": 23.67,
+   "tokens": [
+    {
+     "token": "0x6969696969696969696969696969696969696969",
+     "symbol": "WBERA",
+     "amount": 7.028714066668331,
+     "usd": 12.14
+    },
+    {
+     "token": "0x9b6761bf2397bb5a6624a856cc84a3a14dcd3fe5",
+     "symbol": "iBERA",
+     "amount": 6.493295712621204,
+     "usd": 11.53
+    },
+    {
+     "token": "0x2f6f07cdcf3588944bf4c42ac74ff24bf56e7590",
+     "symbol": "WETH",
+     "amount": 2.454050164e-09,
+     "usd": 0.0
+    },
+    {
+     "token": "0x6fc6545d5cde268d5c7f1e476d444f39c995120d",
+     "symbol": "beraETH",
+     "amount": 3.216442566e-09,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x6256d6e9e6effe2692ba97f7f5047c0e3f6d8cc6407e84b80cf9e7c89636c422"
+   ],
+   "block": 23717697,
+   "timestamp": 1762159619,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:46:59",
+   "secondsAfterFirstAlarm": 3612,
+   "victims": [
+    "0x42ed016f826165c2e5976fe5bc3df540c5ad0af700000000000000000000058b"
+   ],
+   "label": null,
+   "usd": 1777675.22,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 189.33658998811546,
+     "usd": 852393.24
+    },
+    {
+     "token": "0xac3e018457b222d93114458476f3e3416abbe38f",
+     "raw": "2119762480050278350248",
+     "usd": null
+    },
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 218.02124477596223,
+     "usd": 925281.98
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x2a0ead4ee9b17a1afa5bfe3dc152833a957f2d25dd9b4b86d68f2c87bdacf69c"
+   ],
+   "block": 23717706,
+   "timestamp": 1762159727,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:48:47",
+   "secondsAfterFirstAlarm": 3720,
+   "victims": [
+    "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f"
+   ],
+   "label": null,
+   "usd": 7540438.8,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 1176.5285148278579,
+     "usd": 4592932.42
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 797.8179023225954,
+     "usd": 2947506.38
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x32a604f4404bdda461e9bddbd9a2e62f1c9f01f4850cbed38bf1b47f334f22ef",
+    "0xed0c8654af364a30957550cdf5eb664951cd277b1bc585902914ffe75247ee3a"
+   ],
+   "block": 23717709,
+   "timestamp": 1762159763,
+   "kind": "balancer",
+   "utc": "2025-11-03 08:49:23",
+   "secondsAfterFirstAlarm": 3756,
+   "victims": [
+    "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f"
+   ],
+   "label": null,
+   "usd": 90819.28,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 11.684430884294256,
+     "usd": 45613.69
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 12.238048469762946,
+     "usd": 45205.59
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x766569fdd544f2a4c0b1350dc9a04067697e7c5183b68ab0b0ce50b817df6c50"
+   ],
+   "block": 23717911,
+   "timestamp": 1762162187,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:29:47",
+   "secondsAfterFirstAlarm": 6180,
+   "victims": [
+    "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f"
+   ],
+   "label": null,
+   "usd": 12.76,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 0.001637601103764104,
+     "usd": 6.39
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.001715371646015221,
+     "usd": 6.36
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x338e71bfebbe9927ca41c938eb8ce5a4d0900bdc417f30195634fddf67b9e7de"
+   ],
+   "block": 23717914,
+   "timestamp": 1762162223,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:30:23",
+   "secondsAfterFirstAlarm": 6216,
+   "victims": [
+    "0x58aadfb1afac0ad7fca1148f3cde6aedf5236b6d00000000000000000000067f"
+   ],
+   "label": null,
+   "usd": 0.15,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 1.9523482174463e-05,
+     "usd": 0.08
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 2.0392766725573e-05,
+     "usd": 0.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x625a63f1f6f43dd321da295f404165a0e4e7bbb31a5e3363937a9b17f46d7ec9"
+   ],
+   "block": 23717950,
+   "timestamp": 1762162655,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:37:35",
+   "secondsAfterFirstAlarm": 6648,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 568.14,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 0.06667231770724151,
+     "usd": 284.1
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 0.0708337512999065,
+     "usd": 284.03
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xcb52dba0c984adae17d3927153cff3d5a04972d512239540763ff1febbec7737"
+   ],
+   "block": 23717977,
+   "timestamp": 1762162979,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:42:59",
+   "secondsAfterFirstAlarm": 6972,
+   "victims": [
+    "0x37b18b10ce5635a84834b26095a0ae5639dcb7520000000000000000000005cb"
+   ],
+   "label": null,
+   "usd": 1071.12,
+   "tokens": [
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 0.19810127545246178,
+     "usd": 785.99
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.07698450975689416,
+     "usd": 285.13
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xd9ea231fc39b7c2e2b30289cb67691e47cc15665912c5dbd9392a507b3e71257"
+   ],
+   "block": 23717978,
+   "timestamp": 1762162991,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:43:11",
+   "secondsAfterFirstAlarm": 6984,
+   "victims": [
+    "0x37b18b10ce5635a84834b26095a0ae5639dcb7520000000000000000000005cb"
+   ],
+   "label": null,
+   "usd": 0.16,
+   "tokens": [
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 2.0935810852277e-05,
+     "usd": 0.08
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 2.0941925910446e-05,
+     "usd": 0.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0x63dfb0ae5f44905727243b63396efb759d8f406d8a77388fec89299fa58101a9"
+   ],
+   "block": 53349677,
+   "timestamp": 1762163118,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:45:18",
+   "secondsAfterFirstAlarm": 7111,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 103126.45,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 65642.75360825892,
+     "usd": 8526.63
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 712855.9133967805,
+     "usd": 94599.82
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xaf786f37c9d96ddfb0da98eafd2e79f4cd64b531284a9eed7f0c509f7c36a4b4"
+   ],
+   "block": 23717997,
+   "timestamp": 1762163219,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:46:59",
+   "secondsAfterFirstAlarm": 7212,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 6.21,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 0.000733425394757665,
+     "usd": 3.12
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 0.000771526628569439,
+     "usd": 3.09
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0x920041a7381f958b3e9636510c6a0be290aae44d190bd006487ab51dc140c130"
+   ],
+   "block": 53350065,
+   "timestamp": 1762163272,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:47:52",
+   "secondsAfterFirstAlarm": 7265,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 3818.73,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 2696.5251825546293,
+     "usd": 349.56
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 26036.220474495443,
+     "usd": 3469.16
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xe0eb584ca23043e8ee19aadd322e1193493fe2d187504a4dd87313613ab0bbbe"
+   ],
+   "block": 53350067,
+   "timestamp": 1762163273,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:47:53",
+   "secondsAfterFirstAlarm": 7266,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 153.05,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 283.1740979744637,
+     "usd": 36.71
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 873.1255278809747,
+     "usd": 116.34
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xafd47c880d08cc3012ba4ea831808bee83bea7b11339326799be56e2f69d98ba"
+   ],
+   "block": 53350260,
+   "timestamp": 1762163350,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:49:10",
+   "secondsAfterFirstAlarm": 7343,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 6.19,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 6.445736515833144,
+     "usd": 0.84
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 40.21013834557195,
+     "usd": 5.36
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xc240569856f48e1df5d728bc7bf63ec19d246434d3f8f2a3d09fa5f7ad96a969"
+   ],
+   "block": 53350268,
+   "timestamp": 1762163353,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:49:13",
+   "secondsAfterFirstAlarm": 7346,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 0.26,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 0.4916935897912481,
+     "usd": 0.06
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 1.5045320133092748,
+     "usd": 0.2
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x9b9f3a82d403a71c3255becea34220c2f049ba94ccd548616fc2b2165967c08d"
+   ],
+   "block": 78529365,
+   "timestamp": 1762163583,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:53:03",
+   "secondsAfterFirstAlarm": 7576,
+   "victims": [
+    "0x8159462d255c1d24915cb51ec361f700174cd99400000000000000000000075d"
+   ],
+   "label": null,
+   "usd": 54.63,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 117.89497978452277,
+     "usd": 21.25
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "symbol": "stMATIC",
+     "amount": 160.84551382080627,
+     "usd": 33.39
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x51f5d7dd9ac1829b0d3e014f18d47be1e6bd14fa9aab297bee863ea7a3d31dae"
+   ],
+   "block": 23718042,
+   "timestamp": 1762163759,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:55:59",
+   "secondsAfterFirstAlarm": 7752,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 0.07,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 2.526546103748e-06,
+     "usd": 0.01
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 1.4308271894338e-05,
+     "usd": 0.06
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xd1f44ccfe16fb3e6b009cbe0df881dbfb9ebdee9e055ba1a962e0c3849da043c"
+   ],
+   "block": 23718061,
+   "timestamp": 1762163987,
+   "kind": "balancer",
+   "utc": "2025-11-03 09:59:47",
+   "secondsAfterFirstAlarm": 7980,
+   "victims": [
+    "0x05ff47afada98a98982113758878f9a8b9fdda0a000000000000000000000645"
+   ],
+   "label": null,
+   "usd": 0.0,
+   "tokens": [
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 7.1275526885e-08,
+     "usd": 0.0
+    },
+    {
+     "token": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "amount": 1.02550729531e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x3023e68cd030229461ed9760e4f8c5cecc605ca0d8e642476fb82e0bd43265c6"
+   ],
+   "block": 23718091,
+   "timestamp": 1762164347,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:05:47",
+   "secondsAfterFirstAlarm": 8340,
+   "victims": [
+    "0x40c806394d03d350420d13cd7d1de1c806f349560000000000000000000005f5"
+   ],
+   "label": null,
+   "usd": 420.54,
+   "tokens": [
+    {
+     "token": "0x93ef1ea305d11a9b2a3ebb9bb4fcc34695292e7d",
+     "raw": "197614299995569768",
+     "usd": null
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.11334073170415217,
+     "usd": 420.54
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x88126df9ea3fbecabc462641d4fa29867a8f8cd08aa34c523e36988bf34f0937"
+   ],
+   "block": 23718092,
+   "timestamp": 1762164359,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:05:59",
+   "secondsAfterFirstAlarm": 8352,
+   "victims": [
+    "0x40c806394d03d350420d13cd7d1de1c806f349560000000000000000000005f5"
+   ],
+   "label": null,
+   "usd": 0.03,
+   "tokens": [
+    {
+     "token": "0x93ef1ea305d11a9b2a3ebb9bb4fcc34695292e7d",
+     "raw": "6475820669907",
+     "usd": null
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 6.857989099612e-06,
+     "usd": 0.03
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x3dcbae6106080c6b474ed0cd84646663f1d8acc67f687a4e29da1c16a4b621fa"
+   ],
+   "block": 23718098,
+   "timestamp": 1762164431,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:07:11",
+   "secondsAfterFirstAlarm": 8424,
+   "victims": [
+    "0x38fe2b73612527eff3c5ac3bf2dcb73784ad927400000000000000000000068c"
+   ],
+   "label": null,
+   "usd": 3158.39,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.26405297787033655,
+     "usd": 1192.68
+    },
+    {
+     "token": "0xf1617882a71467534d14eee865922de1395c9e89",
+     "symbol": "saETH",
+     "amount": 0.5048811355548828,
+     "usd": 1965.71
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x02ee5994814c7211b861b1c6afcd77d97f468b424e615fa9ee5487ef2eeeb4dd"
+   ],
+   "block": 23718102,
+   "timestamp": 1762164479,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:07:59",
+   "secondsAfterFirstAlarm": 8472,
+   "victims": [
+    "0x47a4f5440ab097cf3ec7abeedf1afecc5749a4e200000000000000000000068d"
+   ],
+   "label": null,
+   "usd": 914.93,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.10753696093186194,
+     "usd": 485.73
+    },
+    {
+     "token": "0xfc87753df5ef5c368b5fba8d4c5043b77e8c5b39",
+     "symbol": "aETH",
+     "amount": 0.11583542387128193,
+     "usd": 429.2
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x0f0501f5e25d1ab88be1ca63c05fbb18a6776b90251ca141e44f5523ffba8e22"
+   ],
+   "block": 23718105,
+   "timestamp": 1762164527,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:08:47",
+   "secondsAfterFirstAlarm": 8520,
+   "victims": [
+    "0x35c5c8c7b77942f9d44b535fa590d8b503b2b00c00000000000000000000060d"
+   ],
+   "label": null,
+   "usd": 12.97,
+   "tokens": [
+    {
+     "token": "0x83f20f44975d03b1b09e64809b757c47f942beea",
+     "symbol": "sDAI",
+     "amount": 11.10631998749254,
+     "usd": 12.97
+    },
+    {
+     "token": "0xa48f322f8b3edff967629af79e027628b9dd1298",
+     "raw": "512041055575061098190",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x6e74b62490498a8eb17af8775acae48552f9e447a512a35c759c4f16861177b5"
+   ],
+   "block": 23718112,
+   "timestamp": 1762164611,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:10:11",
+   "secondsAfterFirstAlarm": 8604,
+   "victims": [
+    "0xdedb11a6a23263469567c2881a9b9f8629ee0041000000000000000000000669"
+   ],
+   "label": null,
+   "usd": 749.61,
+   "tokens": [
+    {
+     "token": "0x6733f0283711f225a447e759d859a70b0c0fd2bc",
+     "symbol": "svETH",
+     "amount": 0.026429755704741834,
+     "usd": 122.79
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.13877423145616596,
+     "usd": 626.82
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x20d9e1657aba1a3cd6c91d534bab6ae0eec0416d0cfa094d9ef6017b68388477"
+   ],
+   "block": 23718120,
+   "timestamp": 1762164707,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:11:47",
+   "secondsAfterFirstAlarm": 8700,
+   "victims": [
+    "0xe3e0022d25194431a98e8bf5034d2617c96e1d44000000000000000000000670"
+   ],
+   "label": null,
+   "usd": 279.56,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.06189378635590614,
+     "usd": 279.56
+    },
+    {
+     "token": "0x7fa768e035f956c41d6aeaa3bd857e7e5141cad5",
+     "raw": "183358189378739620",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x5efc82b87f034ccbe517bf3ec09c860cdb45ff161ba926f7d3bd0e05835deb2b"
+   ],
+   "block": 143282984,
+   "timestamp": 1762164745,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:12:25",
+   "secondsAfterFirstAlarm": 8738,
+   "victims": [
+    "0xa71021492a3966eec735ed1b505afa097c7cfe6f00000000000000000000010d"
+   ],
+   "label": null,
+   "usd": 6.41,
+   "tokens": [
+    {
+     "token": "0x484c2d6e3cdd945a8b2df735e079178c1036578c",
+     "symbol": "sfrxETH",
+     "amount": 0.0001937523307848,
+     "usd": 0.81
+    },
+    {
+     "token": "0x6806411765af15bddd26f8f544a34cc40cb9838b",
+     "symbol": "frxETH",
+     "amount": 0.001534987389959685,
+     "usd": 5.61
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x650dbd855afcd76c2f92eda99b147eb18d8b4962fcf6d0a9363541f4b82de36b"
+   ],
+   "block": 23718126,
+   "timestamp": 1762164779,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:12:59",
+   "secondsAfterFirstAlarm": 8772,
+   "victims": [
+    "0x6aa5a6b9257ca6e18b2da94e1a5fbe57ce2947ca00000000000000000000067b"
+   ],
+   "label": null,
+   "usd": 454.08,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.10051123829451152,
+     "usd": 454.08
+    },
+    {
+     "token": "0xf073bac22dab7faf4a3dd6c6189a70d54110525c",
+     "raw": "134092825150724205",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0xa2fbb4b26921375af17bfa5bf1ba4523eaaaf32c2bc1926a0a6f932708a1b265"
+   ],
+   "block": 143283075,
+   "timestamp": 1762164927,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:15:27",
+   "secondsAfterFirstAlarm": 8920,
+   "victims": [
+    "0xa71021492a3966eec735ed1b505afa097c7cfe6f00000000000000000000010d"
+   ],
+   "label": null,
+   "usd": 0.08,
+   "tokens": [
+    {
+     "token": "0x484c2d6e3cdd945a8b2df735e079178c1036578c",
+     "symbol": "sfrxETH",
+     "amount": 1.896173902821e-06,
+     "usd": 0.01
+    },
+    {
+     "token": "0x6806411765af15bddd26f8f544a34cc40cb9838b",
+     "symbol": "frxETH",
+     "amount": 1.8861056341954e-05,
+     "usd": 0.07
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xeef9169ee663359ee22df9aa7bda0afb03ecd5cfb6d7aa5ecb0fc933c06b9d27"
+   ],
+   "block": 23718147,
+   "timestamp": 1762165031,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:17:11",
+   "secondsAfterFirstAlarm": 9024,
+   "victims": [
+    "0xdacf5fa19b1f720111609043ac67a9818262850c000000000000000000000635",
+    "0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2"
+   ],
+   "label": null,
+   "usd": 51.55,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.01116372716525403,
+     "usd": 41.44
+    },
+    {
+     "token": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+     "symbol": "osETH",
+     "amount": 0.002390355666018747,
+     "usd": 9.34
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.000170528710401827,
+     "usd": 0.77
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xe01565c9726d16eca704c639f5eec240c0d44ca450e0f146c443bd7940bdf29d"
+   ],
+   "block": 396328776,
+   "timestamp": 1762165037,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:17:17",
+   "secondsAfterFirstAlarm": 9030,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 13.73,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.000695875056449441,
+     "usd": 2.58
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.002620884649712106,
+     "usd": 11.15
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xfaff11ec02333fa0c611f917f7b3014b7baf3b7e71382d4d9acb3b6c9a598b7c"
+   ],
+   "block": 23718187,
+   "timestamp": 1762165511,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:25:11",
+   "secondsAfterFirstAlarm": 9504,
+   "victims": [
+    "0x596192bb6e41802428ac943d2f1476c1af25cc0e000000000000000000000659"
+   ],
+   "label": null,
+   "usd": 50906.89,
+   "tokens": [
+    {
+     "token": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+     "symbol": "ezETH",
+     "amount": 5.931181807111879,
+     "usd": 23383.98
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 7.412728783243294,
+     "usd": 27522.91
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xd8dd6cbcbbf1ad57de4394fee889e63174c65737df17f61e26d48dd17de7385a"
+   ],
+   "block": 23718188,
+   "timestamp": 1762165523,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:25:23",
+   "secondsAfterFirstAlarm": 9516,
+   "victims": [
+    "0x596192bb6e41802428ac943d2f1476c1af25cc0e000000000000000000000659"
+   ],
+   "label": null,
+   "usd": 723.06,
+   "tokens": [
+    {
+     "token": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+     "symbol": "ezETH",
+     "amount": 0.09129378559820275,
+     "usd": 359.93
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.0978006011040354,
+     "usd": 363.13
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x922fdb4710352ad09bcd6688d334eec15d7f33a1f7a7687ee4b67a6890e2413a"
+   ],
+   "block": 23718189,
+   "timestamp": 1762165535,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:25:35",
+   "secondsAfterFirstAlarm": 9528,
+   "victims": [
+    "0x596192bb6e41802428ac943d2f1476c1af25cc0e000000000000000000000659"
+   ],
+   "label": null,
+   "usd": 10.27,
+   "tokens": [
+    {
+     "token": "0xbf5495efe5db9ce00f80364c8b423567e58d2110",
+     "symbol": "ezETH",
+     "amount": 0.001296859759311876,
+     "usd": 5.11
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.001389155565678082,
+     "usd": 5.16
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Sonic",
+   "reactiveServes": false,
+   "txs": [
+    "0xe5d12c9017cc7284ebda46e792e98991ba9765f3887573621f15b82fa4db55ed"
+   ],
+   "block": 53355879,
+   "timestamp": 1762165621,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:27:01",
+   "secondsAfterFirstAlarm": 9614,
+   "victims": [
+    "0x374641076b68371e69d03c417dac3e5f236c32fa000000000000000000000006"
+   ],
+   "label": null,
+   "usd": 0.01,
+   "tokens": [
+    {
+     "token": "0x039e2fb66102314ce7b64ce5ce3e5183bc94ad38",
+     "symbol": "wS",
+     "amount": 0.021280784924923083,
+     "usd": 0.0
+    },
+    {
+     "token": "0xe5da20f15420ad15de0fa650600afc998bbe3955",
+     "symbol": "stS",
+     "amount": 0.06487355195918146,
+     "usd": 0.01
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc024cef98315989e63714eccdabc3d7a6a3ee86b493e18103a890ccb1488a3d7"
+   ],
+   "block": 23718216,
+   "timestamp": 1762165859,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:30:59",
+   "secondsAfterFirstAlarm": 9852,
+   "victims": [
+    "0x7761b6e0daa04e70637d81f1da7d186c205c2ade00000000000000000000065d"
+   ],
+   "label": null,
+   "usd": 5338.62,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 0.6909542136905138,
+     "usd": 2706.03
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 0.663259085807171,
+     "usd": 2632.59
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x893fd196f43387857359fc1220257b9b315b02c145221a1613686cb32dfd1c09"
+   ],
+   "block": 23718217,
+   "timestamp": 1762165871,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:31:11",
+   "secondsAfterFirstAlarm": 9864,
+   "victims": [
+    "0x7761b6e0daa04e70637d81f1da7d186c205c2ade00000000000000000000065d"
+   ],
+   "label": null,
+   "usd": 75.27,
+   "tokens": [
+    {
+     "token": "0xa1290d69c65a6fe4df752f95823fae25cb99e5a7",
+     "symbol": "rsETH",
+     "amount": 0.00962689448916883,
+     "usd": 37.7
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 0.00946529809347646,
+     "usd": 37.57
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xb26eab829d8093fef4fa2f9f5d46068a5bcfcb68ed223f275a344495a6144852"
+   ],
+   "block": 23718222,
+   "timestamp": 1762165931,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:32:11",
+   "secondsAfterFirstAlarm": 9924,
+   "victims": [
+    "0xb819feef8f0fcdc268afe14162983a69f6bf179e000000000000000000000689"
+   ],
+   "label": null,
+   "usd": 208.69,
+   "tokens": [
+    {
+     "token": "0x9d39a5de30e57443bff2a8307a4256c8797a3497",
+     "symbol": "sUSDe",
+     "amount": 131.87136347879118,
+     "usd": 158.79
+    },
+    {
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "amount": 49.908412,
+     "usd": 49.89
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x826dff18f25abd9eee0f96a56af44ff1f6cfdf9c757b997f272bc80883c97b83"
+   ],
+   "block": 23718247,
+   "timestamp": 1762166231,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:37:11",
+   "secondsAfterFirstAlarm": 10224,
+   "victims": [
+    "0xb91159aa527d4769cb9faf3e4adb760c7e8c8ea700000000000000000000067c",
+    "0x63e0d47a6964ad1565345da9bfa66659f4983f02000000000000000000000681"
+   ],
+   "label": null,
+   "usd": 31.74,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.004203593499755754,
+     "usd": 18.98
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 0.00321282440659395,
+     "usd": 12.75
+    },
+    {
+     "token": "0xd9a442856c234a39a81a089c06451ebaa4306a72",
+     "raw": "4744396123210809",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x82e9e447668351e06ece216c4de5d7c04d90c2bdd0b2732e389505a3c0881d8f"
+   ],
+   "block": 23718250,
+   "timestamp": 1762166267,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:37:47",
+   "secondsAfterFirstAlarm": 10260,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 1039.37,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.029771357972823306,
+     "usd": 110.44
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 0.22731841419230167,
+     "usd": 928.93
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x786a278a62dc4932f6d25ddf7076dac94740ddc61e9f85dce9584666220902b8"
+   ],
+   "block": 23718251,
+   "timestamp": 1762166279,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:37:59",
+   "secondsAfterFirstAlarm": 10272,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 53.25,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.007006179436595076,
+     "usd": 25.99
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 0.006670157379905411,
+     "usd": 27.26
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x6e4f666e88d4a3f0e075953ac0fd2bc811c4fdff925d2088a444a8d8f9392f28"
+   ],
+   "block": 23718254,
+   "timestamp": 1762166315,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:38:35",
+   "secondsAfterFirstAlarm": 10308,
+   "victims": [
+    "0xdd59f89b5b07b7844d72996fc9d83d81acc8219600000000000000000000059e"
+   ],
+   "label": null,
+   "usd": 179.26,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.0160752087562368,
+     "usd": 59.59
+    },
+    {
+     "token": "0xf1376bcef0f78459c0ed0ba5ddce976f1ddf51f4",
+     "symbol": "uniETH",
+     "amount": 0.029298940529762618,
+     "usd": 119.66
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xe768d892d2370da1340a4265ecce045126acaa82cd94cdd213bc009d04e24efd"
+   ],
+   "block": 23718260,
+   "timestamp": 1762166387,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:39:47",
+   "secondsAfterFirstAlarm": 10380,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 3.8,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.000639010517352934,
+     "usd": 2.37
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 0.000351229866733793,
+     "usd": 1.44
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xee61e8cf66f07e02fd62fd779e77558f548efc9b8ae9c95b6fbeff68c1c6c5e6"
+   ],
+   "block": 23718264,
+   "timestamp": 1762166435,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:40:35",
+   "secondsAfterFirstAlarm": 10428,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 0.15,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 1.9743314600831e-05,
+     "usd": 0.07
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 1.9160963031641e-05,
+     "usd": 0.08
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xcd1a0f4e1be3c0df23ce27a26dfa1b67a11177f95b6c9189310fa09b6d07f5a7"
+   ],
+   "block": 23718287,
+   "timestamp": 1762166711,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:45:11",
+   "secondsAfterFirstAlarm": 10704,
+   "victims": [
+    "0x42ed016f826165c2e5976fe5bc3df540c5ad0af700000000000000000000058b"
+   ],
+   "label": null,
+   "usd": 17369.6,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 1.8311103812771792,
+     "usd": 8265.08
+    },
+    {
+     "token": "0xac3e018457b222d93114458476f3e3416abbe38f",
+     "raw": "27286111791865899007",
+     "usd": null
+    },
+    {
+     "token": "0xae78736cd615f374d3085123a210448e74fc6393",
+     "symbol": "rETH",
+     "amount": 2.1443164116421585,
+     "usd": 9104.53
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0x8875af24d5f76f38da87323bc8e651789ed21e86dffa3c3248183f38fdf889e1",
+    "0xfe89a82acddc1546a80785393c709fa5abd933e1fbd9a9ff918ecc5fa5953440"
+   ],
+   "block": 37688720,
+   "timestamp": 1762166787,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:46:27",
+   "secondsAfterFirstAlarm": 10780,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023",
+    "0xab99a3e856deb448ed99713dfce62f937e2d4d74000000000000000000000118"
+   ],
+   "label": null,
+   "usd": 337.62,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 0.029928939396900174,
+     "usd": 110.93
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 0.0533878637245271,
+     "usd": 226.68
+    },
+    {
+     "token": "0x04c0599ae5a44757c0af6f9ec3b93da8976c150a",
+     "symbol": "weETH",
+     "amount": 4.234621424707e-06,
+     "usd": 0.02
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xd78e5d0565e4762e5b08a573103e8d8830aa41247aff68d35e1b733fde7d7165"
+   ],
+   "block": 396336160,
+   "timestamp": 1762166879,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:47:59",
+   "secondsAfterFirstAlarm": 10872,
+   "victims": [
+    "0x3cdf30e36154a66a4478e15ed41659b5bb0738f100000000000000000000049b"
+   ],
+   "label": null,
+   "usd": 66.15,
+   "tokens": [
+    {
+     "token": "0x423a1323c871abc9d89eb06855bf5347048fc4a5",
+     "symbol": "4POOL-BPT",
+     "amount": 63.0895440984641,
+     "usd": 66.15
+    },
+    {
+     "token": "0x8ec1877698acf262fe8ad8a295ad94d6ea258988",
+     "raw": "30441000420780588664",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x43b2a74f5cbded0fb4735d49851fbef5236bf9e23e26309a5dc02ff3f5e42189"
+   ],
+   "block": 396336558,
+   "timestamp": 1762166979,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:49:39",
+   "secondsAfterFirstAlarm": 10972,
+   "victims": [
+    "0x2ce4457acac29da4736ae6f5cd9f583a6b335c270000000000000000000004dc"
+   ],
+   "label": null,
+   "usd": 124.63,
+   "tokens": [
+    {
+     "token": "0x423a1323c871abc9d89eb06855bf5347048fc4a5",
+     "symbol": "4POOL-BPT",
+     "amount": 118.86616207369977,
+     "usd": 124.63
+    },
+    {
+     "token": "0xe3b3fe7bca19ca77ad877a5bebab186becfad906",
+     "raw": "1813944637674162389536",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x06c7ea56a18415526eca1ebdaf29d455761795ff5c1caae9c2b80b3482c1c26b"
+   ],
+   "block": 396336721,
+   "timestamp": 1762167018,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:50:18",
+   "secondsAfterFirstAlarm": 11011,
+   "victims": [
+    "0xc2598280bfea1fe18dfcabd21c7165c40c6859d30000000000000000000004f3"
+   ],
+   "label": null,
+   "usd": 0.05,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 5.088790708048e-06,
+     "usd": 0.02
+    },
+    {
+     "token": "0x95ab45875cffdba1e5f451b950bc2e42c0053f39",
+     "symbol": "sfrxeth",
+     "amount": 5.6690876604e-06,
+     "usd": 0.02
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x6daa242859bcf5aed9abe858d6363b5ebc2f2bcfb87ffd01542ad45286f2101f"
+   ],
+   "block": 396336803,
+   "timestamp": 1762167039,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:50:39",
+   "secondsAfterFirstAlarm": 11032,
+   "victims": [
+    "0x6fe0e32081460d0e4469e36595e32c0f343a0e9c0000000000000000000004f4"
+   ],
+   "label": null,
+   "usd": 8.51,
+   "tokens": [
+    {
+     "token": "0x1debd73e752beaf79865fd6446b0c970eae7732f",
+     "symbol": "cbeth",
+     "amount": 0.001831129728140861,
+     "usd": 7.46
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.000233389803001697,
+     "usd": 1.05
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x1d33be235a4d2bd263da0192fc3a9d84fcfd0e634d394a4500351400ded938df"
+   ],
+   "block": 396337082,
+   "timestamp": 1762167109,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:51:49",
+   "secondsAfterFirstAlarm": 11102,
+   "victims": [
+    "0x02a1e9f29e9a04dbb64114e78cb6cba20c22d73f00000000000000000000052a"
+   ],
+   "label": null,
+   "usd": 60.44,
+   "tokens": [
+    {
+     "token": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+     "symbol": "sUSDe",
+     "amount": 38.83572633860596,
+     "usd": 46.71
+    },
+    {
+     "token": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+     "symbol": "USDe",
+     "amount": 13.74610683207171,
+     "usd": 13.73
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x66c9366f915f254ad30bd449a3e531a053cf844f59aa26f789f3ad6b4971453f"
+   ],
+   "block": 396337091,
+   "timestamp": 1762167111,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:51:51",
+   "secondsAfterFirstAlarm": 11104,
+   "victims": [
+    "0x02a1e9f29e9a04dbb64114e78cb6cba20c22d73f00000000000000000000052a"
+   ],
+   "label": null,
+   "usd": 0.01,
+   "tokens": [
+    {
+     "token": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+     "symbol": "sUSDe",
+     "amount": 0.002678153509779208,
+     "usd": 0.0
+    },
+    {
+     "token": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+     "symbol": "USDe",
+     "amount": 0.004924244065020776,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x39619b3bf5f1e34c5700938378e3ed92e21f415311844aff02f2578d7e42f485"
+   ],
+   "block": 396337116,
+   "timestamp": 1762167117,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:51:57",
+   "secondsAfterFirstAlarm": 11110,
+   "victims": [
+    "0x59743f1812bb85db83e9e4ee061d124aaa64290000000000000000000000052b"
+   ],
+   "label": null,
+   "usd": 5.65,
+   "tokens": [
+    {
+     "token": "0x211cc4dd073734da055fbf44a2b4667d5e5fe5d2",
+     "symbol": "sUSDe",
+     "amount": 4.6994192775955215,
+     "usd": 5.65
+    },
+    {
+     "token": "0xe3b3fe7bca19ca77ad877a5bebab186becfad906",
+     "raw": "80385526625665353186",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x260ff10c4500aa6749f1e0e4adeb257a528150f5f63296416a1e0823f4d6e58d"
+   ],
+   "block": 23718343,
+   "timestamp": 1762167383,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:56:23",
+   "secondsAfterFirstAlarm": 11376,
+   "victims": [
+    "0x49cbd67651fbabce12d1df18499896ec87bef46f00000000000000000000064a"
+   ],
+   "label": null,
+   "usd": 536.79,
+   "tokens": [
+    {
+     "token": "0x79c58f70905f734641735bc61e45c19dd9ad60bc",
+     "raw": "329051583389612797689",
+     "usd": null
+    },
+    {
+     "token": "0x83f20f44975d03b1b09e64809b757c47f942beea",
+     "symbol": "sDAI",
+     "amount": 459.4068581390267,
+     "usd": 536.79
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x8f88359fe694fe34c122179a59d0c68fb58d6880c7922b7eb2b8b926bf7ee438"
+   ],
+   "block": 396338505,
+   "timestamp": 1762167463,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:57:43",
+   "secondsAfterFirstAlarm": 11456,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 90.18,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.010781930172624955,
+     "usd": 39.88
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.011852331276875376,
+     "usd": 50.3
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Base",
+   "reactiveServes": true,
+   "txs": [
+    "0x729ee1f61f2c107e0bc623f6e48e8dd13791b79a1b033aac6c5627339e61820b"
+   ],
+   "block": 37689078,
+   "timestamp": 1762167503,
+   "kind": "balancer",
+   "utc": "2025-11-03 10:58:23",
+   "secondsAfterFirstAlarm": 11496,
+   "victims": [
+    "0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023"
+   ],
+   "label": null,
+   "usd": 21.16,
+   "tokens": [
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "symbol": "WETH",
+     "amount": 0.003541359422098367,
+     "usd": 13.1
+    },
+    {
+     "token": "0xb6fe221fe9eef5aba221c348ba20a1bf5e73624c",
+     "symbol": "rETH",
+     "amount": 0.001899592473366125,
+     "usd": 8.06
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc645b531c4f9674c0298be9f77d2c4186a9bdab9f9e217e60af0e6bbc2e30473"
+   ],
+   "block": 396340163,
+   "timestamp": 1762167877,
+   "kind": "balancer",
+   "utc": "2025-11-03 11:04:37",
+   "secondsAfterFirstAlarm": 11870,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef",
+    "0xade4a71bb62bec25154cfc7e6ff49a513b491e81000000000000000000000497"
+   ],
+   "label": null,
+   "usd": 3.18,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.000448430034245098,
+     "usd": 1.66
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.000359584497118536,
+     "usd": 1.53
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x537b32ac2fe37faf24bd18a1522575a8fa12fa986231389bd022d64f81de2505"
+   ],
+   "block": 23718442,
+   "timestamp": 1762168583,
+   "kind": "balancer",
+   "utc": "2025-11-03 11:16:23",
+   "secondsAfterFirstAlarm": 12576,
+   "victims": [
+    "0xe7e2c68d3b13d905bbb636709cf4dfd21076b9d20000000000000000000005ca"
+   ],
+   "label": null,
+   "usd": 0.01,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 8.01386187009e-07,
+     "usd": 0.0
+    },
+    {
+     "token": "0xf951e335afb289353dc249e82926178eac7ded78",
+     "symbol": "swETH",
+     "amount": 7.77702800429e-07,
+     "usd": 0.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xbf34faeda0e64e09a3806e5b636847421ee1973711ec4fa160eb8950d5bd3e34"
+   ],
+   "block": 23718550,
+   "timestamp": 1762169879,
+   "kind": "balancer",
+   "utc": "2025-11-03 11:37:59",
+   "secondsAfterFirstAlarm": 13872,
+   "victims": [
+    "0x156c02f3f7fef64a3a9d80ccf7085f23cce91d76000000000000000000000570"
+   ],
+   "label": null,
+   "usd": 1256.28,
+   "tokens": [
+    {
+     "token": "0x4bc3263eb5bb2ef7ad9ab6fb68be80e43b43801f",
+     "raw": "767161379693558335",
+     "usd": null
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 0.3392283517013895,
+     "usd": 1256.28
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xfea4bb6b5cd7ad2b92f6b0e09c3864014991ca48a1875e1dc08f13685fd5f3f0"
+   ],
+   "block": 396354217,
+   "timestamp": 1762171380,
+   "kind": "balancer",
+   "utc": "2025-11-03 12:03:00",
+   "secondsAfterFirstAlarm": 15373,
+   "victims": [
+    "0xd0ec47c54ca5e20aaae4616c25c825c7f48d40690000000000000000000004ef"
+   ],
+   "label": null,
+   "usd": 10.94,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "symbol": "WETH",
+     "amount": 0.001746679561098803,
+     "usd": 6.48
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.001047286993086274,
+     "usd": 4.46
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xa817fb0fe0557d0435122a20e0aefe16731933281cc535ea9a39377868c60cda"
+   ],
+   "block": 23718764,
+   "timestamp": 1762172471,
+   "kind": "balancer",
+   "utc": "2025-11-03 12:21:11",
+   "secondsAfterFirstAlarm": 16464,
+   "victims": [
+    "0xdfe6e7e18f6cc65fa13c8d8966013d4fda74b6ba000000000000000000000558"
+   ],
+   "label": null,
+   "usd": 16544.14,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 1.1648809891535474,
+     "usd": 5283.75
+    },
+    {
+     "token": "0xe95a203b1a91a908f9b9ce46459d101078c2c3cb",
+     "symbol": "ankrETH",
+     "amount": 2.507353234998543,
+     "usd": 11260.39
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x3eafc1d77e075a9e7114dfda34f34bffb854b6ab974a3a9fd7c792887489a732"
+   ],
+   "block": 23718765,
+   "timestamp": 1762172483,
+   "kind": "balancer",
+   "utc": "2025-11-03 12:21:23",
+   "secondsAfterFirstAlarm": 16476,
+   "victims": [
+    "0xdfe6e7e18f6cc65fa13c8d8966013d4fda74b6ba000000000000000000000558"
+   ],
+   "label": null,
+   "usd": 316.64,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.03178326333386963,
+     "usd": 144.16
+    },
+    {
+     "token": "0xe95a203b1a91a908f9b9ce46459d101078c2c3cb",
+     "symbol": "ankrETH",
+     "amount": 0.03840451307603316,
+     "usd": 172.47
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "balancer-2025-11-03",
+   "protocol": "Balancer V2 and its copies",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x5258dcfdd5fa04a81648e1e6d8caffd7438cf27d6bcfc8d1cb0e8c005307eee1"
+   ],
+   "block": 396361362,
+   "timestamp": 1762173163,
+   "kind": "balancer",
+   "utc": "2025-11-03 12:32:43",
+   "secondsAfterFirstAlarm": 17156,
+   "victims": [
+    "0x4a2f6ae7f3e5d715689530873ec35593dc28951b000000000000000000000481"
+   ],
+   "label": null,
+   "usd": 28856.04,
+   "tokens": [
+    {
+     "token": "0x1debd73e752beaf79865fd6446b0c970eae7732f",
+     "symbol": "cbeth",
+     "amount": 6.1548834843853255,
+     "usd": 25191.67
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "symbol": "wstETH",
+     "amount": 0.562730900437112,
+     "usd": 2548.16
+    },
+    {
+     "token": "0xec70dcb4a1efa46b8f2d97c310c9c4790ba5ffa8",
+     "symbol": "rETH",
+     "amount": 0.261533459323544,
+     "usd": 1116.21
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "crosscurve-2026-02-01",
+   "protocol": "CrossCurve",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x6b8a31171c081e079f24b1c72f97df3278c51fa05b8a390e26ba1da618b109a1"
+   ],
+   "block": 427586404,
+   "timestamp": 1769971623,
+   "kind": "transfers",
+   "utc": "2026-02-01 18:47:03",
+   "secondsAfterFirstAlarm": 1960,
+   "victims": [
+    "0xb2185950f5a0a46687ac331916508aada202e063"
+   ],
+   "label": null,
+   "usd": 799327.37,
+   "tokens": [
+    {
+     "token": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "symbol": "USDT0",
+     "amount": 800000.0,
+     "usd": 799327.37
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "curve-2023-07-30",
+   "protocol": "Curve",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xc93eb238ff42632525e990119d3edc7775299a70b56e54d83ec4f53736400964"
+   ],
+   "block": 17806550,
+   "timestamp": 1690728611,
+   "kind": "curve",
+   "utc": "2023-07-30 14:50:11",
+   "secondsAfterFirstAlarm": 5976,
+   "victims": [
+    "0xc897b98272aa23714464ea2a0bd5180f1b8c0025"
+   ],
+   "label": "msETH/ETH (Metronome)",
+   "usd": 1628007.34,
+   "tokens": [
+    {
+     "token": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "symbol": "ETH",
+     "amount": 867.25300331977,
+     "usd": 1628007.34
+    },
+    {
+     "token": "0x64351fc9810adad17a690e4e1717df5e7e085160",
+     "raw": "960240118254089077765",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "curve-2023-07-30",
+   "protocol": "Curve",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0xb676d789bb8b66a08105c844a49c2bcffb400e5c1cfabd4bc30cca4bff3c9801"
+   ],
+   "block": 17806772,
+   "timestamp": 1690731287,
+   "kind": "curve",
+   "utc": "2023-07-30 15:34:47",
+   "secondsAfterFirstAlarm": 8652,
+   "victims": [
+    "0xc4c319e2d4d66cca4464c0c2b32c9bd23ebe784e"
+   ],
+   "label": "alETH/ETH (Alchemix)",
+   "usd": 22722951.98,
+   "tokens": [
+    {
+     "token": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "symbol": "ETH",
+     "amount": 7260.6336686231925,
+     "usd": 13662406.98
+    },
+    {
+     "token": "0x0100546f2cd4c9d97f798ffc9755e47865ff7ee6",
+     "symbol": "alETH",
+     "amount": 4823.46693777222,
+     "usd": 9060545.0
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "curve-2023-07-30",
+   "protocol": "Curve",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x2e7dc8b2fb7e25fd00ed9565dcc0ad4546363171d5e00f196d48103983ae477c"
+   ],
+   "block": 17807830,
+   "timestamp": 1690744103,
+   "kind": "curve",
+   "utc": "2023-07-30 19:08:23",
+   "secondsAfterFirstAlarm": 21468,
+   "victims": [
+    "0x8301ae4fc9c624d1d396cbdaa1ed877821d7c511"
+   ],
+   "label": "CRV/ETH (Curve)",
+   "usd": 14420894.97,
+   "tokens": [
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 7680.493699345043,
+     "usd": 14420894.97
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3"
+   ],
+   "block": 18630392,
+   "timestamp": 1700693711,
+   "kind": "pools",
+   "utc": "2023-11-22 22:55:11",
+   "secondsAfterFirstAlarm": 62,
+   "victims": [
+    "0xfd7b111aa83b9b6f547e617c7601efd997f64703",
+    "0xfbc887823dd414edf76c5da88ffcd9eef2ba87cc",
+    "0x93fc0acf77edd68e611f8a776c9995f350f84274",
+    "0x35e6f409565a98500001783ea090e6f669744c83",
+    "0x36240069ff26cecbde04d9e49a2af8d39146263e"
+   ],
+   "label": null,
+   "usd": 74875.11,
+   "tokens": [
+    {
+     "token": "0x5e8422345238f34275888049021821e8e08caa1f",
+     "symbol": "frxETH",
+     "amount": 11.908702998026754,
+     "usd": 24590.88
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 12.015888164059453,
+     "usd": 24908.7
+    },
+    {
+     "token": "0x275f5ad03be0fa221b4c6649b8aee09a42d9412a",
+     "symbol": "MONA",
+     "amount": 17.182235077189766,
+     "usd": 6924.96
+    },
+    {
+     "token": "0xb131f4a55907b10d1f0a50d8ab8fa09ec342cd74",
+     "symbol": "meme",
+     "amount": 261977.5287777614,
+     "usd": 6866.18
+    },
+    {
+     "token": "0x853d955acef822db058eb8505911ed77f175b99e",
+     "symbol": "FRAX",
+     "amount": 6781.075430101437,
+     "usd": 6772.71
+    },
+    {
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "amount": 4806.886457,
+     "usd": 4811.69
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0xcea8599b8b82d5c17739fda9fe69a3e19a1613405929b3e191118681b702fc6a"
+   ],
+   "block": 153081978,
+   "timestamp": 1700693794,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:34",
+   "secondsAfterFirstAlarm": 145,
+   "victims": [
+    "0xdf03ca6c633f784ac5e062dd708b15728b488621",
+    "0xf084c741c580ad16f82d5bc56c40db296ffc5773",
+    "0x836edfa0630096f5c387546b00c42ab9e1099812",
+    "0x70f71a61cfecc80a7a2ebcb9c9acc6a243ef5dbb",
+    "0x83fe9065ed68506a0d2ece59cd71c43bbff6e450",
+    "0xff128f2308793883acadd5d207ee921b7eedce0e"
+   ],
+   "label": null,
+   "usd": 5484688.75,
+   "tokens": [
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "raw": "309487680404566857737",
+     "usd": null
+    },
+    {
+     "token": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+     "symbol": "ARB",
+     "amount": 2847269.33008106,
+     "usd": 2904848.78
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "raw": "444978795458351089432",
+     "usd": null
+    },
+    {
+     "token": "0x9cfb13e6c11054ac9fcb92ba89644f30775436e4",
+     "symbol": "axl-wstETH",
+     "amount": 343.80179295415905,
+     "usd": 823068.37
+    },
+    {
+     "token": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "symbol": "USDC",
+     "amount": 453990.227363,
+     "usd": 454444.22
+    },
+    {
+     "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+     "symbol": "USDC",
+     "amount": 1303345.293714,
+     "usd": 1302327.38
+    }
+   ],
+   "unpricedTokens": 2
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0xdaa80d75d872bf2513c09c76d81db54d9ddcfd06d4230e65e3bf8d87d2758db2"
+   ],
+   "block": 112547509,
+   "timestamp": 1700693795,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:35",
+   "secondsAfterFirstAlarm": 146,
+   "victims": [
+    "0xe4bf0f19862db4716db805a26fe39d04596cbf4b",
+    "0x32f35bfdcf154eb604b16fa2056d84462fc7d10c",
+    "0x9ba7b142ea73c8d1560e47296f169d6c748d89ae",
+    "0x95e81f6e585496f372d7a5db3cac234eb4bde793",
+    "0x0e2b7bc3095aaca6df3c107cabf4f5146bc3b343",
+    "0x7c026964f94820808d7013b115bfe99a1b0aab7c"
+   ],
+   "label": null,
+   "usd": 4111176.05,
+   "tokens": [
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "raw": "2630608181189356754995",
+     "usd": null
+    },
+    {
+     "token": "0xaddb6a0412de1ba0f936dcaeb8aaa24578dcf3b2",
+     "symbol": "cbETH",
+     "amount": 1401.157975060159,
+     "usd": 3063786.04
+    },
+    {
+     "token": "0x9cfb13e6c11054ac9fcb92ba89644f30775436e4",
+     "symbol": "axl-wstETH",
+     "amount": 7.636672117203962,
+     "usd": 18282.35
+    },
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "raw": "845897320970087452054",
+     "usd": null
+    },
+    {
+     "token": "0x4200000000000000000000000000000000000042",
+     "symbol": "OP",
+     "amount": 591441.1883770678,
+     "usd": 1029107.67
+    }
+   ],
+   "unpricedTokens": 2
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0x7f325cf1201422cf7ab6dd06d66136c55b399144f21b70f09a0c799782c5c874"
+   ],
+   "block": 112547510,
+   "timestamp": 1700693797,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:37",
+   "secondsAfterFirstAlarm": 148,
+   "victims": [
+    "0x9fc5d0bccf67cba3156b40ff1b790c65f4c1e5b9",
+    "0xe41e836cd3941e521d5e59aff9da4d7ebd980929",
+    "0x7a2c3a9d54b37cc0b9a38ee82832166752de30c7",
+    "0xc0fa0dd169f4ea52d70bc44fd55ae0e0fbcbad8e",
+    "0x80d39502fc199a5094cf231413f5c20d9ee244c4"
+   ],
+   "label": null,
+   "usd": 2223924.31,
+   "tokens": [
+    {
+     "token": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+     "symbol": "USDC",
+     "amount": 67457.708599,
+     "usd": 67525.17
+    },
+    {
+     "token": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+     "symbol": "USDC",
+     "amount": 1637377.149698,
+     "usd": 1637241.25
+    },
+    {
+     "token": "0xeb466342c4d449bc9f53a865d5cb90586f405215",
+     "symbol": "axlUSDC",
+     "amount": 258461.981184,
+     "usd": 258978.91
+    },
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "raw": "265191830499673509790",
+     "usd": null
+    },
+    {
+     "token": "0x68f180fcce6836688e9084f035309e29bf0a2095",
+     "symbol": "WBTC",
+     "amount": 6.96285521,
+     "usd": 260178.99
+    },
+    {
+     "token": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+     "raw": "146540893983974691850184",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 2
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x986e1683edea5d1c21a64ee6836d487c611274674947979023a433afaafaf7d0"
+   ],
+   "block": 153082012,
+   "timestamp": 1700693803,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:43",
+   "secondsAfterFirstAlarm": 154,
+   "victims": [
+    "0x328d434488f420654de553df518ac4198027ef1a",
+    "0x4900767e4f61c9b6e0d3199f27c84569bca77034",
+    "0x29ac9738be0d1f7cba31d7ff67baf5fdd164efc6",
+    "0xc23f1d198477c0bcae0cac2ec734ceda438a8990"
+   ],
+   "label": null,
+   "usd": 1375222.62,
+   "tokens": [
+    {
+     "token": "0x2f2a2543b76a4166549f7aab2e75bef0aefc5b0f",
+     "raw": "1300787774",
+     "usd": null
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "raw": "884886112593315535451",
+     "usd": null
+    },
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "raw": "377988974070451248039",
+     "usd": null
+    },
+    {
+     "token": "0xda10009cbd5d07dd0cecc66161fc93d7c9000da1",
+     "raw": "826595733656865653840346",
+     "usd": null
+    },
+    {
+     "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+     "symbol": "USDC",
+     "amount": 1376297.504812,
+     "usd": 1375222.62
+    },
+    {
+     "token": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "raw": "895461684801",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 5
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x339a65bb935f69e584ea979aa39282414371767576d4f1186a047768ef0a57c5"
+   ],
+   "block": 153082044,
+   "timestamp": 1700693812,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:52",
+   "secondsAfterFirstAlarm": 163,
+   "victims": [
+    "0xcea42bf6bb23a7180da36da12d8b463580a17e3b",
+    "0xdb0f89c3aeb216d4329985442039f3737cbfc949",
+    "0x0559bf66543012022b1aee4c06bdee604e057f95",
+    "0x3ae5285e7fc52d7a09457784eece8ecb40d461b7",
+    "0x6bdd1ad85ed3c9c2530d372dd8c37abdc5a22905",
+    "0x705d75ea71d0c57cc44395f0545d4e889fd2cb2d"
+   ],
+   "label": null,
+   "usd": 3018079.65,
+   "tokens": [
+    {
+     "token": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "symbol": "USDC",
+     "amount": 514506.107802,
+     "usd": 515020.61
+    },
+    {
+     "token": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "raw": "1032912723382",
+     "usd": null
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "raw": "227337710640437893583",
+     "usd": null
+    },
+    {
+     "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+     "symbol": "USDC",
+     "amount": 1628131.33252,
+     "usd": 1626859.76
+    },
+    {
+     "token": "0xeb466342c4d449bc9f53a865d5cb90586f405215",
+     "symbol": "axlUSDC",
+     "amount": 396447.914163,
+     "usd": 397240.81
+    },
+    {
+     "token": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+     "symbol": "ARB",
+     "amount": 469464.6289573358,
+     "usd": 478958.47
+    }
+   ],
+   "unpricedTokens": 2
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x94d9d5e0e57d2c0df400a8e3ad417678ef69f0272a5fcfe0d9ce788063c992bd"
+   ],
+   "block": 50269408,
+   "timestamp": 1700693814,
+   "kind": "pools",
+   "utc": "2023-11-22 22:56:54",
+   "secondsAfterFirstAlarm": 165,
+   "victims": [
+    "0x125150eeadb67ddc8b59eed3fc8e67db919ccb2e",
+    "0x2f5ffbf82882f2a8366ac1c5cdba710062d22232",
+    "0x9af350aca2e6043a567b68456e7d6f532a301de9",
+    "0x30ec378b28b600a1bad3cda393633d86ca17b5b4",
+    "0x879664ce5a919727b3ed4035cf12f7f740e8df00"
+   ],
+   "label": null,
+   "usd": 2676843.86,
+   "tokens": [
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 795820.4997709601,
+     "usd": 618591.27
+    },
+    {
+     "token": "0x9f28e2455f9ffcfac9ebd6084853417362bc5dbb",
+     "raw": "753701229834992601512208",
+     "usd": null
+    },
+    {
+     "token": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
+     "symbol": "wstETH",
+     "amount": 292.8543047923036,
+     "usd": 698035.81
+    },
+    {
+     "token": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+     "raw": "505889482987588946373",
+     "usd": null
+    },
+    {
+     "token": "0xd7bb095a60d7666d4a6f236423b47ddd6ae6cfa7",
+     "symbol": "axl-wstETH",
+     "amount": 402.1307809411003,
+     "usd": 962709.13
+    },
+    {
+     "token": "0x5cc8d49984834314f54211b1d872318cf766d466",
+     "raw": "903554057408",
+     "usd": null
+    },
+    {
+     "token": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+     "raw": "493759343761",
+     "usd": null
+    },
+    {
+     "token": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+     "symbol": "USDC",
+     "amount": 397507.651376,
+     "usd": 397507.65
+    }
+   ],
+   "unpricedTokens": 4
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x567f0ba7741d097b6b1aaba68e8b75b9930f3cf946681cf9ad068aa34eb11c5b"
+   ],
+   "block": 153082076,
+   "timestamp": 1700693821,
+   "kind": "pools",
+   "utc": "2023-11-22 22:57:01",
+   "secondsAfterFirstAlarm": 172,
+   "victims": [
+    "0xdac2b8ba301024e4f01bb37aeb87ca9bcded68ea",
+    "0x1712bd414df9cd90275fe876e81211df38fe53d6",
+    "0xdc8826bf4d22c597aea40e32864d3a2d49c55e0b",
+    "0xf8aa710b64a953e12b5e1e6f82b72bac5c5ac35a",
+    "0x357a50e53c0d40c86f6314e3b3f183b53c3c9ee4"
+   ],
+   "label": null,
+   "usd": 1441833.65,
+   "tokens": [
+    {
+     "token": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+     "symbol": "ARB",
+     "amount": 718072.8779249813,
+     "usd": 732594.25
+    },
+    {
+     "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+     "symbol": "USDC",
+     "amount": 385605.721729,
+     "usd": 385304.56
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "raw": "238580372737513633314",
+     "usd": null
+    },
+    {
+     "token": "0xbc011a12da28e8f0f528d9ee5e7039e22f91cf18",
+     "symbol": "swETH",
+     "amount": 49.5576193005181,
+     "usd": 105544.84
+    },
+    {
+     "token": "0xe4dddfe67e7164b0fe14e218d80dc4c08edc01cb",
+     "raw": "113459846530026490031437",
+     "usd": null
+    },
+    {
+     "token": "0xfc5a1a6eb076a2c7ad06ed22c90d7e710e35ad0a",
+     "symbol": "gmx",
+     "amount": 4230.724474176056,
+     "usd": 218390.0
+    },
+    {
+     "token": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+     "raw": "238732020446",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 3
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Arbitrum",
+   "reactiveServes": true,
+   "txs": [
+    "0x0106c7549ac4e0de16aefce2b8fe339127ee8003b236f623d05edc41429de779"
+   ],
+   "block": 153082115,
+   "timestamp": 1700693831,
+   "kind": "pools",
+   "utc": "2023-11-22 22:57:11",
+   "secondsAfterFirstAlarm": 182,
+   "victims": [
+    "0x96df3539db2e15088ec4bf98d1b7f941e2c74159",
+    "0x6298d1248d06d6cfd5ac3983016fbe2f096fddfe",
+    "0x6fc5b92e99450a80e4e5232b0d8ccfd7da91791a",
+    "0x248be4658ffd697e82d4f21c99dd7b9cf59323d7",
+    "0x2554a6a6d16d0699b8c979c060afc40b0325e4d4",
+    "0x6268573cea24a93af010d080978dc0ca35155fbf",
+    "0x5594c7c45a1b91009a9442f1954ecb18e09f4806"
+   ],
+   "label": null,
+   "usd": 298359.16,
+   "tokens": [
+    {
+     "token": "0x5979d7b546e38e414f7e9822514be443a4800529",
+     "raw": "48154517306486564834",
+     "usd": null
+    },
+    {
+     "token": "0xe4dddfe67e7164b0fe14e218d80dc4c08edc01cb",
+     "raw": "254633298238628999292862",
+     "usd": null
+    },
+    {
+     "token": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+     "symbol": "USDC",
+     "amount": 165449.525803,
+     "usd": 165614.98
+    },
+    {
+     "token": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+     "raw": "15840701963918381063",
+     "usd": null
+    },
+    {
+     "token": "0xf763fa322dc58dee588252fafee5f448e863b633",
+     "symbol": "SWTH",
+     "amount": 12548724.21229082,
+     "usd": 55737.29
+    },
+    {
+     "token": "0xf97f4df75117a78c1a5a0dbb814af92458539fb4",
+     "symbol": "LINK",
+     "amount": 1833.1709767573134,
+     "usd": 26159.35
+    },
+    {
+     "token": "0x4cfa50b7ce747e2d61724fcac57f24b748ff2b2a",
+     "symbol": "fUSDC",
+     "amount": 14506.247918,
+     "usd": 14433.19
+    },
+    {
+     "token": "0xff970a61a04b1ca14834a43f5de4533ebddb5cc8",
+     "symbol": "USDC",
+     "amount": 18031.582754,
+     "usd": 18017.5
+    },
+    {
+     "token": "0x912ce59144191c1204e64559fe8253a0e49e6548",
+     "symbol": "ARB",
+     "amount": 18032.186760337765,
+     "usd": 18396.85
+    },
+    {
+     "token": "0xeeeeeb57642040be42185f49c52f7e9b38f8eeee",
+     "raw": "65320596354846100899829",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 4
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x09a3a12d58b0bb80e33e3fb8e282728551dc430c65d1e520fe0009ec519d75e8"
+   ],
+   "block": 18630408,
+   "timestamp": 1700693903,
+   "kind": "pools",
+   "utc": "2023-11-22 22:58:23",
+   "secondsAfterFirstAlarm": 254,
+   "victims": [
+    "0xa9034f72655ae24703901d00f2904ea4834bb38a",
+    "0x1a262266364bdb34df4c1337ad5f8b9b57182251",
+    "0x6e23bebd3fece8967f66b020eb1d71fb6c2c9a69"
+   ],
+   "label": null,
+   "usd": 7327346.6,
+   "tokens": [
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 10.397549987794752,
+     "usd": 24783.29
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 3288.9287935792254,
+     "usd": 6819363.63
+    },
+    {
+     "token": "0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202",
+     "symbol": "KNC",
+     "amount": 640344.7755248584,
+     "usd": 483199.69
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Ethereum",
+   "reactiveServes": true,
+   "txs": [
+    "0x396a83df7361519416a6dc960d394e689dd0f158095cbc6a6c387640716f5475"
+   ],
+   "block": 18630409,
+   "timestamp": 1700693915,
+   "kind": "pools",
+   "utc": "2023-11-22 22:58:35",
+   "secondsAfterFirstAlarm": 266,
+   "victims": [
+    "0xcbec1e9407f1910c86f261eaeac27d85c0479e8c",
+    "0x16822d6c6af710015ccd1e69243932bd9a79d983",
+    "0x4db4ee18960c5cef92c2fc874daaa8e83f1608aa",
+    "0xe5379f5ee90d70a0f9de0ed8b3cdde3b9427524a",
+    "0xb0e345bed29a946fc6fa56812228409914c1a42e"
+   ],
+   "label": null,
+   "usd": 152208.39,
+   "tokens": [
+    {
+     "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "amount": 68174.392779,
+     "usd": 68166.62
+    },
+    {
+     "token": "0xa35b1b31ce002fbf2058d22f30f95d405200a15b",
+     "symbol": "ETHx",
+     "amount": 2.7997835752359252,
+     "usd": 5886.96
+    },
+    {
+     "token": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+     "symbol": "WETH",
+     "amount": 11.206140738184475,
+     "usd": 23235.15
+    },
+    {
+     "token": "0xeeeeeb57642040be42185f49c52f7e9b38f8eeee",
+     "symbol": "ELK",
+     "amount": 192221.90338349334,
+     "usd": 20227.13
+    },
+    {
+     "token": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "amount": 0.7893431400070209,
+     "usd": 1881.45
+    },
+    {
+     "token": "0x5e8422345238f34275888049021821e8e08caa1f",
+     "symbol": "frxETH",
+     "amount": 2.0546859366185726,
+     "usd": 4246.4
+    },
+    {
+     "token": "0x853d955acef822db058eb8505911ed77f175b99e",
+     "symbol": "FRAX",
+     "amount": 19685.920512251952,
+     "usd": 19657.73
+    },
+    {
+     "token": "0xfa3e941d1f6b7b10ed84a0c211bfa8aee907965e",
+     "symbol": "HAY",
+     "amount": 0.009802183806998372,
+     "usd": 8906.95
+    }
+   ],
+   "unpricedTokens": 0
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0xb58c81460ef0167f492fb4900e9da60cc6fa1117bd5b67b2100bb5b5e5df8b0c"
+   ],
+   "block": 50269563,
+   "timestamp": 1700694142,
+   "kind": "pools",
+   "utc": "2023-11-22 23:02:22",
+   "secondsAfterFirstAlarm": 493,
+   "victims": [
+    "0xe7129c006353ceda8f229240282c48a54402af45",
+    "0x4ebc4d2763e951197f07b6b8b3c2bdfbff7d6b5f",
+    "0x64c0f2bf4e046faa34c60bdf64fda0b3e0ddb390",
+    "0x02a3e4184b145ee64a6df3c561a3c0c6e2f23dfa",
+    "0xa852ddd69c13d42669840a692f6bbf94245ac54a"
+   ],
+   "label": null,
+   "usd": 1616068.09,
+   "tokens": [
+    {
+     "token": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+     "symbol": "USDC",
+     "amount": 1227243.228094,
+     "usd": 1227243.23
+    },
+    {
+     "token": "0x750e4c4984a9e0f12978ea6742bc1c5d248f40ed",
+     "symbol": "axlUSDC",
+     "amount": 76901.307783,
+     "usd": 76901.31
+    },
+    {
+     "token": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+     "raw": "377353622",
+     "usd": null
+    },
+    {
+     "token": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+     "raw": "85548057601595068183",
+     "usd": null
+    },
+    {
+     "token": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+     "symbol": "USDC",
+     "amount": 169473.49943,
+     "usd": 169453.84
+    },
+    {
+     "token": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
+     "raw": "139582884211062967886381",
+     "usd": null
+    },
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 183334.63706939752,
+     "usd": 142469.71
+    }
+   ],
+   "unpricedTokens": 3
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0xdc4f6cc3c1867d28ee4570e84a537b4f9107b00093ad9d23b88662507fe09797"
+   ],
+   "block": 50269786,
+   "timestamp": 1700694616,
+   "kind": "pools",
+   "utc": "2023-11-22 23:10:16",
+   "secondsAfterFirstAlarm": 967,
+   "victims": [
+    "0xba12229072b5c36f3a28b8e34c8af913b2a3675b",
+    "0x52162860848027ee1ca40da888676233dbd55d56",
+    "0x656a5421912afb93e68ac3e1361db1252d6a019a"
+   ],
+   "label": null,
+   "usd": 469025.15,
+   "tokens": [
+    {
+     "token": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
+     "symbol": "wstETH",
+     "amount": 60.03503723530155,
+     "usd": 142912.81
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "symbol": "stMATIC",
+     "amount": 94930.3911174866,
+     "usd": 80521.67
+    },
+    {
+     "token": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+     "symbol": "USDC",
+     "amount": 245603.204773,
+     "usd": 245590.68
+    },
+    {
+     "token": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+     "raw": "35910669741022579492",
+     "usd": null
+    }
+   ],
+   "unpricedTokens": 1
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Polygon",
+   "reactiveServes": false,
+   "txs": [
+    "0x34e5c79d5c11426286313db5069b8ecd07f5e32ac5afa4b08cbe181d33627ad7"
+   ],
+   "block": 50269850,
+   "timestamp": 1700694752,
+   "kind": "pools",
+   "utc": "2023-11-22 23:12:32",
+   "secondsAfterFirstAlarm": 1103,
+   "victims": [
+    "0x9c777839adc4ac86f2a360a525017ccabbcb0c1e",
+    "0xc270e8bfddd1baecb63f1f168cf16a5af43f25f0",
+    "0x6b56de3fe4419d3a81ebfae3a0334255958026c5",
+    "0x6eb39cc5529d23a6e25b159e66e4546aeebe40f6"
+   ],
+   "label": null,
+   "usd": 249267.84,
+   "tokens": [
+    {
+     "token": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+     "symbol": "USDC",
+     "amount": 64109.449491,
+     "usd": 64070.79
+    },
+    {
+     "token": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+     "symbol": "stMATIC",
+     "amount": 75859.00053949446,
+     "usd": 64344.97
+    },
+    {
+     "token": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+     "raw": "39268014705208924333",
+     "usd": null
+    },
+    {
+     "token": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+     "raw": "34049344462",
+     "usd": null
+    },
+    {
+     "token": "0x1c954e8fe737f99f68fa1ccda3e51ebdb291948c",
+     "symbol": "knc",
+     "amount": 109867.20455120139,
+     "usd": 79955.59
+    },
+    {
+     "token": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+     "symbol": "WMATIC",
+     "amount": 52661.620081855996,
+     "usd": 40896.49
+    }
+   ],
+   "unpricedTokens": 2
+  },
+  {
+   "incident": "kyber-2023-11-22",
+   "protocol": "KyberSwap Elastic",
+   "chain": "Optimism",
+   "reactiveServes": false,
+   "txs": [
+    "0xef2c710b4dab33844b6affb1b05bdb943a1f89d4c22fdd6ddd5b07ea12d92360"
+   ],
+   "block": 112548531,
+   "timestamp": 1700695839,
+   "kind": "pools",
+   "utc": "2023-11-22 23:30:39",
+   "secondsAfterFirstAlarm": 2190,
+   "victims": [
+    "0xf480c7d25faa406306ab72abda91c34b5b2ed8cd",
+    "0xbf892c5175fd65003abc6980f0b6febe8dd06158",
+    "0xa5b15e8bfc7292fdfca98d5f5dbad55b752a7fff",
+    "0x1f6116a42651d94dc3782d8d76fa40c8ad2c5263",
+    "0xd45e84066d160de151df62840452704891951819",
+    "0x19a83475bea663c880a9c8af518fdca27097154b",
+    "0xa837d04a64acf66912d05cfd9b951e4e399ab680"
+   ],
+   "label": null,
+   "usd": 229397.77,
+   "tokens": [
+    {
+     "token": "0x68f180fcce6836688e9084f035309e29bf0a2095",
+     "symbol": "WBTC",
+     "amount": 0.88446793,
+     "usd": 32979.57
+    },
+    {
+     "token": "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
+     "raw": "56303621273",
+     "usd": null
+    },
+    {
+     "token": "0x1f32b1c2345538c0c6f582fcb022739c4a194ebb",
+     "raw": "25242982762411603457",
+     "usd": null
+    },
+    {
+     "token": "0xa00e3a3511aac35ca78530c85007afcd31753819",
+     "symbol": "KNC",
+     "amount": 152002.19267392563,
+     "usd": 108411.16
+    },
+    {
+     "token": "0x50c5725949a6f0c72e6c4a641f24049a917db0cb",
+     "symbol": "LYRA",
+     "amount": 140744.77702716712,
+     "usd": 18212.23
+    },
+    {
+     "token": "0x7f5c764cbc14f9669b88837ca1490cca17c31607",
+     "symbol": "USDC",
+     "amount": 54401.103531,
+     "usd": 54401.1
+    },
+    {
+     "token": "0x8700daec35af8ff88c16bdf0418774cb3d7599b4",
+     "symbol": "SNX",
+     "amount": 2342.208550731499,
+     "usd": 8010.35
+    },
+    {
+     "token": "0xfdb794692724153d1488ccdbe0c56c252596735f",
+     "symbol": "LDO",
+     "amount": 1668.1385950463418,
+     "usd": 4392.41
+    },
+    {
+     "token": "0x4200000000000000000000000000000000000006",
+     "raw": "3742952760791217959",
+     "usd": null
+    },
+    {
+     "token": "0xeeeeeb57642040be42185f49c52f7e9b38f8eeee",
+     "raw": "71869204285343824881367",
+     "usd": null
+    },
+    {
+     "token": "0x2e3d870790dc77a83dd1d18184acc7439a53f475",
+     "symbol": "FRAX",
+     "amount": 2991.4054117102282,
+     "usd": 2990.94
+    }
+   ],
+   "unpricedTokens": 4
+  }
+ ]
+}

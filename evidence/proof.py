@@ -209,6 +209,38 @@ def held_block(s):
     return s
 
 
+def reach_block(s):
+    """What was taken after the first alarm, per incident, from site/data/in-reach.json."""
+    d = load(DATA / "in-reach.json")
+    if not d:
+        return s
+    names = {"balancer-2025-11-03": "Balancer V2 and its copies, 3 Nov 2025",
+             "kyber-2023-11-22": "KyberSwap Elastic, 22 Nov 2023",
+             "curve-2023-07-30": "Curve pools of four teams, 30 Jul 2023",
+             "crosscurve-2026-02-01": "CrossCurve, 1 Feb 2026"}
+
+    def m(x):
+        return f"${x / 1e6:,.1f}M" if x >= 1e6 else f"${x / 1e3:,.0f}k"
+    rows = []
+    for k, v in sorted(d["byIncident"].items(), key=lambda kv: -kv[1]):
+        rs = [r for r in d["rows"] if r["incident"] == k]
+        nets = ", ".join(dict.fromkeys(r["chain"] for r in rs))
+        last = max(r["secondsAfterFirstAlarm"] for r in rs)
+        span = f"{last / 3600:.1f} h" if last >= 3600 else f"{last // 60} min"
+        rows.append(f"| {names.get(k, k)} | {sum(len(r['txs']) for r in rs)} on {nets} | up to {span} later | **{m(v)}** |")
+    block = ("<!-- reach:start (written by evidence/proof.py from site/data/in-reach.json; do not edit by hand) -->\n"
+             f"**{m(d['usd'])} was taken in {d['drains']} drain transactions after the one the rule fires on**, "
+             f"{m(d['usdOnNetworksReactiveServes'])} of it on networks Reactive mainnet reads today. Measured block by "
+             "block from the victims' own balances just before and just after, priced at that minute; a token with no "
+             "price counts as nothing, so these are floors.\n\n"
+             "| Incident | Drains after the first alarm | When | Taken |\n|---|---|---|---|\n"
+             + "\n".join(rows) + "\n<!-- reach:end -->")
+    s, n = re.subn(r"<!-- reach:start.*?<!-- reach:end -->", lambda _: block, s, flags=re.S)
+    if n != 1:
+        raise SystemExit("README.md has no reach block")
+    return s
+
+
 def mainnet_block(s):
     """The mainnet table, from site/data/mainnet-live.json."""
     m = load(DATA / "mainnet-live.json")
@@ -352,6 +384,7 @@ def write_readme(p):
     s = curve_block(s)
     s = held_block(s)
     s = mainnet_block(s)
+    s = reach_block(s)
     s = re.sub(r"Sourcify-\d+%2F\d+%20verified", f"Sourcify-{sf['verified']}%2F{sf['total']}%20verified", s)
     if t:
         s = re.sub(r"forge%20tests-\d+%20passing", f"forge%20tests-{t['passing']}%20passing", s)

@@ -2,7 +2,7 @@
 """Check every number this repository shows against the chains themselves. Python 3 only, no keys, no installs.
 
   python3 evidence/verify.py              # everything
-  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents, copies or curve
+  python3 evidence/verify.py --only races # one part: deployments, races, controls, incidents, copies, curve, mainnet or in_reach
 
 deployments  every address in deployments/*.json has code on its network
 races        every live run in site/data/races/*.json: the origin tx succeeded in the recorded block, the watcher's
@@ -26,6 +26,9 @@ curve        the four Curve drains of 30 Jul 2023 in site/data/incidents/curve-2
 mainnet      the mainnet deployment in site/data/mainnet-live.json: the watcher's subscriptions are active in Reactive
              mainnet's own list (rnk_getFilters), its Alarm logs and prepaid balance match, and each vault on Base and
              Arbitrum is armed as recorded and holds the recorded Balancer pool tokens
+in_reach     every block of drains after the first alarm in site/data/in-reach.json: each tx succeeded in that block,
+             at the recorded time, and the victims' balances just before and just after the block (CrossCurve: the
+             tokens paid to the sender), read again, give the recorded amount of every token taken
 
 Exit code 0 when every check passes. Public RPCs only; set RPC_<CHAIN> (e.g. RPC_ETHEREUM) to use your own.
 """
@@ -449,13 +452,56 @@ def verify_curve(t):
     print(f"site/data/incidents/curve-2023-07-30.json: {len(inc['drains'])} drains, {len(t.failed) - before} failures")
 
 
+def verify_in_reach(t):
+    """Each drain in site/data/in-reach.json, read again from its own network with evidence/in_reach.py's readers."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "evidence"))
+    import in_reach as ir
+
+    path = ROOT / "site" / "data" / "in-reach.json"
+    if not path.exists():
+        return
+    d = json.loads(path.read_text())
+    for r in d["rows"]:
+        net, tag = r["chain"], f"in reach: {r['chain']} block {r['block']}"
+        for tx in r["txs"]:
+            rec = ir.rpc(ir.NETS[net][0], "eth_getTransactionReceipt", [tx])
+            t.check(rec["status"] == "0x1" and int(rec["blockNumber"], 16) == r["block"], f"{tag}: {tx} not in block")
+        t.check(ir.block_time(net, r["block"]) == r["timestamp"], f"{tag}: block time differs")
+        if r["kind"] == "balancer":
+            lost = ir.balancer_lost(net, ir.VAULTS.get(net, ir.BAL_VAULT), r["victims"], r["block"])
+        elif r["kind"] == "pools":
+            lost = ir.pools_lost(net, r["victims"], r["block"])
+        elif r["kind"] == "curve":
+            lost = ir.curve_lost(net, r["victims"][0], r["block"])
+        else:
+            lost = ir.Counter()
+            for tx in r["txs"]:
+                lost.update(ir.transfers_to_sender(net, tx))
+        for tok in r["tokens"]:
+            got = lost.get(tok["token"], 0)
+            if tok.get("raw") is not None:
+                t.check(str(got) == tok["raw"], f"{tag}: {tok['token']} taken differs")
+            else:
+                want = tok["amount"]
+                dec = ir.decimals(net, tok["token"], r["block"])
+                t.check(abs(got / 10**dec - want) <= max(abs(want) * 1e-9, 1e-12) or
+                        abs(got / 10**18 - want) <= max(abs(want) * 1e-9, 1e-12),
+                        f"{tag}: {tok.get('symbol')} taken differs")
+    t.check(abs(sum(r["usd"] for r in d["rows"]) - d["usd"]) < 1, "in reach: total is not the sum of the drains")
+    print(f"in reach: {d['drains']} drains in {len(d['rows'])} blocks after the first alarm read again")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve", "mainnet"])
+    ap.add_argument("--only", choices=["deployments", "races", "controls", "incidents", "copies", "curve", "mainnet",
+                                        "in_reach"])
     a = ap.parse_args()
     t = Tally()
     parts = {"deployments": verify_deployments, "races": verify_races, "controls": verify_controls,
-             "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve, "mainnet": verify_mainnet}
+             "incidents": verify_incidents, "copies": verify_copies, "curve": verify_curve, "mainnet": verify_mainnet,
+             "in_reach": verify_in_reach}
     for name, fn in parts.items():
         if a.only in (None, name):
             fn(t)
