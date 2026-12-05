@@ -21,7 +21,7 @@ the first drain is its signal to leave everywhere else.
 > Ethereum, and whatever is still left on Base, before the attacker reaches the next chain. When they arrive, nothing
 > of yours is there.
 
-**Live on mainnet now.** [On mainnet now](#on-mainnet-now).
+**Live on mainnet now.** [A real loop on mainnet](#a-real-loop-on-mainnet): one Base transaction, an alarm on Reactive mainnet, and real exits on Base and Arbitrum about a second later.
 
 **Replayed on a Base mainnet fork from the attackers' own transactions: a depositor in ELSEWHERE's vault kept all
 $12,076 of their Balancer positions through the real 3 Nov 2025 drain. The same positions held plainly were left
@@ -119,7 +119,7 @@ Each finding links to its data and to the check that re-reads it.
 
 | Judged on | Where to see it |
 |---|---|
-| **Execution:** reactive transactions and the callbacks they trigger | [Live on Reactive mainnet](#on-mainnet-now) with vaults holding real Balancer positions on Base and Arbitrum. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere-site-ochre.vercel.app/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere-site-ochre.vercel.app/app/drain/) page for a new one |
+| **Execution:** reactive transactions and the callbacks they trigger | [A real loop on mainnet](#a-real-loop-on-mainnet): one Base transaction, an alarm on Reactive mainnet and real exits on Base and Arbitrum about a second later, all hashes listed. [Live on Reactive mainnet](#on-mainnet-now) reading every Balancer swap on seven networks. Every live run lists the drain, the `react()` transaction on Lasna and both callbacks, with explorer links: the [site's live runs](https://elsewhere-site-ochre.vercel.app/#live), [`site/data/races/`](site/data/races), and the [Run a drain](https://elsewhere-site-ochre.vercel.app/app/drain/) page for a new one |
 | **Integration:** does the reactive contract do real work | All detection happens inside the watcher's `react()` ([`src/ElsewhereWatcher.sol`](src/ElsewhereWatcher.sol)): it counts each log once, keeps per-transaction counters across separate deliveries, runs three rule types taken from real exploits, opens one incident per attack, sends one exit per vault on every chain and records each vault's confirmation. Nothing off-chain sits in that path |
 | **Usefulness:** a problem real users have | [Two depositors, one real attack](#two-depositors-one-real-attack): through the real Base drain, the vault kept $12,076.95 and plain holding kept $0.0049; [Why minutes matter](#why-minutes-matter): three real attacks, the attacker's next chain 62 s to 33 min later; ordinary mainnet days and 50 live near misses stay quiet; [live on mainnet](#on-mainnet-now): real Balancer swaps on seven networks read with no false alarm, for under a dollar a day; holders keep their own positions and are still pulled out ([guard](#your-own-position-guarded-where-it-sits)) |
 | **Craft:** readable code, working demo, documentation | Tests, invariant fuzzing and Slither in CI on every push ([docs/slither.md](docs/slither.md)), all 26 contracts verified on Sourcify (mainnet included), [`docs/verify.md`](docs/verify.md), the [site](https://elsewhere-site-ochre.vercel.app/) and its [status page](https://elsewhere-site-ochre.vercel.app/app/) reading the contracts from your browser |
@@ -140,6 +140,24 @@ The watcher runs on **Reactive mainnet** and reads the Balancer V2 Vault's `Swap
 carries the Vault's code on Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM and Unichain: Balancer itself, every
 copy run by other teams, and any copy deployed later. Two vaults, on **Base** and **Arbitrum**, each hold a real
 Balancer position and trust only that watcher to pull it out. All three are verified on Sourcify.
+
+### A real loop on mainnet
+
+On 5 Dec 2026 at 19:36:02 UTC we sent one test transaction on Base mainnet
+([`script/mainnet/MainnetTestAlarm.s.sol`](script/mainnet/MainnetTestAlarm.s.sol)): 22 tiny swaps back and forth on
+one Balancer pool, the shape the rule looks for. Nothing was drained; it moved 0.00001 ETH. Everything after it ran by
+itself, on real chains:
+
+| Step | Network | Transaction | When |
+|---|---|---|---|
+| Test transaction, 22 swaps on one pool | Base | [`0xe83cf7…02da7`](https://basescan.org/tx/0xe83cf75bbfe3012d8998d5f8b1e5c6fa27586bea1482ad14f7b1a55422402da7) | block 66,544,933 |
+| `react()`: alarm, exits sent to both vaults | Reactive mainnet | [`0x11b44a…dca`](https://reactscan.net/tx/0x11b44a7810fb3b3f70e6ae7d88ea08902427b349e24a27886c9503eb76ec6dca) | incident 1 |
+| Exit: the Base vault leaves its Balancer pool | Base | [`0x764e12…7bcca6`](https://basescan.org/tx/0x764e124f32735aa00d58e892181dca71034943ce525867f11de5a7385e7bcca6) | 6 blocks later, about 1.2 s |
+| Exit: the Arbitrum vault leaves its Balancer pool | Arbitrum | [`0x063204…9551d31e`](https://arbiscan.io/tx/0x0632041e49b6f60009fc2441dd73f39074dd48f91b80a83dfd211b0e9551d31e) | same second |
+| Both exits confirmed, incident `Contained` | Reactive mainnet | [`0xd5f1ef…8515b`](https://reactscan.net/tx/0xd5f1ef163720da6fba1ec6fd1f3f0c8b66b8783561ed8c00eff49b183da8515b), [`0x5f75f5…9573`](https://reactscan.net/tx/0x5f75f50c65f5be4bbdb38f4429bf467394a564dce998fa3a925480505c4e9573) | 2 Reactive blocks after the alarm |
+
+This is the one alarm the mainnet watcher has raised, and we raised it on purpose. Data:
+[`site/data/mainnet-loop.json`](site/data/mainnet-loop.json).
 
 <!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
 Read from the chains at 2026-12-05 11:01:12 UTC, 13.7 hours after it started watching:

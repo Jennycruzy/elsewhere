@@ -1,0 +1,11 @@
+{
+  "what": "A labelled test of the live mainnet loop, sent by the deployer: one Base transaction making 22 tiny swaps (0.00001 ETH, back and forth) on one Balancer pool, the shape the rule looks for. Nothing was drained.",
+  "script": "script/mainnet/MainnetTestAlarm.s.sol",
+  "origin": {"chain": "Base", "chainId": 8453, "tx": "0xe83cf75bbfe3012d8998d5f8b1e5c6fa27586bea1482ad14f7b1a55422402da7", "block": 66544933, "timestamp": 1796499362, "utc": "2026-12-05T19:36:02Z", "swapsOnOnePool": 22},
+  "reactive": {"chain": "Reactive mainnet", "chainId": 1597, "alarmTx": "0x11b44a7810fb3b3f70e6ae7d88ea08902427b349e24a27886c9503eb76ec6dca", "alarmBlock": 11514504, "incident": 1, "exitsRequested": ["Base", "Arbitrum"], "confirmBlock": 11514506, "confirmTxs": ["0xd5f1ef163720da6fba1ec6fd1f3f0c8b66b8783561ed8c00eff49b183da8515b", "0x5f75f50c65f5be4bbdb38f4429bf467394a564dce998fa3a925480505c4e9573"], "contained": true},
+  "exits": [
+    {"chain": "Base", "chainId": 8453, "vault": "0x91Ef92488fe91dAD65661E04575ed073AE805258", "tx": "0x764e124f32735aa00d58e892181dca71034943ce525867f11de5a7385e7bcca6", "block": 66544939, "timestamp": 1796499363, "blocksAfterOrigin": 6, "approxSeconds": 1.2},
+    {"chain": "Arbitrum", "chainId": 42161, "vault": "0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E", "tx": "0x0632041e49b6f60009fc2441dd73f39074dd48f91b80a83dfd211b0e9551d31e", "block": 530545575, "timestamp": 1796499362, "approxSeconds": 0}
+  ],
+  "timing": "Base exit 6 Base blocks (about 1.2 s at 200 ms blocks) after the origin block; Arbitrum exit block carries the same whole-second timestamp as the origin block. Block timestamps are whole seconds on every chain."
+}
