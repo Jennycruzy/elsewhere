@@ -520,10 +520,11 @@ def verify_twin(t):
         blocks.append(int(rec["blockNumber"], 16))
         if i < 3:
             t.check(rec["from"].lower() == d["attacker"], f"twin: drain {tx} not sent by the attacker")
-    t.check(blocks == sorted(blocks) and blocks[0] == d["forkBlock"] and blocks[-1] <= d["forkBlock"] + 3,
+    t.check(blocks == sorted(blocks) and blocks[0] == d["firstDrainBlock"] == d["forkBlock"] + 1
+            and blocks[-1] <= d["firstDrainBlock"] + 3,
             "twin: drains not in chain order in blocks 37683374-37683377")
-    t.check(drains[0] == d["forkedBefore"], "twin: the fork is not at the first drain")
-    t.check(block_time(8453, d["forkBlock"]) - block_time(1, 23717397) == d["secondsAlarmToDrain"],
+    t.check(drains[0] == d["firstDrainTx"], "twin: the first drain differs from the test's")
+    t.check(block_time(8453, d["firstDrainBlock"]) - block_time(1, 23717397) == d["secondsAlarmToDrain"],
             "twin: seconds from the Ethereum alarm to the Base drain differ")
     # the pools the test ends on: what Base recorded after the last drain, against what they held before
     after = {m.group(1): (int(m.group(2)), int(m.group(3))) for m in re.finditer(
@@ -536,7 +537,7 @@ def verify_twin(t):
             n = int(out[64 * 3:64 * 4], 16)  # length of the tokens array (offsets: tokens, balances, lastChange)
             boff = int(out[64:128], 16) // 32
             return [int(out[64 * (boff + 1 + k):64 * (boff + 2 + k)], 16) for k in range(n)]
-        pre, post = bal(d["forkBlock"] - 1), bal(d["forkBlock"] + 3)
+        pre, post = bal(d["forkBlock"]), bal(d["firstDrainBlock"] + 3)
         want = after[str(i)]
         t.check(post[:2] == list(want), f"twin: {p['pool']} balances after the drain differ from the test's")
         t.check(all(post[k] < pre[k] // 10_000 for k in range(2)), f"twin: {p['pool']} not emptied on chain")

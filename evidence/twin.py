@@ -1,6 +1,6 @@
 """Two depositors through the real Balancer drain on Base: one in ELSEWHERE's vault, one holding plainly.
 
-Runs test/TwinBaseFork.t.sol (a Base mainnet fork at the state just before the attacker's first Base transaction,
+Runs test/TwinBaseFork.t.sol (a Base mainnet fork at the end of the block before the attacker's first Base transaction,
 the vault's exit through Base's real Reactive callback proxy, then every Base drain from 07:48:15 to 07:48:21 UTC
 re-executed from its own hash), reads what each depositor took out, and prices it with DefiLlama at the drain's
 own second. Writes site/data/twin/base.json.
@@ -89,8 +89,9 @@ def main():
                 "one holding plainly; USD at DefiLlama's price for the drain's second",
         "test": "test/TwinBaseFork.t.sol",
         "network": "Base",
-        "forkedBefore": raw["firstDrain"],
-        "forkBlock": 37683374,
+        "firstDrainTx": raw["firstDrain"],
+        "firstDrainBlock": 37683374,
+        "forkBlock": 37683373,  # forked at the end of this block, the one before the first drain
         "attacker": ATTACKER,
         "drainTxs": 13,
         "firstAlarmUtc": "2025-11-03 07:46:47",

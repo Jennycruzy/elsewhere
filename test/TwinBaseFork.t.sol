@@ -8,8 +8,8 @@ import { IBalancerVault } from "../src/interfaces/IBalancerV2.sol";
 
 /// @notice Two depositors, one real attack.
 ///
-/// Base mainnet is forked at the state just before the attacker's first Balancer transaction on Base
-/// (3 Nov 2025, 07:48:15 UTC, block 37683374, 88 s after the watcher's rule first fires on Ethereum). Two depositors
+/// Base mainnet is forked at the end of block 37683373, just before the attacker's first Balancer transaction on
+/// Base (3 Nov 2025, 07:48:15 UTC, block 37683374, 88 s after the watcher's rule first fires on Ethereum). Two depositors
 /// join the three Base pools the attacker drained with the same WETH, through Balancer's own `joinPool`. One puts
 /// the BPT in ElsewhereBalancerVault, the other just holds it. The vault's exit arrives through Base's real Reactive
 /// callback proxy, exactly as the watcher sends it. Then every Balancer drain transaction on Base from 07:48:15 to
@@ -30,8 +30,11 @@ contract TwinBaseForkTest is Test {
     uint256 constant JOIN_EXACT_TOKENS_IN = 1; // composable stable pools
     uint256 constant EXIT_EXACT_BPT_IN_ALL_TOKENS = 2; // composable stable pools, proportional
 
-    /// @dev Forking at a transaction gives the state just before it, inside its block.
     bytes32 constant FIRST_DRAIN = 0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5;
+    /// @dev The end of the block before the first drain. (Forking at the drain transaction itself would re-execute
+    /// the 62 transactions before it in its block over RPC; `test_replay_matchesTheChain` shows none of them
+    /// matters for these pools.)
+    uint256 constant FORK_BLOCK = 37683373;
 
     bytes32[3] POOLS = [
         bytes32(0xc771c1a5905420daec317b154eb13e4198ba97d0000000000000000000000023), // rETH/WETH
@@ -45,7 +48,7 @@ contract TwinBaseForkTest is Test {
     address plainLp = makeAddr("plain");
 
     function setUp() public {
-        vm.createSelectFork(vm.rpcUrl("base_archive"), FIRST_DRAIN);
+        vm.createSelectFork(vm.rpcUrl("base_archive"), FORK_BLOCK);
         // every Balancer drain on Base from 07:48:15 to 07:48:21 UTC, in chain order (blocks 37683374-37683377):
         // the attacker 0x506d1f9e (3), then copycats 0x2a49c6fd, 0x8bfe825b, 0xeb179b01
         drains.push(0x29135f912d67db38478d0be70b9f2a1fab3b121b74d776f835ac66d6df134ec5);

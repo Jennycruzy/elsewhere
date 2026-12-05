@@ -8,11 +8,11 @@ const usd = (x) => (x >= 0.01 ? `$${x.toLocaleString("en-US", { minimumFractionD
 
 const d = await loadJSON("data/twin/base.json").catch(() => null);
 if (d) {
-  const tx = `https://basescan.org/tx/${d.forkedBefore}`;
+  const tx = `https://basescan.org/tx/${d.firstDrainTx}`;
   const figures = [
     {
       big: `${usd(d.before.usd)}<small class="under">each depositor, just before</small>`,
-      text: `The same WETH into the same three Base pools (rETH/WETH, weETH/WETH, cbETH/WETH) through Balancer's own joinPool, at block ${d.forkBlock.toLocaleString("en-US")}, the state just before <a href="${tx}">the attacker's first Base transaction</a>.`,
+      text: `The same WETH into the same three Base pools (rETH/WETH, weETH/WETH, cbETH/WETH) through Balancer's own joinPool, at the end of block ${d.forkBlock.toLocaleString("en-US")}, just before <a href="${tx}">the attacker's first Base transaction</a>.`,
     },
     {
       big: `${usd(d.protected.usd)}<small class="under">kept, in ELSEWHERE's vault</small>`,
