@@ -1,6 +1,6 @@
 {
- "checkedAt": "2026-12-04T22:06:15Z",
- "passed": 1850,
+ "checkedAt": "2026-12-05T03:54:41Z",
+ "passed": 4680,
  "failed": 0,
  "parts": [
   "deployments",
@@ -9,6 +9,7 @@
   "incidents",
   "copies",
   "curve",
-  "mainnet"
+  "mainnet",
+  "in_reach"
  ]
 }

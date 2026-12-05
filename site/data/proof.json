@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T03:41:18Z",
+ "generatedAt": "2026-12-05T03:54:45Z",
  "runs": {
   "total": 188,
   "complete": 188,
@@ -17,8 +17,8 @@
   "unread": 0
  },
  "verify": {
-  "checkedAt": "2026-12-04T22:06:15Z",
-  "passed": 1850,
+  "checkedAt": "2026-12-05T03:54:41Z",
+  "passed": 4680,
   "failed": 0,
   "parts": [
    "deployments",
@@ -27,7 +27,8 @@
    "incidents",
    "copies",
    "curve",
-   "mainnet"
+   "mainnet",
+   "in_reach"
   ]
  },
  "sourcify": {

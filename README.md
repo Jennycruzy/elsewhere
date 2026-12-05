@@ -47,7 +47,7 @@ the first drain is its signal to leave everywhere else.
 | Curve pools run by four teams, 30 Jul 2023 | **3 of 3** drains whose log carries value per share caught (it fell 42% or more), the first 5 h 57 min before the last pool fell; 4 wallets |
 | Curve rule on four ordinary months of 2026 | **0** alarms on 35,011 transactions across 101 pools, 651 of them with two or more deposits into one pool; worst ordinary fall 0.01% against a 10% line |
 | Live runs of the first Curve drain, from a pool no watcher lists | **6 of 6** complete; out on both networks in **2 s** at the median, **2 s** at the slowest |
-| On-chain checks by `evidence/verify.py`, no keys needed | **1,850 passed, 0 failed** (2026-12-04) |
+| On-chain checks by `evidence/verify.py`, no keys needed | **4,680 passed, 0 failed** (2026-12-05) |
 | Contracts verified on Sourcify | **26 of 26** |
 | Foundry tests | **131 of 131** passing |
 <!-- proof:end -->
@@ -89,17 +89,17 @@ copy run by other teams, and any copy deployed later. Two vaults, on **Base** an
 Balancer position and trust only that watcher to pull it out. All three are verified on Sourcify.
 
 <!-- mainnet:start (written by evidence/proof.py from site/data/mainnet-live.json; do not edit by hand) -->
-Read from the chains at 2026-12-04 23:06:56 UTC, 1.8 hours after it started watching:
+Read from the chains at 2026-12-05 03:41:56 UTC, 6.4 hours after it started watching:
 
-- **916 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
+- **3,087 real Balancer swaps read, 0 alarms.** Each swap is a `react()` delivery the watcher paid for and judged; none came near the rule (20 swaps on one pool in one transaction; the real attack made 85 to 121).
 - **7 of the 17 code-wide subscriptions on all of Reactive mainnet are this watcher's**, one per network, in Reactive's own subscription list. No other contract there reads the Balancer Vault's swaps.
-- **223.01 REACT a day** (about $0.36) to watch seven networks, measured from the watcher's own prepaid balance; 8.2 days prepaid.
+- **208.78 REACT a day** (about $0.35) to watch seven networks, measured from the watcher's own prepaid balance; 8.5 days prepaid.
 
 | Contract | Network | Address | Now |
 |---|---|---|---|
-| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,823.4 REACT prepaid, no debt |
-| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.00031 WETH + 14.05 OLAS in Balancer; 0 exits |
-| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.3e-06 WBTC + 0.00014 WETH + 0.18 USDC in Balancer; 0 exits |
+| ElsewhereWatcher | Reactive mainnet | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://reactscan.net/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | reads Ethereum, Base, Arbitrum, Avalanche, BSC, HyperEVM, Unichain; 1,784.6 REACT prepaid, no debt |
+| ElsewhereBalancerVault | Base | [`0x91Ef92488fe91dAD65661E04575ed073AE805258`](https://basescan.org/address/0x91Ef92488fe91dAD65661E04575ed073AE805258) | armed; holds 0.0003 WETH + 14.85 OLAS in Balancer; 0 exits |
+| ElsewhereBalancerVault | Arbitrum | [`0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E`](https://arbiscan.io/address/0x168Cc99cFEEd09619843D8Ad7d100bB1A3556a8E) | armed; holds 4.3e-06 WBTC + 0.00014 WETH + 0.19 USDC in Balancer; 0 exits |
 <!-- mainnet:end -->
 
 `python3 evidence/mainnet_live.py` reads all of it again from the chains: the watcher's subscriptions from Reactive's
