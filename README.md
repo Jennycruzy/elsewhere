@@ -176,6 +176,20 @@ The full data, with transaction hashes, is in [`site/data/incidents/`](site/data
 
 ELSEWHERE exits in seconds. The attacker needed between 62 seconds and 33 minutes to reach the next chain.
 
+### Won't a big withdrawal set it off?
+
+No. The rules never look at how much money moves. They look for the shape of an attack.
+
+- **A withdrawal isn't counted at all.** The Balancer rule counts swaps, and a withdrawal is a different event. One
+  huge swap is still one swap.
+- **Attacks make far more swaps than normal trading.** Busy Balancer pools peak at 3 to 5 swaps on one pool in a
+  transaction. On other teams' copies of the Vault, the busiest ordinary transaction had 11. The real drain made 85
+  to 121. The line sits at 20.
+- **Curve pools are judged by value per share.** Ordinary deposits and withdrawals don't lower it. Over four months
+  and 35,011 ordinary transactions it never fell by more than 0.01%. The smallest fall in the attack was 42%.
+- **It has stayed quiet on real traffic.** It read thousands of real Balancer swaps on mainnet with no alarm
+  ([On mainnet now](#on-mainnet-now)), 3,464 ordinary transactions on the copies, and 50 of 50 near misses.
+
 ### Two depositors, one real attack
 
 Two people hold the same Balancer positions on Base on the morning of 3 Nov 2025. One holds them through ELSEWHERE,
